@@ -1,0 +1,343 @@
+Documentatie API - Remedia Stats
+
+Baza URL
+http://localhost:8081
+
+Pe alt laptop din aceeasi retea:
+http://IP_UL_PC_ULUI:8081
+
+Exemplu:
+http://192.168.1.100:8081
+
+
+==================================================
+1. AUTH
+==================================================
+
+1.1 Login
+
+Endpoint
+POST /api/auth/login
+
+Ce face
+Autentifica utilizatorul pe baza username + parola.
+
+Request body
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+Response 200
+{
+  "id": 1,
+  "username": "admin",
+  "role": "ADMIN",
+  "message": "Autentificare reusita."
+}
+
+Response 401
+Utilizator sau parola invalida.
+
+
+==================================================
+2. NOMENCLATOR
+==================================================
+
+2.1 Get all nomenclator
+
+Endpoint
+GET /api/nomenclator
+
+Ce face
+Citeste fisierul nomenclator_by_cim.json din resources si returneaza toate medicamentele din nomenclator.
+
+Request body
+Nu are.
+
+Response 200
+[
+  {
+    "cim": "W43451001",
+    "denumireComerciala": "5 - FLUOROURACIL EBEWE 50mg/ml",
+    "formaFarmaceutica": "CONC. PT. SOL. INJ./PERF.",
+    "concentratie": "50mg/ml",
+    "firmaTaraDetinatoareApp": "EBEWE PHARMA GES.M.B.H. NFG. KG - AUSTRIA",
+    "ambalaj": "Cutie cu 1 flac. din sticla bruna x 5 ml conc. pt. sol. inj./perf."
+  },
+  {
+    "cim": "W43451002",
+    "denumireComerciala": "5 - FLUOROURACIL EBEWE 50mg/ml",
+    "formaFarmaceutica": "CONC. PT. SOL. INJ./PERF.",
+    "concentratie": "50mg/ml",
+    "firmaTaraDetinatoareApp": "EBEWE PHARMA GES.M.B.H. NFG. KG - AUSTRIA",
+    "ambalaj": "Cutie cu 5 flac. din sticla bruna x 5 ml conc. pt. sol. inj./perf."
+  }
+]
+
+Response 500
+Eroare la citirea nomenclatorului.
+
+
+==================================================
+3. COMENZI NORMALE
+==================================================
+
+Model logic
+O comanda normala contine:
+- idUser
+- denumireComerciala
+- formaFarmaceutica
+- concentratie
+- firmaTaraDetinatoareApp
+- ambalaj
+- cantitate
+- cantitateAi
+- urgenta
+- statusComanda
+
+EnumUrgenta
+Valori acceptate:
+SCAZUT
+MEDIU
+CRITIC
+
+EnumStatusComanda
+Valori acceptate:
+NECOMANDAT
+COMANDAT
+RECEPTIONAT
+
+
+3.1 Create comanda normala
+
+Endpoint
+POST /api/comenzi-normale
+
+Ce face
+Creeaza o comanda normala noua in baza de date.
+
+Request body
+{
+  "idUser": 1,
+  "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+  "formaFarmaceutica": "COMPR. FILM.",
+  "concentratie": "500mg/125mg",
+  "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+  "ambalaj": "Cutie cu 2 blist. x 10 compr.",
+  "cantitate": 5,
+  "cantitateAi": 2,
+  "urgenta": "MEDIU",
+  "statusComanda": "NECOMANDAT"
+}
+
+Response 200
+{
+  "id": 1,
+  "idUser": 1,
+  "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+  "formaFarmaceutica": "COMPR. FILM.",
+  "concentratie": "500mg/125mg",
+  "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+  "firmaScurta": "MENARINI",
+  "ambalaj": "Cutie cu 2 blist. x 10 compr.",
+  "cantitate": 5,
+  "cantitateAi": 2,
+  "urgenta": "MEDIU",
+  "statusComanda": "NECOMANDAT"
+}
+
+Response 400 / 500
+Exemple:
+- idUser este obligatoriu.
+- Denumirea comerciala este obligatorie.
+- Cantitatea este obligatorie si trebuie sa fie >= 0.
+- Urgenta este obligatorie.
+
+
+3.2 Get all comenzi normale
+
+Endpoint
+GET /api/comenzi-normale
+
+Ce face
+Returneaza toate comenzile normale din baza de date.
+
+Request body
+Nu are.
+
+Response 200
+[
+  {
+    "id": 1,
+    "idUser": 1,
+    "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+    "formaFarmaceutica": "COMPR. FILM.",
+    "concentratie": "500mg/125mg",
+    "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+    "firmaScurta": "MENARINI",
+    "ambalaj": "Cutie cu 2 blist. x 10 compr.",
+    "cantitate": 5,
+    "cantitateAi": 2,
+    "urgenta": "MEDIU",
+    "statusComanda": "NECOMANDAT"
+  }
+]
+
+
+3.3 Get comanda normala by id
+
+Endpoint
+GET /api/comenzi-normale/{id}
+
+Exemplu
+GET /api/comenzi-normale/1
+
+Ce face
+Returneaza o singura comanda normala dupa id.
+
+Request body
+Nu are.
+
+Response 200
+{
+  "id": 1,
+  "idUser": 1,
+  "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+  "formaFarmaceutica": "COMPR. FILM.",
+  "concentratie": "500mg/125mg",
+  "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+  "firmaScurta": "MENARINI",
+  "ambalaj": "Cutie cu 2 blist. x 10 compr.",
+  "cantitate": 5,
+  "cantitateAi": 2,
+  "urgenta": "MEDIU",
+  "statusComanda": "NECOMANDAT"
+}
+
+Response 404 / 500
+Comanda normala nu a fost gasita cu id: 1
+
+
+3.4 Get comenzi normale by user
+
+Endpoint
+GET /api/comenzi-normale/user/{idUser}
+
+Exemplu
+GET /api/comenzi-normale/user/1
+
+Ce face
+Returneaza toate comenzile normale pentru un utilizator.
+
+Request body
+Nu are.
+
+Response 200
+[
+  {
+    "id": 1,
+    "idUser": 1,
+    "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+    "formaFarmaceutica": "COMPR. FILM.",
+    "concentratie": "500mg/125mg",
+    "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+    "firmaScurta": "MENARINI",
+    "ambalaj": "Cutie cu 2 blist. x 10 compr.",
+    "cantitate": 5,
+    "cantitateAi": 2,
+    "urgenta": "MEDIU",
+    "statusComanda": "NECOMANDAT"
+  }
+]
+
+
+3.5 Update comanda normala
+
+Endpoint
+PUT /api/comenzi-normale/{id}
+
+Exemplu
+PUT /api/comenzi-normale/1
+
+Ce face
+Actualizeaza o comanda normala existenta.
+
+Request body
+{
+  "idUser": 1,
+  "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+  "formaFarmaceutica": "COMPR. FILM.",
+  "concentratie": "500mg/125mg",
+  "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+  "ambalaj": "Cutie cu 3 blist. x 10 compr.",
+  "cantitate": 8,
+  "cantitateAi": 3,
+  "urgenta": "CRITIC",
+  "statusComanda": "COMANDAT"
+}
+
+Response 200
+{
+  "id": 1,
+  "idUser": 1,
+  "denumireComerciala": "AUGMENTIN 500 mg/125 mg",
+  "formaFarmaceutica": "COMPR. FILM.",
+  "concentratie": "500mg/125mg",
+  "firmaTaraDetinatoareApp": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+  "firmaScurta": "MENARINI",
+  "ambalaj": "Cutie cu 3 blist. x 10 compr.",
+  "cantitate": 8,
+  "cantitateAi": 3,
+  "urgenta": "CRITIC",
+  "statusComanda": "COMANDAT"
+}
+
+Response 400 / 404 / 500
+Exemple:
+- Statusul comenzii este obligatoriu.
+- Comanda normala nu a fost gasita cu id: 1
+
+
+3.6 Delete comanda normala
+
+Endpoint
+DELETE /api/comenzi-normale/{id}
+
+Exemplu
+DELETE /api/comenzi-normale/1
+
+Ce face
+Sterge o comanda normala dupa id.
+
+Request body
+Nu are.
+
+Response 204
+Nu are body.
+
+Response 404 / 500
+Comanda normala nu a fost gasita cu id: 1
+
+
+==================================================
+4. OBSERVATII
+==================================================
+
+1. firmaScurta nu se salveaza in tabela.
+   Ea se calculeaza in response pe baza fisierului:
+   firme_deduplicate.json
+
+2. nomenclatorul nu vine din baza de date.
+   El vine din fisierul:
+   nomenclator_by_cim.json
+
+3. Pentru requesturile POST si PUT:
+   - Content-Type trebuie sa fie application/json
+
+4. Pentru testare in Postman:
+   - GET nu are body
+   - POST si PUT folosesc Body -> raw -> JSON
+
+5. Daca apelezi de pe alt laptop din aceeasi retea,
+   in loc de localhost folosesti IP-ul PC-ului pe care ruleaza backendul.

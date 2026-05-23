@@ -1,0 +1,2482 @@
+[
+  {
+    "company_name": "A. MENARINI INDUSTRIE FARMACEUTICHE RIUNITE S.R.L.",
+    "short_name": "MENARINI"
+  },
+  {
+    "company_name": "A.C. HELCOR PHARMA S.R.L.",
+    "short_name": "HELCOR"
+  },
+  {
+    "company_name": "AAA",
+    "short_name": "AAA"
+  },
+  {
+    "company_name": "ABBVIE DEUTSCHLAND GMBH & CO. KG",
+    "short_name": "ABBVIE"
+  },
+  {
+    "company_name": "ABBVIE LIMITED",
+    "short_name": "ABBVIE"
+  },
+  {
+    "company_name": "ABBVIE SPAIN S.L.U.",
+    "short_name": "ABBVIE"
+  },
+  {
+    "company_name": "ABLYNX NV",
+    "short_name": "ABLYNX"
+  },
+  {
+    "company_name": "AC HELCOR PHARMA S.R.L.",
+    "short_name": "HELCOR"
+  },
+  {
+    "company_name": "AC HELCOR S.R.L.",
+    "short_name": "HELCOR"
+  },
+  {
+    "company_name": "ACCORD HEALTHCARE POLSKA SP. Z.O.O.",
+    "short_name": "ACCORD"
+  },
+  {
+    "company_name": "ACCORD HEALTHCARE S.L.U.",
+    "short_name": "ACCORD"
+  },
+  {
+    "company_name": "ACR ANGELINI FRANCESCO S.P.A.",
+    "short_name": "ACR"
+  },
+  {
+    "company_name": "ACS DOBFAR S.P.A",
+    "short_name": "ACS"
+  },
+  {
+    "company_name": "ACTAVIS GROUP PTC  EHF",
+    "short_name": "ACTAVIS"
+  },
+  {
+    "company_name": "ADALVO LIMITED",
+    "short_name": "ADALVO"
+  },
+  {
+    "company_name": "ADAMED PHARMA S.A.",
+    "short_name": "ADAMED"
+  },
+  {
+    "company_name": "ADDENDA PHARMACEUTICALS S.R.L.",
+    "short_name": "ADDENDA"
+  },
+  {
+    "company_name": "ADIENNE S.R.L. S.U.",
+    "short_name": "ADIENNE"
+  },
+  {
+    "company_name": "ADMEDA ARZNEIMITTEL GMBH",
+    "short_name": "ADMEDA"
+  },
+  {
+    "company_name": "ADVANCED ACCELERATOR APPLICATIONS",
+    "short_name": "ADVANCED"
+  },
+  {
+    "company_name": "ADVANZ PHARMA LIMITED",
+    "short_name": "ADVANZ"
+  },
+  {
+    "company_name": "ADVICENNE",
+    "short_name": "ADVICENNE"
+  },
+  {
+    "company_name": "AFLOFARM FARMACJA POLSKA SP. Z O. O.",
+    "short_name": "AFLOFARM"
+  },
+  {
+    "company_name": "AFLOFARM FARMACJA POLSKA SP. Z O.O.",
+    "short_name": "AFLOFARM"
+  },
+  {
+    "company_name": "AGEPHA PHARMA S.R.O.",
+    "short_name": "AGEPHA"
+  },
+  {
+    "company_name": "AGIOS NETHERLANDS B.V.",
+    "short_name": "AGIOS"
+  },
+  {
+    "company_name": "AKCEA THERAPEUTICS IRELAND LTD",
+    "short_name": "AKCEA"
+  },
+  {
+    "company_name": "AKCEA THERAPEUTICS IRELANDLTD.",
+    "short_name": "AKCEA"
+  },
+  {
+    "company_name": "AKCIJU SABIEDRIBA KALCEKS",
+    "short_name": "AKCIJU"
+  },
+  {
+    "company_name": "ALEXION EUROPE SAS",
+    "short_name": "ALEXION"
+  },
+  {
+    "company_name": "ALFASIGMA S.P.A.",
+    "short_name": "ALFASIGMA"
+  },
+  {
+    "company_name": "ALIUD PHARMA GMBH",
+    "short_name": "ALIUD"
+  },
+  {
+    "company_name": "ALIUD PHARMA GMBH & CO. KG",
+    "short_name": "ALIUD"
+  },
+  {
+    "company_name": "ALK",
+    "short_name": "ALK"
+  },
+  {
+    "company_name": "ALKALOID",
+    "short_name": "ALKALOID"
+  },
+  {
+    "company_name": "ALLIANCE HEALTHCARE ROMANIA S.R.L.",
+    "short_name": "ALLIANCE"
+  },
+  {
+    "company_name": "ALMIRALL, S.A.",
+    "short_name": "ALMIRALL"
+  },
+  {
+    "company_name": "ALNYLAM NETHERLANDS B.V.",
+    "short_name": "ALNYLAM"
+  },
+  {
+    "company_name": "ALPEN PHARMA GMBH",
+    "short_name": "ALPEN"
+  },
+  {
+    "company_name": "ALTHERA LABORATORIES LIMITED",
+    "short_name": "ALTHERA"
+  },
+  {
+    "company_name": "AMARIN PHARMACEUTICALS IRELAND LIMITED",
+    "short_name": "AMARIN"
+  },
+  {
+    "company_name": "AMD NOBEL PHARMACEUTICAL SRL",
+    "short_name": "AMD"
+  },
+  {
+    "company_name": "AMDIPHARM LIMITED",
+    "short_name": "AMDIPHARM"
+  },
+  {
+    "company_name": "AMGEN EUROPE BV",
+    "short_name": "AMGEN"
+  },
+  {
+    "company_name": "AMGEN TECHNOLOGY (IRELAND) UC",
+    "short_name": "AMGEN"
+  },
+  {
+    "company_name": "AMICUS THERAPEUTICS EUROPE LIMITED",
+    "short_name": "AMICUS"
+  },
+  {
+    "company_name": "AMIVAS IRELAND LTD.",
+    "short_name": "AMIVAS"
+  },
+  {
+    "company_name": "AMOMED PHARMA GMBH",
+    "short_name": "AMOMED"
+  },
+  {
+    "company_name": "AMPHASTAR FRANCE PHARMACEUTICALS",
+    "short_name": "AMPHASTAR"
+  },
+  {
+    "company_name": "AMRYT PHARMACEUTICALS DAC",
+    "short_name": "AMRYT"
+  },
+  {
+    "company_name": "ANFARM HELLAS S.A.",
+    "short_name": "ANFARM"
+  },
+  {
+    "company_name": "ANGELINI PHARMA S.P.A.",
+    "short_name": "ANGELINI"
+  },
+  {
+    "company_name": "ANGELINI PHARMA ÖSTERREICH GMBH",
+    "short_name": "ANGELINI"
+  },
+  {
+    "company_name": "ANISAPHARM DISTRIBUTION S.R",
+    "short_name": "ANISAPHARM"
+  },
+  {
+    "company_name": "ANISAPHARM DISTRIBUTION S.R.L.",
+    "short_name": "ANISAPHARM"
+  },
+  {
+    "company_name": "ANPHARM PRZEDSIEBIORSTWO FARMACEUTYCZNE S.A.",
+    "short_name": "ANPHARM"
+  },
+  {
+    "company_name": "ANTIBIOTICE S.A.",
+    "short_name": "ANTIBIOTICE"
+  },
+  {
+    "company_name": "AOP ORPHAN PHARMACEUTICALS AG",
+    "short_name": "AOP"
+  },
+  {
+    "company_name": "AOP ORPHAN PHARMACEUTICALS GMBH",
+    "short_name": "AOP"
+  },
+  {
+    "company_name": "APC INSTYTUT SP. Z O.O.",
+    "short_name": "APC"
+  },
+  {
+    "company_name": "APTA MEDICA INTERNACIONAL D.O.O.",
+    "short_name": "APTA"
+  },
+  {
+    "company_name": "AQVIDA GMBH",
+    "short_name": "AQVIDA"
+  },
+  {
+    "company_name": "ARENA GROUP S.A.",
+    "short_name": "ARENA"
+  },
+  {
+    "company_name": "ARGENX BV",
+    "short_name": "ARGENX"
+  },
+  {
+    "company_name": "AS GRINDEKS",
+    "short_name": "GRINDEKS"
+  },
+  {
+    "company_name": "AS KALCEKS",
+    "short_name": "KALCEKS"
+  },
+  {
+    "company_name": "ASCENDIS PHARMA BONE DISEASES A/S",
+    "short_name": "ASCENDIS"
+  },
+  {
+    "company_name": "ASPEN PHARMA TRADING LIMITED",
+    "short_name": "ASPEN"
+  },
+  {
+    "company_name": "ASPIRE PHARMA (MALTA) LIMITED",
+    "short_name": "ASPIRE"
+  },
+  {
+    "company_name": "ASTELLAS PHARMA EUROPE B.V.",
+    "short_name": "ASTELLAS"
+  },
+  {
+    "company_name": "ASTRA ZENECA AB",
+    "short_name": "ASTRA"
+  },
+  {
+    "company_name": "ASTRAZENECA AB",
+    "short_name": "ASTRAZENECA"
+  },
+  {
+    "company_name": "ATNAHS PHARMA NETHERLANDS B.V.",
+    "short_name": "ATNAHS"
+  },
+  {
+    "company_name": "AUROBINDO PHARMA (MALTA) LIMITED",
+    "short_name": "AUROBINDO"
+  },
+  {
+    "company_name": "AZIENDE CHIMICHE RIUNITE ANGELINI FRANCESCO",
+    "short_name": "AZIENDE"
+  },
+  {
+    "company_name": "B. BRAUN AVITUM AG",
+    "short_name": "BRAUN"
+  },
+  {
+    "company_name": "B. BRAUN MELSUNGEN A.G.",
+    "short_name": "BRAUN"
+  },
+  {
+    "company_name": "B. BRAUN MELSUNGEN AG",
+    "short_name": "BRAUN"
+  },
+  {
+    "company_name": "BASF AS",
+    "short_name": "BASF"
+  },
+  {
+    "company_name": "BASILEA PHARMACEUTICA DEUTSCHLAND GMBH",
+    "short_name": "BASILEA"
+  },
+  {
+    "company_name": "BAUSCH + LOMB IRELAND LIMITED",
+    "short_name": "BAUSCH"
+  },
+  {
+    "company_name": "BAUSCH HEALTH IRELAND LIMITED",
+    "short_name": "BAUSCH"
+  },
+  {
+    "company_name": "BAUSCH+LOMB IRELAND LIMIT",
+    "short_name": "BAUSCH+LOMB"
+  },
+  {
+    "company_name": "BAVARIAN NORDIC A/S",
+    "short_name": "BAVARIAN"
+  },
+  {
+    "company_name": "BAXALTA INNOVATIONS GMBH",
+    "short_name": "BAXALTA"
+  },
+  {
+    "company_name": "BAXTER HEALTHCARE S.R.L.",
+    "short_name": "BAXTER"
+  },
+  {
+    "company_name": "BAXTER HOLDING B.V.",
+    "short_name": "BAXTER"
+  },
+  {
+    "company_name": "BAXTER SA",
+    "short_name": "BAXTER"
+  },
+  {
+    "company_name": "BAYER AG",
+    "short_name": "BAYER"
+  },
+  {
+    "company_name": "BAYER S.R.L.",
+    "short_name": "BAYER"
+  },
+  {
+    "company_name": "BEONE MEDICINES IRELAND LIMITED",
+    "short_name": "BEONE"
+  },
+  {
+    "company_name": "BERES PHARMACEUTICALS CO. LTD.",
+    "short_name": "BERES"
+  },
+  {
+    "company_name": "BERES PHARMACEUTICALS LTD.",
+    "short_name": "BERES"
+  },
+  {
+    "company_name": "BERLIN",
+    "short_name": "BERLIN"
+  },
+  {
+    "company_name": "BESINS HEALTHCARE",
+    "short_name": "BESINS"
+  },
+  {
+    "company_name": "BESINS HEALTHCARE SA",
+    "short_name": "BESINS"
+  },
+  {
+    "company_name": "BESMAX PHARMA SOLUTIONS S.R.L.",
+    "short_name": "BESMAX"
+  },
+  {
+    "company_name": "BESTA MED LTD.",
+    "short_name": "BESTA"
+  },
+  {
+    "company_name": "BETAPHARM ARZNEIMITTEL GMBH",
+    "short_name": "BETAPHARM"
+  },
+  {
+    "company_name": "BIAL",
+    "short_name": "BIAL"
+  },
+  {
+    "company_name": "BILLEV PHARMA APS",
+    "short_name": "BILLEV"
+  },
+  {
+    "company_name": "BIO EEL S.R.L.",
+    "short_name": "BIO"
+  },
+  {
+    "company_name": "BIOCODEX",
+    "short_name": "BIOCODEX"
+  },
+  {
+    "company_name": "BIOCRYST IRELAND LIMITED",
+    "short_name": "BIOCRYST"
+  },
+  {
+    "company_name": "BIOEEL MANUFACTURING S.R.L.",
+    "short_name": "BIOEEL"
+  },
+  {
+    "company_name": "BIOEEL S.R.L.",
+    "short_name": "BIOEEL"
+  },
+  {
+    "company_name": "BIOFARM S.A.",
+    "short_name": "BIOFARM"
+  },
+  {
+    "company_name": "BIOGEN NETHERLANDS B.V.",
+    "short_name": "BIOGEN"
+  },
+  {
+    "company_name": "BIOLOGISCHE HEILMITTEL HEEL GMBH",
+    "short_name": "BIOLOGISCHE"
+  },
+  {
+    "company_name": "BIOMARIN INTERNATIONAL LIMITED",
+    "short_name": "BIOMARIN"
+  },
+  {
+    "company_name": "BIONORICA SE",
+    "short_name": "BIONORICA"
+  },
+  {
+    "company_name": "BIONTECH MANUFACTURING GMBH",
+    "short_name": "BIONTECH"
+  },
+  {
+    "company_name": "BIOPROJET PHARMA",
+    "short_name": "BIOPROJET"
+  },
+  {
+    "company_name": "BIOSIMILAR COLLABORATIONS IRELAND LIMITED",
+    "short_name": "BIOSIMILAR"
+  },
+  {
+    "company_name": "BIOTECH PHARMA LIMITED",
+    "short_name": "BIOTECH"
+  },
+  {
+    "company_name": "BIOTEHNOS S.A.",
+    "short_name": "BIOTEHNOS"
+  },
+  {
+    "company_name": "BIOTEST PHARMA GMBH",
+    "short_name": "BIOTEST"
+  },
+  {
+    "company_name": "BLUE BIO PHARMACEUTICALS LIMITED",
+    "short_name": "BLUE"
+  },
+  {
+    "company_name": "BLUEPRINT MEDICINES (NETHERLANDS) B.V.",
+    "short_name": "BLUEPRINT"
+  },
+  {
+    "company_name": "BOEHRINGER INGELHEIM INT. GMBH",
+    "short_name": "BOEHRINGER INGELHEIM"
+  },
+  {
+    "company_name": "BOEHRINGER INGELHEIM INTERNATIONAL GMBH",
+    "short_name": "BOEHRINGER INGELHEIM"
+  },
+  {
+    "company_name": "BOIRON",
+    "short_name": "BOIRON"
+  },
+  {
+    "company_name": "BRACCO IMAGING S.P.A.",
+    "short_name": "BRACCO"
+  },
+  {
+    "company_name": "BRACCO INTERNATIONAL B.V.",
+    "short_name": "BRACCO"
+  },
+  {
+    "company_name": "BRISTOL",
+    "short_name": "BRISTOL"
+  },
+  {
+    "company_name": "BRISTOL MYERS SQUIBB KFT",
+    "short_name": "BRISTOL"
+  },
+  {
+    "company_name": "BRISTOL MYERS SQUIBB PHARMA EEIG",
+    "short_name": "BRISTOL"
+  },
+  {
+    "company_name": "BROWN & BURK IR LIMITED",
+    "short_name": "BROWN"
+  },
+  {
+    "company_name": "BRUSCHETTINI S.R.L.",
+    "short_name": "BRUSCHETTINI"
+  },
+  {
+    "company_name": "C.N. UNIFARM S.A.",
+    "short_name": "UNIFARM"
+  },
+  {
+    "company_name": "CASEN RECORDATI, S.L.",
+    "short_name": "CASEN"
+  },
+  {
+    "company_name": "CASSELLA",
+    "short_name": "CASSELLA"
+  },
+  {
+    "company_name": "CASSIOPEA S.P.A.",
+    "short_name": "CASSIOPEA"
+  },
+  {
+    "company_name": "CELLTRION HEALTHCARE HUNGARY KFT.",
+    "short_name": "CELLTRION"
+  },
+  {
+    "company_name": "CEMAG CARE",
+    "short_name": "CEMAG"
+  },
+  {
+    "company_name": "CESRA ARZNEIMITTEL GMBH & CO. KG",
+    "short_name": "CESRA"
+  },
+  {
+    "company_name": "CHEFARO IRELAND DAC",
+    "short_name": "CHEFARO"
+  },
+  {
+    "company_name": "CHEMAX PHARMA LTD",
+    "short_name": "CHEMAX"
+  },
+  {
+    "company_name": "CHEMI S.P.A",
+    "short_name": "CHEMI"
+  },
+  {
+    "company_name": "CHEPLAPHARM ARZNEIMITTEL GMBH",
+    "short_name": "CHEPLAPHARM"
+  },
+  {
+    "company_name": "CHEPLAPHARM REGISTRATION GMBH",
+    "short_name": "CHEPLAPHARM"
+  },
+  {
+    "company_name": "CHIESI FARMACEUTICI S.P.A.",
+    "short_name": "CHIESI"
+  },
+  {
+    "company_name": "CHIESI PHARMACEUTICALS GMBH",
+    "short_name": "CHIESI"
+  },
+  {
+    "company_name": "CHIMIMPORTEXPORT",
+    "short_name": "CHIMIMPORTEXPORT"
+  },
+  {
+    "company_name": "CHIRMIS FARMIMPEX",
+    "short_name": "CHIRMIS"
+  },
+  {
+    "company_name": "CHIRMIS FARMIMPEX S.R.L.",
+    "short_name": "CHIRMIS"
+  },
+  {
+    "company_name": "CIPLA EUROPE N.V.",
+    "short_name": "CIPLA"
+  },
+  {
+    "company_name": "CIPLA EUROPE NV",
+    "short_name": "CIPLA"
+  },
+  {
+    "company_name": "CIS BIO INTERNATIONAL",
+    "short_name": "CIS"
+  },
+  {
+    "company_name": "CN UNIFARM S.A.",
+    "short_name": "UNIFARM"
+  },
+  {
+    "company_name": "COOPER CONSUMER HEALTH B.V.",
+    "short_name": "COOPER"
+  },
+  {
+    "company_name": "CORZA MEDICAL GMBH",
+    "short_name": "CORZA"
+  },
+  {
+    "company_name": "COVEX S.A.",
+    "short_name": "COVEX"
+  },
+  {
+    "company_name": "COVIS PHARMA EUROPE B.V.",
+    "short_name": "COVIS"
+  },
+  {
+    "company_name": "CROMA PHARMA GMBH",
+    "short_name": "CROMA"
+  },
+  {
+    "company_name": "CSL BEHRING GMBH",
+    "short_name": "CSL"
+  },
+  {
+    "company_name": "CURIUM NETHERLANDS B.V.",
+    "short_name": "CURIUM"
+  },
+  {
+    "company_name": "CURIUM PET FRANCE",
+    "short_name": "CURIUM"
+  },
+  {
+    "company_name": "CURIUM ROMANIA S.R.L.",
+    "short_name": "CURIUM"
+  },
+  {
+    "company_name": "CYATHUS EXQUIRERE PHARMAFORSCHUNGS GMBH",
+    "short_name": "CYATHUS"
+  },
+  {
+    "company_name": "DAIICHI SANKYO EUROPE GMBH",
+    "short_name": "DAIICHI"
+  },
+  {
+    "company_name": "DAR AL DAWA PHARMA S.R.L.",
+    "short_name": "DAR"
+  },
+  {
+    "company_name": "DECIPHERA PHARMACEUTICALS (NETHERLANDS) B.V.",
+    "short_name": "DECIPHERA"
+  },
+  {
+    "company_name": "DEMO S.A. PHARMACEUTICAL INDUSTRY",
+    "short_name": "DEMO"
+  },
+  {
+    "company_name": "DENTINOX GESELLSCHAFT FUR PH. PRÁP. LENK&SCHUPPAN",
+    "short_name": "DENTINOX"
+  },
+  {
+    "company_name": "DEPO MED SRL",
+    "short_name": "DEPO"
+  },
+  {
+    "company_name": "DESITIN ARZNEIMITTEL GMBH",
+    "short_name": "DESITIN"
+  },
+  {
+    "company_name": "DIAGNOSTIC GREEN LIMITED",
+    "short_name": "DIAGNOSTIC"
+  },
+  {
+    "company_name": "DIPHARMA ARZNEIMITTEL GMBH\u0002",
+    "short_name": "DIPHARMA"
+  },
+  {
+    "company_name": "DIRECT PHARMA LOGISTICS S.R.L.",
+    "short_name": "DIRECT"
+  },
+  {
+    "company_name": "DIURNAL EUROPE B.V",
+    "short_name": "DIURNAL"
+  },
+  {
+    "company_name": "DIVAPHARMA GMBH",
+    "short_name": "DIVAPHARMA"
+  },
+  {
+    "company_name": "DOLORGIET GMBH & CO. KG",
+    "short_name": "DOLORGIET"
+  },
+  {
+    "company_name": "DOMPE FARMACEUTICI S.P.A.",
+    "short_name": "DOMPE"
+  },
+  {
+    "company_name": "DR. A. & L. SCHMIDGALL GMBH&COKG",
+    "short_name": "DR. A"
+  },
+  {
+    "company_name": "DR. AUGUST WOLFF GMBH & CO. KG ARZNEIMITTEL",
+    "short_name": "DR. AUGUST"
+  },
+  {
+    "company_name": "DR. B. SCHEFFLER NACHF. GMBH & CO. KG",
+    "short_name": "DR. B"
+  },
+  {
+    "company_name": "DR. FALK PHARMA GMBH",
+    "short_name": "DR. FALK"
+  },
+  {
+    "company_name": "DR. GERHARD MANN CHEM",
+    "short_name": "DR. GERHARD"
+  },
+  {
+    "company_name": "DR. LOGES + CO. GMBH",
+    "short_name": "DR. LOGES"
+  },
+  {
+    "company_name": "DR. MAX PHARMA S.R.O.",
+    "short_name": "DR. MAX"
+  },
+  {
+    "company_name": "DR. MAX S.R.L.",
+    "short_name": "DR. MAX"
+  },
+  {
+    "company_name": "DR. REDDY'S LABORATORIES ROMANIA S.R.L.",
+    "short_name": "DR. REDDY'S"
+  },
+  {
+    "company_name": "DR. THEISS NATURWAREN GMBH",
+    "short_name": "DR. THEISS"
+  },
+  {
+    "company_name": "DR. WILLMAR SCHWABE GMBH & CO. KG",
+    "short_name": "DR. WILLMAR"
+  },
+  {
+    "company_name": "E.I.P.I.CO MED S.R.L.",
+    "short_name": "CO"
+  },
+  {
+    "company_name": "EBEWE PHARMA GES.M.B.H. NFG. KG",
+    "short_name": "EBEWE"
+  },
+  {
+    "company_name": "ECKERT&ZIEGLER RADIOPHARMA GMBH",
+    "short_name": "ECKERT&ZIEGLER"
+  },
+  {
+    "company_name": "EFFIK",
+    "short_name": "EFFIK"
+  },
+  {
+    "company_name": "EGIS PARMACEUTICALS PLC",
+    "short_name": "EGIS"
+  },
+  {
+    "company_name": "EGIS PHARMACEUTICALS P.L.C.",
+    "short_name": "EGIS"
+  },
+  {
+    "company_name": "EGIS PHARMACEUTICALS PLC",
+    "short_name": "EGIS"
+  },
+  {
+    "company_name": "EISAI GMBH",
+    "short_name": "EISAI"
+  },
+  {
+    "company_name": "ELI LILLY AND COMPANY (IRELAND) LIMITED",
+    "short_name": "ELI LILLY"
+  },
+  {
+    "company_name": "ELI LILLY NEDERLAND B.V.",
+    "short_name": "ELI LILLY"
+  },
+  {
+    "company_name": "ELI LILLY SA",
+    "short_name": "ELI LILLY"
+  },
+  {
+    "company_name": "ENDOCEUTICS S.A.",
+    "short_name": "ENDOCEUTICS"
+  },
+  {
+    "company_name": "ENEO PHARMACEUTICALS S.R.O.",
+    "short_name": "ENEO"
+  },
+  {
+    "company_name": "ENGELHARD ARZNEIMITTEL GMBH & CO. KG",
+    "short_name": "ENGELHARD"
+  },
+  {
+    "company_name": "ENNOGEN HEALTHCARE (EUROPE) LIMITED",
+    "short_name": "ENNOGEN"
+  },
+  {
+    "company_name": "EPICEPT GMBH",
+    "short_name": "EPICEPT"
+  },
+  {
+    "company_name": "ESSENTIAL PHARMA LIMITED",
+    "short_name": "ESSENTIAL"
+  },
+  {
+    "company_name": "ESTEVE PHARMACEUTICALS S.A.",
+    "short_name": "ESTEVE"
+  },
+  {
+    "company_name": "EVER  NEURO PHARMA GMBH",
+    "short_name": "EVER"
+  },
+  {
+    "company_name": "EVER VALINJECT GMBH",
+    "short_name": "EVER"
+  },
+  {
+    "company_name": "EVOLAN PHARMA AB",
+    "short_name": "EVOLAN"
+  },
+  {
+    "company_name": "EWOPHARMA INTERNATIONAL, S.R.O.",
+    "short_name": "EWOPHARMA"
+  },
+  {
+    "company_name": "EXELGYN",
+    "short_name": "EXELGYN"
+  },
+  {
+    "company_name": "EXELTIS HEALTHCARE, S.L.",
+    "short_name": "EXELTIS"
+  },
+  {
+    "company_name": "EXELTIS POLAND SP. Z O. O.",
+    "short_name": "EXELTIS"
+  },
+  {
+    "company_name": "F.I.R.M.A. S.p.a. (MENARINI GROUP)",
+    "short_name": "F"
+  },
+  {
+    "company_name": "F.TRENKA CHEMISCH",
+    "short_name": "TRENKA"
+  },
+  {
+    "company_name": "FAES FARMA, S.A.",
+    "short_name": "FAES"
+  },
+  {
+    "company_name": "FARCO",
+    "short_name": "FARCO"
+  },
+  {
+    "company_name": "FARMACEUTICA BIOCHEM INTERNATIONAL S.R.L.",
+    "short_name": "FARMACEUTICA"
+  },
+  {
+    "company_name": "FARMACEUTICA REMEDIA DISTRIBUTION&LOGISTICS S.R.L.",
+    "short_name": "FARMACEUTICA"
+  },
+  {
+    "company_name": "FARMACIST MAN S.R.L.",
+    "short_name": "FARMACIST"
+  },
+  {
+    "company_name": "FARMACOM S.A.",
+    "short_name": "FARMACOM"
+  },
+  {
+    "company_name": "FARMAKA SRL",
+    "short_name": "FARMAKA"
+  },
+  {
+    "company_name": "FARMALIDER S.A.",
+    "short_name": "FARMALIDER"
+  },
+  {
+    "company_name": "FARMEX COMPANY S.R.L.",
+    "short_name": "FARMEX"
+  },
+  {
+    "company_name": "FARMEXIM S.A.",
+    "short_name": "FARMEXIM"
+  },
+  {
+    "company_name": "FELSIN FARM S.R.L.",
+    "short_name": "FELSIN"
+  },
+  {
+    "company_name": "FERRER INTERNACIONAL, S.A.",
+    "short_name": "FERRER"
+  },
+  {
+    "company_name": "FERRING GMBH",
+    "short_name": "FERRING"
+  },
+  {
+    "company_name": "FERRING PHARMACEUTICALS A/S",
+    "short_name": "FERRING"
+  },
+  {
+    "company_name": "FIDELIO FARM SRL",
+    "short_name": "FIDELIO"
+  },
+  {
+    "company_name": "FIDIA FARMACEUTICI S.P.A.",
+    "short_name": "FIDIA"
+  },
+  {
+    "company_name": "FITERMAN PHARMA S.R.L.",
+    "short_name": "FITERMAN"
+  },
+  {
+    "company_name": "FORMYCON AG",
+    "short_name": "FORMYCON"
+  },
+  {
+    "company_name": "FRESENIUS KABI AB",
+    "short_name": "FRESENIUS KABI"
+  },
+  {
+    "company_name": "FRESENIUS KABI DEUTSCHLAND GMBH",
+    "short_name": "FRESENIUS KABI"
+  },
+  {
+    "company_name": "FRESENIUS KABI ROMANIA S.R.L.",
+    "short_name": "FRESENIUS"
+  },
+  {
+    "company_name": "FRESENIUS KABI ROMANIA SR.L.",
+    "short_name": "FRESENIUS"
+  },
+  {
+    "company_name": "FRESENIUS MEDICAL CARE DEUTSCHLAND GMBH",
+    "short_name": "FRESENIUS"
+  },
+  {
+    "company_name": "FRESENIUS MEDICAL CARE NEPHROLOGICA DEUTSCHLAND GM",
+    "short_name": "FRESENIUS"
+  },
+  {
+    "company_name": "FRONTIER BIOPHARMA SP. Z O.O.",
+    "short_name": "FRONTIER"
+  },
+  {
+    "company_name": "G.L. PHARMA GMBH",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "G.T.S. SOLUTION SRL",
+    "short_name": "SOLUTION"
+  },
+  {
+    "company_name": "GALDERMA INTERNATIONAL",
+    "short_name": "GALDERMA"
+  },
+  {
+    "company_name": "GALENICA PHARMACEUTICAL INDUSTRY S.A.",
+    "short_name": "GALENICA"
+  },
+  {
+    "company_name": "GALENICA S.A.",
+    "short_name": "GALENICA"
+  },
+  {
+    "company_name": "GALENIKA INTERNATIONAL KFT.",
+    "short_name": "GALENIKA"
+  },
+  {
+    "company_name": "GE HEALTHCARE AS",
+    "short_name": "GE"
+  },
+  {
+    "company_name": "GE HEALTHCARE B.V.",
+    "short_name": "GE"
+  },
+  {
+    "company_name": "GEBRO PHARMA GMBH",
+    "short_name": "GEBRO"
+  },
+  {
+    "company_name": "GEDEON RICHTER PLC.",
+    "short_name": "GEDEON RICHTER"
+  },
+  {
+    "company_name": "GEDEON RICHTER ROMANIA S.A.",
+    "short_name": "GEDEON RICHTER"
+  },
+  {
+    "company_name": "GEISER PHARMA S.L.",
+    "short_name": "GEISER"
+  },
+  {
+    "company_name": "GEMAX PHARMA S.R.O.",
+    "short_name": "GEMAX"
+  },
+  {
+    "company_name": "GENERINOBEL GMBH",
+    "short_name": "GENERINOBEL"
+  },
+  {
+    "company_name": "GENETIC S.P.A.",
+    "short_name": "GENETIC"
+  },
+  {
+    "company_name": "GENNISIUM PHARMA",
+    "short_name": "GENNISIUM"
+  },
+  {
+    "company_name": "GENTIUM SRL",
+    "short_name": "GENTIUM"
+  },
+  {
+    "company_name": "GENZYME EUROPE B.V.",
+    "short_name": "GENZYME"
+  },
+  {
+    "company_name": "GILEAD SCIENCE INTERNATIONAL LIMITED",
+    "short_name": "GILEAD"
+  },
+  {
+    "company_name": "GILEAD SCIENCES INTERNATIONAL LTD",
+    "short_name": "GILEAD"
+  },
+  {
+    "company_name": "GILEAD SCIENCES IRELAND UC",
+    "short_name": "GILEAD"
+  },
+  {
+    "company_name": "GINELADIUS, S.L.",
+    "short_name": "GINELADIUS"
+  },
+  {
+    "company_name": "GLAXO SMITHKLINE BIOLOGICALS SA",
+    "short_name": "GLAXO"
+  },
+  {
+    "company_name": "GLAXOSMITHKLINE (GSK) S.R.L.",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GLAXOSMITHKLINE (IRELAND) LIMITED",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GLAXOSMITHKLINE BIOLOGICALS S.A.",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GLAXOSMITHKLINE TRADING SERVICES LIMITED",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GLAXOSMITHKLINE TRADING SERVICES LIMITED\u0002",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GLENMARK PHARMACEUTICALS S.R.O.",
+    "short_name": "GLENMARK"
+  },
+  {
+    "company_name": "GLENWOOD GMBH PHARMAZEUTISCHE ERZEUGNISSE",
+    "short_name": "GLENWOOD"
+  },
+  {
+    "company_name": "GREENCANGO KFT.",
+    "short_name": "GREENCANGO"
+  },
+  {
+    "company_name": "GRUNENTHAL PHARMACEUTICALS GMBH & CO. KG",
+    "short_name": "GRUNENTHAL"
+  },
+  {
+    "company_name": "GRÜNENTHAL GMBH",
+    "short_name": "GRÜNENTHAL"
+  },
+  {
+    "company_name": "GSK TRADING SERVICES LTD.",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GSK VACCINES S.R.L.",
+    "short_name": "GSK"
+  },
+  {
+    "company_name": "GUERBET",
+    "short_name": "GUERBET"
+  },
+  {
+    "company_name": "H. LUNDBECK A/S",
+    "short_name": "LUNDBECK"
+  },
+  {
+    "company_name": "HALEON ROMANIA S.R.L.",
+    "short_name": "HALEON"
+  },
+  {
+    "company_name": "HAMELN PHARMA GMBH",
+    "short_name": "HAMELN"
+  },
+  {
+    "company_name": "HEATON K.S.",
+    "short_name": "HEATON"
+  },
+  {
+    "company_name": "HELSINN BIREX PHARMACEUTICALS LTD.",
+    "short_name": "HELSINN"
+  },
+  {
+    "company_name": "HENNIG ARZNEIMITTEL GMBH & CO.KG",
+    "short_name": "HENNIG"
+  },
+  {
+    "company_name": "HEXAL AG",
+    "short_name": "HEXAL"
+  },
+  {
+    "company_name": "HORUS PHARMA",
+    "short_name": "HORUS"
+  },
+  {
+    "company_name": "HYPERICUM S.R.L.",
+    "short_name": "HYPERICUM"
+  },
+  {
+    "company_name": "IASIS PHARMACEUTICALS HELLAS S.A.",
+    "short_name": "IASIS"
+  },
+  {
+    "company_name": "IBSA FARMACEUTICI ITALIA SRL",
+    "short_name": "IBSA"
+  },
+  {
+    "company_name": "IMECO S.A.",
+    "short_name": "IMECO"
+  },
+  {
+    "company_name": "IMMEDICA PHARMA AB",
+    "short_name": "IMMEDICA"
+  },
+  {
+    "company_name": "IMMUNOCORE IRELAND LIMITED",
+    "short_name": "IMMUNOCORE"
+  },
+  {
+    "company_name": "INCYTE BIOSCIENCES DISTRIBUTION B.V.",
+    "short_name": "INCYTE"
+  },
+  {
+    "company_name": "INDOCO REMEDIES CZECH S.R.O",
+    "short_name": "INDOCO"
+  },
+  {
+    "company_name": "INFAI",
+    "short_name": "INFAI"
+  },
+  {
+    "company_name": "INFECTOPHARM ARZNEIMITTEL UND CONSILIUM GMBH",
+    "short_name": "INFECTOPHARM"
+  },
+  {
+    "company_name": "INFOMED FLUIDS S.R.L.",
+    "short_name": "INFOMED"
+  },
+  {
+    "company_name": "INN",
+    "short_name": "INN"
+  },
+  {
+    "company_name": "INSTITUTO GRIFOLS, S.A.",
+    "short_name": "GRIFOLS"
+  },
+  {
+    "company_name": "INSTYTUT BIOTECHNOLOGII SUROWIC I SZCZEPIONEK (IBSS) BIOMED S.A.",
+    "short_name": "INSTYTUT"
+  },
+  {
+    "company_name": "IPERBOREAL PHARMA S.R.L.",
+    "short_name": "IPERBOREAL"
+  },
+  {
+    "company_name": "IPSEN PHARMA",
+    "short_name": "IPSEN"
+  },
+  {
+    "company_name": "IRCON S.R.L.",
+    "short_name": "IRCON"
+  },
+  {
+    "company_name": "IRE",
+    "short_name": "IRE"
+  },
+  {
+    "company_name": "ITALFARMACO S.P.A.",
+    "short_name": "ITALFARMACO"
+  },
+  {
+    "company_name": "J.J. BISHOP HEALTH A.S.",
+    "short_name": "BISHOP"
+  },
+  {
+    "company_name": "JANSSEN",
+    "short_name": "JANSSEN"
+  },
+  {
+    "company_name": "JAZZ PHARMACEUTICALS IRELAND LTD.",
+    "short_name": "JAZZ"
+  },
+  {
+    "company_name": "JUTA PHARMA GMBH",
+    "short_name": "JUTA"
+  },
+  {
+    "company_name": "KARO HEALTHCARE AB",
+    "short_name": "KARO"
+  },
+  {
+    "company_name": "KARO PHARMA AB",
+    "short_name": "KARO"
+  },
+  {
+    "company_name": "KEDRION S.P.A.",
+    "short_name": "KEDRION"
+  },
+  {
+    "company_name": "KITE PHARMA EU B.V.",
+    "short_name": "KITE"
+  },
+  {
+    "company_name": "KREWEL MEUSELBACH GMBH",
+    "short_name": "KREWEL"
+  },
+  {
+    "company_name": "KRKA, D.D., NOVO MESTO",
+    "short_name": "KRKA"
+  },
+  {
+    "company_name": "KRYSTAL BIOTECH NETHERLANDS, B.V.",
+    "short_name": "KRYSTAL"
+  },
+  {
+    "company_name": "KWIZDA PHARMA GMBH",
+    "short_name": "KWIZDA"
+  },
+  {
+    "company_name": "KYOWA KIRIN HOLDINGS B.V.",
+    "short_name": "KYOWA"
+  },
+  {
+    "company_name": "LAB. BOIRON",
+    "short_name": "LAB"
+  },
+  {
+    "company_name": "LAB. BOUCHARA",
+    "short_name": "LAB"
+  },
+  {
+    "company_name": "LAB. EXPANSCIENCE",
+    "short_name": "LAB"
+  },
+  {
+    "company_name": "LAB. GUIDOTTI SPA",
+    "short_name": "LAB"
+  },
+  {
+    "company_name": "LABORATOIRE AGUETTANT",
+    "short_name": "LABORATOIRE"
+  },
+  {
+    "company_name": "LABORATOIRE HRA PHARMA",
+    "short_name": "LABORATOIRE"
+  },
+  {
+    "company_name": "LABORATOIRE INNOTECH INTERNATIONAL",
+    "short_name": "LABORATOIRE"
+  },
+  {
+    "company_name": "LABORATOIRE X.O",
+    "short_name": "LABORATOIRE"
+  },
+  {
+    "company_name": "LABORATOIRES BAILLEUL S.A.",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES BESINS INTERNATIONAL",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES BOIRON",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES INNOTHERA",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES JUVISÉ PHARMACEUTICALS",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES MAYOLY SPINDLER",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES THEA",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES THEA S.A.S.",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATOIRES URGO HEALTHCARE",
+    "short_name": "LABORATOIRES"
+  },
+  {
+    "company_name": "LABORATORIES THEA",
+    "short_name": "LABORATORIES"
+  },
+  {
+    "company_name": "LABORATORIOS BASI",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS FARMACEUTICOS ROVI, S.A.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS INIBSA S.A.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS LICONSA, S.A.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS NORMON S.A.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS SALVAT, S.A.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATORIOS TILLOMED SPAIN S.L.",
+    "short_name": "LABORATORIOS"
+  },
+  {
+    "company_name": "LABORATÓRIO MEDINFAR",
+    "short_name": "LABORATÓRIO"
+  },
+  {
+    "company_name": "LABORMED PHARMA S.A.",
+    "short_name": "LABORMED"
+  },
+  {
+    "company_name": "LANNACHER HEILMITTEL GES.M.B.H.",
+    "short_name": "LANNACHER"
+  },
+  {
+    "company_name": "LANTHEUS MI UK",
+    "short_name": "LANTHEUS"
+  },
+  {
+    "company_name": "LAROPHARM S.R.L.",
+    "short_name": "LAROPHARM"
+  },
+  {
+    "company_name": "LAVIPHARM S.A.",
+    "short_name": "LAVIPHARM"
+  },
+  {
+    "company_name": "LEK PHARMACEUTICALS D.D.",
+    "short_name": "LEK"
+  },
+  {
+    "company_name": "LEO PHARMA A/S",
+    "short_name": "LEO PHARMA"
+  },
+  {
+    "company_name": "LES LAB. SERVIER",
+    "short_name": "LES"
+  },
+  {
+    "company_name": "LES LABORATOIRES SERVIER",
+    "short_name": "LES"
+  },
+  {
+    "company_name": "LG CHEM LIFE SCIENCES POLAND SP. ZO.O.",
+    "short_name": "LG"
+  },
+  {
+    "company_name": "LILLY FRANCE S.A.S.",
+    "short_name": "LILLY"
+  },
+  {
+    "company_name": "LINDE GAZ MAGYARORSZAG ZRT.",
+    "short_name": "LINDE"
+  },
+  {
+    "company_name": "LINDE GAZ ROMANIA S.R.L.",
+    "short_name": "LINDE"
+  },
+  {
+    "company_name": "LINDE HEALTHCARE AB",
+    "short_name": "LINDE"
+  },
+  {
+    "company_name": "LINDE SVERIGE AB",
+    "short_name": "LINDE"
+  },
+  {
+    "company_name": "LIPOMED GMBH",
+    "short_name": "LIPOMED"
+  },
+  {
+    "company_name": "M.C.M. KLOSTERFRAU VERTRIEBSGESELLSCHAFT MBH",
+    "short_name": "KLOSTERFRAU"
+  },
+  {
+    "company_name": "MABXIENCE RESEARCH SL",
+    "short_name": "MABXIENCE"
+  },
+  {
+    "company_name": "MAGISTRA C & C",
+    "short_name": "MAGISTRA"
+  },
+  {
+    "company_name": "MAGISTRA C&C S.R.L.",
+    "short_name": "MAGISTRA"
+  },
+  {
+    "company_name": "MAGNAPHARM MARKETING & SALES ROMANIA S.R.L.",
+    "short_name": "MAGNAPHARM"
+  },
+  {
+    "company_name": "MAGNAPHARM SK S.R.O.",
+    "short_name": "MAGNAPHARM"
+  },
+  {
+    "company_name": "MAKPHARM D.O.O.",
+    "short_name": "MAKPHARM"
+  },
+  {
+    "company_name": "MAPAEX CONSUMER HEALTHCARE (IRELAND) PRIVATE LIMITED",
+    "short_name": "MAPAEX"
+  },
+  {
+    "company_name": "MAYOLY PHARMA FRANCE",
+    "short_name": "MAYOLY"
+  },
+  {
+    "company_name": "MCNEIL AB",
+    "short_name": "MCNEIL"
+  },
+  {
+    "company_name": "MCNEIL HEALTHCARE (IRELAND) LIMITED",
+    "short_name": "MCNEIL"
+  },
+  {
+    "company_name": "MEBRA SRL",
+    "short_name": "MEBRA"
+  },
+  {
+    "company_name": "MEDAC GESELLSCAFT FUR KLINISCHE SPEZIALPRÄPARATE",
+    "short_name": "MEDAC"
+  },
+  {
+    "company_name": "MEDAC GESELLSCHAFT FÜR KLINISCHE SPEZIALPRÄPARATE",
+    "short_name": "MEDAC"
+  },
+  {
+    "company_name": "MEDICE PHARMA GMBH & CO. KG",
+    "short_name": "MEDICE"
+  },
+  {
+    "company_name": "MEDIS GMBH",
+    "short_name": "MEDIS"
+  },
+  {
+    "company_name": "MEDITRINA PHARMACEUTICALS LTD",
+    "short_name": "MEDITRINA"
+  },
+  {
+    "company_name": "MEDIWOUND GERMANY GMBH",
+    "short_name": "MEDIWOUND"
+  },
+  {
+    "company_name": "MEDOCHEMIE LIMITED",
+    "short_name": "MEDOCHEMIE"
+  },
+  {
+    "company_name": "MEDOCHEMIE LTD.",
+    "short_name": "MEDOCHEMIE"
+  },
+  {
+    "company_name": "MEDOCHEMIE ROMANIA SRL",
+    "short_name": "MEDOCHEMIE"
+  },
+  {
+    "company_name": "MEDUMAN S.A.",
+    "short_name": "MEDUMAN"
+  },
+  {
+    "company_name": "MENARINI INTERNATIONAL OPERATIONS LUXEMBOURG S.A.",
+    "short_name": "MENARINI"
+  },
+  {
+    "company_name": "MERCK EUROPE B.V.",
+    "short_name": "MERCK"
+  },
+  {
+    "company_name": "MERCK ROMANIA SRL",
+    "short_name": "MERCK"
+  },
+  {
+    "company_name": "MERCK SANTE S.A.S",
+    "short_name": "MERCK"
+  },
+  {
+    "company_name": "MERCK SHARP & DOHME B.V.",
+    "short_name": "MERCK"
+  },
+  {
+    "company_name": "MERCK SHARP & DOHME ROMANIA S.R.L.",
+    "short_name": "MERCK"
+  },
+  {
+    "company_name": "MERUS LABS LUXCO II S.A R.L.",
+    "short_name": "MERUS"
+  },
+  {
+    "company_name": "MERUS LABS LUXCO II S.À.R.L.",
+    "short_name": "MERUS"
+  },
+  {
+    "company_name": "MERZ PHARMACEUTICALS GMBH",
+    "short_name": "MERZ"
+  },
+  {
+    "company_name": "MERZ THERAPEUTICS GMBH",
+    "short_name": "MERZ"
+  },
+  {
+    "company_name": "MESSER ROMANIA GAZ S.R.L.",
+    "short_name": "MESSER"
+  },
+  {
+    "company_name": "MIBE GMBH ARZNEIMITTEL",
+    "short_name": "MIBE"
+  },
+  {
+    "company_name": "MIDAS PHARMA GMBH",
+    "short_name": "MIDAS"
+  },
+  {
+    "company_name": "MIP PHARMA GMBH",
+    "short_name": "MIP"
+  },
+  {
+    "company_name": "MIRUM PHARMACEUTICALS INTERNATIONAL B.V.",
+    "short_name": "MIRUM"
+  },
+  {
+    "company_name": "MITEM PHARMA",
+    "short_name": "MITEM"
+  },
+  {
+    "company_name": "MODERNA BIOTECH SPAIN, S.L",
+    "short_name": "MODERNA"
+  },
+  {
+    "company_name": "MSN LABS EUROPE LIMITED",
+    "short_name": "MSN"
+  },
+  {
+    "company_name": "MUCOS PHARMA GMBH&CO.",
+    "short_name": "MUCOS"
+  },
+  {
+    "company_name": "MUCOS PHARMA GMBH&CO.KG",
+    "short_name": "MUCOS"
+  },
+  {
+    "company_name": "MUNDIPHARMA CORPORATION (IRELAND) LIMITED",
+    "short_name": "MUNDIPHARMA"
+  },
+  {
+    "company_name": "MUNDIPHARMA GES.M.B.H.",
+    "short_name": "MUNDIPHARMA"
+  },
+  {
+    "company_name": "MYLAN IRE HEALTHCARE LIMITED",
+    "short_name": "MYLAN"
+  },
+  {
+    "company_name": "MYLAN PHARMACEUTICALS LIMITED",
+    "short_name": "MYLAN"
+  },
+  {
+    "company_name": "N.V. ORGANON",
+    "short_name": "ORGANON"
+  },
+  {
+    "company_name": "NARODOWE CENTRUM BADAN JADROWYCH",
+    "short_name": "NARODOWE"
+  },
+  {
+    "company_name": "NATUR PRODUKT ZDROVIT SP. Z O.O.",
+    "short_name": "NATUR"
+  },
+  {
+    "company_name": "NEOLA PHARMA S.R.L.",
+    "short_name": "NEOLA"
+  },
+  {
+    "company_name": "NEOVII BIOTECH GMBH",
+    "short_name": "NEOVII"
+  },
+  {
+    "company_name": "NEURAXPHARM ARZNEIMITTEL GMBH",
+    "short_name": "NEURAXPHARM"
+  },
+  {
+    "company_name": "NEURAXPHARM PHARMACEUTICALS, S.L.",
+    "short_name": "NEURAXPHARM"
+  },
+  {
+    "company_name": "NEURIM PHARMACEUTICALS EEC LIMITED",
+    "short_name": "NEURIM"
+  },
+  {
+    "company_name": "NEUROCRINE NETHERLANDS B.V.",
+    "short_name": "NEUROCRINE"
+  },
+  {
+    "company_name": "NICOBRAND LIMITED",
+    "short_name": "NICOBRAND"
+  },
+  {
+    "company_name": "NORDIC GROUP BV",
+    "short_name": "NORDIC"
+  },
+  {
+    "company_name": "NORGINE B.V.",
+    "short_name": "NORGINE"
+  },
+  {
+    "company_name": "NORIDEM ENTERPRISES LIMITED",
+    "short_name": "NORIDEM"
+  },
+  {
+    "company_name": "NORIDEM ENTERPRISES LIMITED\u0002",
+    "short_name": "NORIDEM"
+  },
+  {
+    "company_name": "NOUCOR HEALTH, S.A.",
+    "short_name": "NOUCOR"
+  },
+  {
+    "company_name": "NOVARTIS EUROPHARM LIMITED",
+    "short_name": "NOVARTIS"
+  },
+  {
+    "company_name": "NOVO NORDISK A/S",
+    "short_name": "NOVO"
+  },
+  {
+    "company_name": "NOVO NORDISK FARMA SRL",
+    "short_name": "NOVO"
+  },
+  {
+    "company_name": "NTC S.R.L.",
+    "short_name": "NTC"
+  },
+  {
+    "company_name": "NUTRA ESSENTIAL OTC S.L.",
+    "short_name": "NUTRA"
+  },
+  {
+    "company_name": "OCTAPHARMA (IP) SPRL",
+    "short_name": "OCTAPHARMA"
+  },
+  {
+    "company_name": "OCTAPHARMA AB",
+    "short_name": "OCTAPHARMA"
+  },
+  {
+    "company_name": "OMEDICAMED UNIPESSOAL LDA",
+    "short_name": "OMEDICAMED"
+  },
+  {
+    "company_name": "ONKO PHARMACEUTICALS BULGARIA LTD EOOD",
+    "short_name": "ONKO"
+  },
+  {
+    "company_name": "OPELLA HEALTHCAR ROMANIA S.R.L.",
+    "short_name": "OPELLA"
+  },
+  {
+    "company_name": "OPELLA HEALTHCARE ROMANIA SRL",
+    "short_name": "OPELLA"
+  },
+  {
+    "company_name": "ORESUND PHARMA APS",
+    "short_name": "ORESUND"
+  },
+  {
+    "company_name": "OREXIGEN THERAPEUTICS IRELAND LIMITED",
+    "short_name": "OREXIGEN"
+  },
+  {
+    "company_name": "ORGANON BIOSCIENCES S.R.L.",
+    "short_name": "ORGANON"
+  },
+  {
+    "company_name": "ORION CORPORATION",
+    "short_name": "ORION"
+  },
+  {
+    "company_name": "ORPHA",
+    "short_name": "ORPHA"
+  },
+  {
+    "company_name": "ORPHALAN",
+    "short_name": "ORPHALAN"
+  },
+  {
+    "company_name": "ORPHAN EUROPE SARL",
+    "short_name": "ORPHAN"
+  },
+  {
+    "company_name": "OTSUKA NOVEL PRODUCTS GMBH",
+    "short_name": "OTSUKA"
+  },
+  {
+    "company_name": "OTSUKA PHARMACEUTICAL NETHERLANDS B.V.",
+    "short_name": "OTSUKA"
+  },
+  {
+    "company_name": "P&G HEALTH GERMANY GMBH",
+    "short_name": "P&G"
+  },
+  {
+    "company_name": "PAION PHARMA GMBH",
+    "short_name": "PAION"
+  },
+  {
+    "company_name": "PANPHARMA",
+    "short_name": "PANPHARMA"
+  },
+  {
+    "company_name": "PATHEON SOFTGELS B.V.",
+    "short_name": "PATHEON"
+  },
+  {
+    "company_name": "PERRIGO ROMANIA S.R.L.",
+    "short_name": "PERRIGO"
+  },
+  {
+    "company_name": "PFIZER EUROPE MA EEIG",
+    "short_name": "PFIZER"
+  },
+  {
+    "company_name": "PFIZER IRELAND PHARMACEUTICALS UNLIMITED COMPANY",
+    "short_name": "PFIZER"
+  },
+  {
+    "company_name": "PFIZER ROMANIA S.R.L.",
+    "short_name": "PFIZER"
+  },
+  {
+    "company_name": "PHARCO IMPEX 93 S.R.L.",
+    "short_name": "PHARCO"
+  },
+  {
+    "company_name": "PHARMA MAR S.A.",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "PHARMA NET SOLUTIONS SRL",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "PHARMA PRO EXPRES S.R.L.",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "PHARMA PROMOTION S.R.L.",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "PHARMA S.A.",
+    "short_name": "PHARMA"
+  },
+  {
+    "company_name": "PHARMACEUTICAL DEVELOPMENT AND SERVICES S.R.L.",
+    "short_name": "PHARMACEUTICAL"
+  },
+  {
+    "company_name": "PHARMACEUTICAL INNOVATION SERVICES S.L.",
+    "short_name": "PHARMACEUTICAL"
+  },
+  {
+    "company_name": "PHARMACOSMOS A/S",
+    "short_name": "PHARMACOSMOS"
+  },
+  {
+    "company_name": "PHARMANOVIA A/S",
+    "short_name": "PHARMANOVIA"
+  },
+  {
+    "company_name": "PHARMASELECT INTERNATIONAL BETEILIGU GMBH",
+    "short_name": "PHARMASELECT"
+  },
+  {
+    "company_name": "PHARMASELECT INTERNATIONAL BETEILIGUNGS GMBH",
+    "short_name": "PHARMASELECT"
+  },
+  {
+    "company_name": "PHARMATHEN S.A.",
+    "short_name": "PHARMATHEN"
+  },
+  {
+    "company_name": "PHARMAZAC S.A.",
+    "short_name": "PHARMAZAC"
+  },
+  {
+    "company_name": "PHARMAZEUTISCHE  FABRIK MONTAVIT GES.M.B.H.",
+    "short_name": "PHARMAZEUTISCHE"
+  },
+  {
+    "company_name": "PHARMAZEUTISCHE FABRIK MONTAVIT GMBH",
+    "short_name": "PHARMAZEUTISCHE"
+  },
+  {
+    "company_name": "PHARMAZEUTISHCE FABRIK MONTAVIT GMBH",
+    "short_name": "PHARMAZEUTISHCE"
+  },
+  {
+    "company_name": "PHARMNET PLUS S.R.L.",
+    "short_name": "PHARMNET"
+  },
+  {
+    "company_name": "PHOENIX LABS UNLIMITED COMPANY",
+    "short_name": "PHOENIX"
+  },
+  {
+    "company_name": "PHOTONAMIC GMBH & CO. KG",
+    "short_name": "PHOTONAMIC"
+  },
+  {
+    "company_name": "PHYTOPHARM KLEKA S.A.",
+    "short_name": "PHYTOPHARM"
+  },
+  {
+    "company_name": "PIERRE FABRE MEDICAMENT",
+    "short_name": "PIERRE FABRE"
+  },
+  {
+    "company_name": "PIERREL S.P.A.",
+    "short_name": "PIERREL"
+  },
+  {
+    "company_name": "PLANTEXTRAKT S.R.L.",
+    "short_name": "PLANTEXTRAKT"
+  },
+  {
+    "company_name": "POLICHEM SA",
+    "short_name": "POLICHEM"
+  },
+  {
+    "company_name": "POZITRON DIANOSZTIKA LTD.",
+    "short_name": "POZITRON"
+  },
+  {
+    "company_name": "PRISUM HEALTHCARE S.R.L.",
+    "short_name": "PRISUM"
+  },
+  {
+    "company_name": "PRO. MED. CS PRAHA A.S.",
+    "short_name": "PRO"
+  },
+  {
+    "company_name": "PROGE FARM S.R.L.",
+    "short_name": "PROGE"
+  },
+  {
+    "company_name": "PROVECA PHARMA LIMITED",
+    "short_name": "PROVECA"
+  },
+  {
+    "company_name": "PTC THERAPEUTICS INTERNATIONAL LIMITED",
+    "short_name": "PTC"
+  },
+  {
+    "company_name": "PXG PHARMA GMBH",
+    "short_name": "PXG"
+  },
+  {
+    "company_name": "RADIOPHARMACY LABORATORY LTD.",
+    "short_name": "RADIOPHARMACY"
+  },
+  {
+    "company_name": "RATIOPHARM GMBH",
+    "short_name": "RATIOPHARM"
+  },
+  {
+    "company_name": "RECKITT BENCKISER (ROMANIA) S.R.L.",
+    "short_name": "RECKITT"
+  },
+  {
+    "company_name": "RECORDATI INDUSTRIA CHIMICA E FARMACEUTICA S.P.A.",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI IRELAND LIMITED",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI IRELAND LTD.",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI NETHERLANDS B.V.",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI RARE DISEASES",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI ROMANIA S.R.L.",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "RECORDATI S.P.A.",
+    "short_name": "RECORDATI"
+  },
+  {
+    "company_name": "REDDY HOLDING GMBH",
+    "short_name": "REDDY"
+  },
+  {
+    "company_name": "REGENERON IRELAND DAC",
+    "short_name": "REGENERON"
+  },
+  {
+    "company_name": "RHEI LIFE D.O.O.",
+    "short_name": "RHEI"
+  },
+  {
+    "company_name": "ROCHE REGISTRATION GMBH",
+    "short_name": "ROCHE"
+  },
+  {
+    "company_name": "ROCHE REGISTRATION LTD.",
+    "short_name": "ROCHE"
+  },
+  {
+    "company_name": "ROCHE ROMANIA S.R.L.",
+    "short_name": "ROCHE"
+  },
+  {
+    "company_name": "ROMINKO S.A.",
+    "short_name": "ROMINKO"
+  },
+  {
+    "company_name": "ROMPHARM COMPANY S.R.L.",
+    "short_name": "ROMPHARM"
+  },
+  {
+    "company_name": "ROPHARMA S.A.",
+    "short_name": "ROPHARMA"
+  },
+  {
+    "company_name": "ROWA",
+    "short_name": "ROWA"
+  },
+  {
+    "company_name": "ROWA WAGNER GMBH&CO. KG",
+    "short_name": "ROWA"
+  },
+  {
+    "company_name": "RUDER MEDIKOL CIKLOTRON D.O.O.",
+    "short_name": "RUDER"
+  },
+  {
+    "company_name": "S.P.A. SOCIETA PRODOTTI ANTIBIOTICI SPA",
+    "short_name": "SOCIETA"
+  },
+  {
+    "company_name": "SAMSUNG BIOEPIS NL B.V.",
+    "short_name": "SAMSUNG"
+  },
+  {
+    "company_name": "SAMSUNG BIOEPIS UK LIMITED",
+    "short_name": "SAMSUNG"
+  },
+  {
+    "company_name": "SANDOZ GMBH",
+    "short_name": "SANDOZ"
+  },
+  {
+    "company_name": "SANDOZ PHARMACEUTICALS D.D.",
+    "short_name": "SANDOZ"
+  },
+  {
+    "company_name": "SANDOZ PHARMACEUTICALS S.R.L.",
+    "short_name": "SANDOZ"
+  },
+  {
+    "company_name": "SANDOZ S.R.L.",
+    "short_name": "SANDOZ"
+  },
+  {
+    "company_name": "SANIENCE S.R.L.",
+    "short_name": "SANIENCE"
+  },
+  {
+    "company_name": "SANOCHEMIA PHARMAZEUTIKA GMBH",
+    "short_name": "SANOCHEMIA"
+  },
+  {
+    "company_name": "SANOFI",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOFI B.V.",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOFI BELGIUM",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOFI ROMANIA S.R.L.",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOFI WINTHROP INDUSTRIE",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOFI WINTHROP INDUSTRIE\u0002",
+    "short_name": "SANOFI"
+  },
+  {
+    "company_name": "SANOSAN S.R.L.",
+    "short_name": "SANOSAN"
+  },
+  {
+    "company_name": "SANTA S.A.",
+    "short_name": "SANTA"
+  },
+  {
+    "company_name": "SANTEN OY",
+    "short_name": "SANTEN"
+  },
+  {
+    "company_name": "SANTHERA PHARMACEUTICALS (DEUTSCHLAND) GMBH",
+    "short_name": "SANTHERA"
+  },
+  {
+    "company_name": "SCHAPER&BRÜMMER GMBH & CO. KG",
+    "short_name": "SCHAPER&BRÜMMER"
+  },
+  {
+    "company_name": "SCHULKE&MAYER GES.M.B.H.",
+    "short_name": "SCHULKE&MAYER"
+  },
+  {
+    "company_name": "SCIPHARM SÀRL",
+    "short_name": "SCIPHARM"
+  },
+  {
+    "company_name": "SEPTODONT",
+    "short_name": "SEPTODONT"
+  },
+  {
+    "company_name": "SERB S.A.",
+    "short_name": "SERB"
+  },
+  {
+    "company_name": "SERB SAS",
+    "short_name": "SERB"
+  },
+  {
+    "company_name": "SERUM LIFE SCIENCE EUROPE G",
+    "short_name": "SERUM"
+  },
+  {
+    "company_name": "SHIONOGI B.V.",
+    "short_name": "SHIONOGI"
+  },
+  {
+    "company_name": "SIAD ROMANIA S.R.L.",
+    "short_name": "SIAD"
+  },
+  {
+    "company_name": "SIFI S.P.A.",
+    "short_name": "SIFI"
+  },
+  {
+    "company_name": "SIGILLATA LIMITED",
+    "short_name": "SIGILLATA"
+  },
+  {
+    "company_name": "SINTOFARM S.A.",
+    "short_name": "SINTOFARM"
+  },
+  {
+    "company_name": "SLAVIA PHARM S.R.L.",
+    "short_name": "SLAVIA"
+  },
+  {
+    "company_name": "SOL S.P.A.",
+    "short_name": "SOL"
+  },
+  {
+    "company_name": "SOPHARMA AD",
+    "short_name": "SOPHARMA"
+  },
+  {
+    "company_name": "SPRINGWORKS THERAPEUTICS IRELAND LIMITED",
+    "short_name": "SPRINGWORKS"
+  },
+  {
+    "company_name": "STADA ARZNEIMITTEL AG",
+    "short_name": "STADA"
+  },
+  {
+    "company_name": "STADA HEMOFARM S.R.L.",
+    "short_name": "STADA"
+  },
+  {
+    "company_name": "STADA M&D S.R.L.",
+    "short_name": "STADA"
+  },
+  {
+    "company_name": "STALLERGENES",
+    "short_name": "STALLERGENES"
+  },
+  {
+    "company_name": "STALLERGENES S.A.",
+    "short_name": "STALLERGENES"
+  },
+  {
+    "company_name": "STD PHARMACEUTICAL (IRELAND) LIMITED",
+    "short_name": "STD"
+  },
+  {
+    "company_name": "STEMLINE THERAPEUTICS B.V.",
+    "short_name": "STEMLINE"
+  },
+  {
+    "company_name": "STERISCIENCE B.V.",
+    "short_name": "STERISCIENCE"
+  },
+  {
+    "company_name": "STRIDES NORDIC APS",
+    "short_name": "STRIDES"
+  },
+  {
+    "company_name": "STRIDES PHARMA (CYPRUS) LTD",
+    "short_name": "STRIDES"
+  },
+  {
+    "company_name": "SUN PHARMACEUTICAL INDUSTRIES EUROPE B.V.",
+    "short_name": "SUN"
+  },
+  {
+    "company_name": "SWEDISH ORPHAN BIOVITRUM AB",
+    "short_name": "SOBI"
+  },
+  {
+    "company_name": "SWEDISH ORPHAN BIOVITRUM AB (PUBL)",
+    "short_name": "SOBI"
+  },
+  {
+    "company_name": "SWEDISH ORPHAN BIOVITRUM INTERNATIONAL AB",
+    "short_name": "SOBI"
+  },
+  {
+    "company_name": "SWYSSI AG",
+    "short_name": "SWYSSI"
+  },
+  {
+    "company_name": "SYNTHON BV",
+    "short_name": "SYNTHON"
+  },
+  {
+    "company_name": "TAKEDA AUSTRIA GMBH",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA GMBH",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA MANUFACTURING AUSTRIA AG",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA PHARM. INTERNATIONAL AG IRELAND BRANCH",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA PHARMA A/S",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA PHARMACEUTICALS INTERNATIONAL AG IRELAND BR",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAKEDA PHARMACEUTICALS INTERNATIONAL AG IRELAND BRANCH",
+    "short_name": "TAKEDA"
+  },
+  {
+    "company_name": "TAW PHARMA (IRELAND) LIMITED",
+    "short_name": "TAW"
+  },
+  {
+    "company_name": "TEOFARMA S.R.L.",
+    "short_name": "TEOFARMA"
+  },
+  {
+    "company_name": "TERAPIA S.A.",
+    "short_name": "TERAPIA"
+  },
+  {
+    "company_name": "TEVA B.V.",
+    "short_name": "TEVA"
+  },
+  {
+    "company_name": "TEVA GMBH",
+    "short_name": "TEVA"
+  },
+  {
+    "company_name": "TEVA PHARMA BV",
+    "short_name": "TEVA"
+  },
+  {
+    "company_name": "TEVA PHARMACEUTICAL S.R.L.",
+    "short_name": "TEVA"
+  },
+  {
+    "company_name": "TEVA PHARMACEUTICALS S.R.L.",
+    "short_name": "TEVA"
+  },
+  {
+    "company_name": "THE MENTHOLATUM COMPANY (IRELAND) LIMITED",
+    "short_name": "THE"
+  },
+  {
+    "company_name": "THE SIMPLE PHARMA COMPANY LIMITED",
+    "short_name": "THE"
+  },
+  {
+    "company_name": "THEA FARMA S.P.A.",
+    "short_name": "THEA"
+  },
+  {
+    "company_name": "THERAMEX IRELAND LIMITED",
+    "short_name": "THERAMEX"
+  },
+  {
+    "company_name": "THREE PHARM S.R.L.",
+    "short_name": "THREE"
+  },
+  {
+    "company_name": "TILLOMED MALTA LIMITED",
+    "short_name": "TILLOMED"
+  },
+  {
+    "company_name": "TILLOMED PHARMA GMBH",
+    "short_name": "TILLOMED"
+  },
+  {
+    "company_name": "TILLOTTS PHARMA GMBH",
+    "short_name": "TILLOTTS"
+  },
+  {
+    "company_name": "TILMAN S.A.",
+    "short_name": "TILMAN"
+  },
+  {
+    "company_name": "TIS FARMACEUTIC S.A.",
+    "short_name": "TIS"
+  },
+  {
+    "company_name": "TORUS PHARMA COMPANY S.R.L.",
+    "short_name": "TORUS"
+  },
+  {
+    "company_name": "TOWA PHARMACEUTICAL EUROPE, S.L.",
+    "short_name": "TOWA"
+  },
+  {
+    "company_name": "TRIDENT PHARMA SRL",
+    "short_name": "TRIDENT"
+  },
+  {
+    "company_name": "UAB VIA PHARMA",
+    "short_name": "UAB"
+  },
+  {
+    "company_name": "UCB PHARMA GMBH",
+    "short_name": "UCB"
+  },
+  {
+    "company_name": "UCB PHARMA S.A.",
+    "short_name": "UCB"
+  },
+  {
+    "company_name": "ULTRAGENYX GERMANY GMBH",
+    "short_name": "ULTRAGENYX"
+  },
+  {
+    "company_name": "UNIMED PHARMA LTD.",
+    "short_name": "UNIMED"
+  },
+  {
+    "company_name": "UNIMED PHARMA SPOL. S R.O.",
+    "short_name": "UNIMED"
+  },
+  {
+    "company_name": "UNIMED PHARMA SPOL. S.R.O.",
+    "short_name": "UNIMED"
+  },
+  {
+    "company_name": "UNIVAR SOLUTIONS BV",
+    "short_name": "UNIVAR"
+  },
+  {
+    "company_name": "UNIVERSAL FARMA, S.L.",
+    "short_name": "UNIVERSAL"
+  },
+  {
+    "company_name": "UPJOHN EESV",
+    "short_name": "UPJOHN"
+  },
+  {
+    "company_name": "UPSA SAS",
+    "short_name": "UPSA"
+  },
+  {
+    "company_name": "US PHARMACIA SP. Z O.O.",
+    "short_name": "US"
+  },
+  {
+    "company_name": "US PHARMACIA SP. ZO.O",
+    "short_name": "US"
+  },
+  {
+    "company_name": "VANTIVE BELGIUM SRL",
+    "short_name": "VANTIVE"
+  },
+  {
+    "company_name": "VECTANS PHARMA",
+    "short_name": "VECTANS"
+  },
+  {
+    "company_name": "VEDRA INTERNATIONAL JSC",
+    "short_name": "VEDRA"
+  },
+  {
+    "company_name": "VERTEX PHARMACEUTICALS (IRELAND) LIMITED",
+    "short_name": "VERTEX"
+  },
+  {
+    "company_name": "VIANEX S.A.",
+    "short_name": "VIANEX"
+  },
+  {
+    "company_name": "VIATRIS HEALTHCARE LIMITED",
+    "short_name": "VIATRIS"
+  },
+  {
+    "company_name": "VIATRIS LIMITED",
+    "short_name": "VIATRIS"
+  },
+  {
+    "company_name": "VIFOR FRANCE",
+    "short_name": "VIFOR"
+  },
+  {
+    "company_name": "VIFOR FRANCE S.A.",
+    "short_name": "VIFOR"
+  },
+  {
+    "company_name": "VIFOR FRESENIUS MEDICAL CARE RENAL PHARMA FRANCE",
+    "short_name": "VIFOR"
+  },
+  {
+    "company_name": "VIIV HEALTHCARE BV",
+    "short_name": "VIIV"
+  },
+  {
+    "company_name": "VIM SPECTRUM S.R.L.",
+    "short_name": "VIM"
+  },
+  {
+    "company_name": "VIOSER S.A. PARENTERAL SOLUTION INDUSTRY",
+    "short_name": "VIOSER"
+  },
+  {
+    "company_name": "VIOSER S.A. PARENTERAL SOLUTIONS INDUSTRY",
+    "short_name": "VIOSER"
+  },
+  {
+    "company_name": "VITEMA S.A.",
+    "short_name": "VITEMA"
+  },
+  {
+    "company_name": "VIVANTA GENERICS S.R.O.",
+    "short_name": "VIVANTA"
+  },
+  {
+    "company_name": "VIVISOL S.R.L.",
+    "short_name": "VIVISOL"
+  },
+  {
+    "company_name": "VIVUS BV",
+    "short_name": "VIVUS"
+  },
+  {
+    "company_name": "WALTER RITTER GMBH + CO. KG",
+    "short_name": "WALTER"
+  },
+  {
+    "company_name": "WAYMADE B.V.",
+    "short_name": "WAYMADE"
+  },
+  {
+    "company_name": "WICK PHARMA, ZWEIGNIEDERLASSUNG DER PROCTER & GAMB",
+    "short_name": "WICK"
+  },
+  {
+    "company_name": "WICK PHARMA, ZWEIGNIEDERLASSUNG DER PROCTER & GAMBLE GMBH",
+    "short_name": "WICK"
+  },
+  {
+    "company_name": "WORWAG PHARMA GMBH & CO. KG",
+    "short_name": "WORWAG"
+  },
+  {
+    "company_name": "WYETH  EUROPA LIMITED",
+    "short_name": "WYETH"
+  },
+  {
+    "company_name": "ZAMBON S.P.A.",
+    "short_name": "ZAMBON"
+  },
+  {
+    "company_name": "ZENIVA, K.S.",
+    "short_name": "ZENIVA"
+  },
+  {
+    "company_name": "ZENTIVA AS",
+    "short_name": "ZENTIVA"
+  },
+  {
+    "company_name": "ZENTIVA K.S.",
+    "short_name": "ZENTIVA"
+  },
+  {
+    "company_name": "ZENTIVA S.A.",
+    "short_name": "ZENTIVA"
+  },
+  {
+    "company_name": "pharmaand GmbH",
+    "short_name": "PHARMAAND"
+  }
+]

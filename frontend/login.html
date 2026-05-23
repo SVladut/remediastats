@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmaSystem — Autentificare</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="panel-left">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
+      </div>
+      <div class="brand-name">
+        FarmaSystem
+        <small>Sistem integrat de management</small>
+      </div>
+    </div>
+
+    <div class="panel-hero">
+      <h2>Farmacia ta,<br>inteligent<br>gestionată.</h2>
+      <p>Stocuri, predicții, comenzi și rapoarte — totul într-un singur loc.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <span>Predicții stoc pe baza istoricului din 2018</span>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <span>Comparare automată prețuri furnizori</span>
+      </div>
+      <div class="feature">
+        <div class="feature-dot"></div>
+        <span>Agent AI pentru recomandări și rapoarte</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="login-box">
+
+      <div class="login-header">
+        <h1>Bun venit</h1>
+        <p>Introdu datele tale pentru a accesa sistemul</p>
+      </div>
+
+      <div class="error-msg" id="errorMsg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="errorText">Utilizator sau parolă incorectă.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Utilizator</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <input type="text" id="username" placeholder="ex: ion.popescu" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Parolă</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Afișează parola">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="remember">
+          <input type="checkbox" id="rememberMe"> Ține-mă minte
+        </label>
+        <a href="#" class="forgot" onclick="showForgot(event)">Am uitat parola</a>
+      </div>
+
+      <button class="btn-login" id="btnLogin" onclick="handleLogin()">
+        <div class="spinner"></div>
+        <span class="btn-text">Autentificare</span>
+        <svg class="btn-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <div class="login-footer">
+        Probleme de acces? <a href="mailto:suport@farmasystem.ro">Contactează administratorul</a><br>
+        FarmaSystem v2.1 &nbsp;·&nbsp; &copy; 2025
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
