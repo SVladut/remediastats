@@ -1,0 +1,137 @@
+/* ============================================================
+   LOGOUT.CSS — Popup Deconectare
+   ============================================================ */
+
+.logout-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInOverlay 0.2s ease;
+}
+
+.logout-overlay.activ {
+  display: flex;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Container */
+.logout-container {
+  background: white;
+  width: 380px;
+  max-width: 92vw;
+  border-radius: 16px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Iconiță */
+.logout-icon {
+  width: 56px;
+  height: 56px;
+  background: #fee2e2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.logout-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: #dc2626;
+}
+
+/* Text */
+.logout-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.logout-text {
+  margin: 0 0 28px;
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Butoane */
+.logout-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.logout-btn-cancel {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.logout-btn-cancel:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.logout-btn-confirm {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #dc2626;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.logout-btn-confirm:hover  { background: #b91c1c; }
+.logout-btn-confirm:active { transform: scale(0.97); }
+
+/* Loading state pe butonul de confirmare */
+.logout-btn-confirm.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .logout-container {
+    padding: 24px 20px 20px;
+  }
+
+  .logout-actions {
+    flex-direction: column-reverse;
+  }
+}

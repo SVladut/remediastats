@@ -4,5 +4,6 @@ public enum EnumStatusComanda {
     PROPUSA,
     NECOMANDAT,
     COMANDAT,
-    RECEPTIONAT
+    RECEPTIONAT,
+    RIDICAT
 }

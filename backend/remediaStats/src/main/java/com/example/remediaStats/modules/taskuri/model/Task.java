@@ -1,48 +1,64 @@
 package com.example.remediaStats.modules.taskuri.model;
 
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Entitate pentru task-uri.
+ */
 @Entity
-@Table(name = "task")
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "taskuri")
 public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "title", nullable = false, length = 255)
+    @Column(name = "titlu", nullable = false, length = 255)
     private String title;
 
-    @Column(name = "description", columnDefinition = "TEXT")
+    @Column(name = "descriere", columnDefinition = "TEXT")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
-    private String status; // DE_FACUT, IN_LUCRU, BLOCAT, FINALIZAT, ANULAT
+    private TaskStatus status;
 
-    @Column(name = "priority", nullable = false, length = 30)
-    private String priority; // SCAZUTA, MEDIE, RIDICATA, CRITICA
+    @Enumerated(EnumType.STRING)
+    @Column(name = "prioritate", nullable = false, length = 30)
+    private TaskPriority priority;
 
-    @Column(name = "due_date")
-    private LocalDateTime dueDate;
+    @Column(name = "data_scadenta")
+    private LocalDate dueDate;
 
     @Column(name = "assigned_to")
     private Long assignedTo;
 
-    @Column(name = "gestiune_id")
+    @Column(name = "gestiune_id", nullable = false)
     private Long gestiuneId;
 
     @Column(name = "comanda_normala_id")
     private Long comandaNormalaId;
 
     @Column(name = "comanda_speciala_id")
-    private Long comenzaSpecialaId;
+    private Long comandaSpecialaId;
+
+    @Column(name = "observatii", columnDefinition = "TEXT")
+    private String observatii;
+
+    @Column(name = "finalizat", nullable = false)
+    private Boolean finalizat = false;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -58,16 +74,25 @@ public class Task {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
-        updatedAt = LocalDateTime.now();
-        if (status == null) {
-            status = "DE_FACUT";
+        LocalDateTime now = LocalDateTime.now();
+        if (createdAt == null) {
+            createdAt = now;
         }
+        updatedAt = now;
+        if (status == null) {
+            status = TaskStatus.DE_FACUT;
+        }
+        syncFinalizatWithStatus();
     }
 
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
+        syncFinalizatWithStatus();
+    }
+
+    public void syncFinalizatWithStatus() {
+        this.finalizat = TaskStatus.FINALIZAT.equals(status);
     }
 
     public Long getId() {
@@ -94,27 +119,28 @@ public class Task {
         this.description = description;
     }
 
-    public String getStatus() {
+    public TaskStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(TaskStatus status) {
         this.status = status;
+        syncFinalizatWithStatus();
     }
 
-    public String getPriority() {
+    public TaskPriority getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(TaskPriority priority) {
         this.priority = priority;
     }
 
-    public LocalDateTime getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(LocalDateTime dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 
@@ -142,12 +168,28 @@ public class Task {
         this.comandaNormalaId = comandaNormalaId;
     }
 
-    public Long getComenzaSpecialaId() {
-        return comenzaSpecialaId;
+    public Long getComandaSpecialaId() {
+        return comandaSpecialaId;
     }
 
-    public void setComenzaSpecialaId(Long comenzaSpecialaId) {
-        this.comenzaSpecialaId = comenzaSpecialaId;
+    public void setComandaSpecialaId(Long comandaSpecialaId) {
+        this.comandaSpecialaId = comandaSpecialaId;
+    }
+
+    public String getObservatii() {
+        return observatii;
+    }
+
+    public void setObservatii(String observatii) {
+        this.observatii = observatii;
+    }
+
+    public Boolean getFinalizat() {
+        return finalizat;
+    }
+
+    public void setFinalizat(Boolean finalizat) {
+        this.finalizat = finalizat;
     }
 
     public LocalDateTime getCreatedAt() {

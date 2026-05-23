@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmaSystem — Necesar Produse</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="comenzi_normale.css">
+<link rel="stylesheet" href="../taskuri/taskuri.css">
+<link rel="stylesheet" href="../logout/logout.css">
+
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar-left" id="sideMenu">
+    <div class="side-header">
+      <div class="side-logo">
+        <div class="side-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2z"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <span class="side-logo-text">FarmaSystem</span>
+      </div>
+      <button class="btn-close-side" onclick="toggleSidebar()" aria-label="Închide meniu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <nav class="side-menu">
+      <div class="side-section-label">Principal</div>
+
+      <a href="../taskuri/taskuri.html" class="menu-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/>
+        </svg>
+        Task-uri
+        <span class="count" id="menuTaskCount">3</span>
+      </a>
+
+      <a href="comenzi_normale.html" class="menu-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M12 12h.01M8 12h.01M16 12h.01"/>
+        </svg>
+        Necesar Produse
+      </a>
+
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Produse Nerulate
+      </a>
+
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Expiră în Curând
+      </a>
+
+      <div class="side-section-label">Rapoarte</div>
+
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Statistici
+      </a>
+
+      <a href="#" class="menu-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Rapoarte Lunare
+      </a>
+
+      <a href="#" class="menu-item" onclick="deschideLogout()" style="margin-top: 20px; color: #ef4444;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Deconectare
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main-content" style="flex: 1; display: flex; flex-direction: column; min-width: 0;">
+
+    <header class="top-bar">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button class="btn-menu-toggle necesar-menu-toggle" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span class="menu-toggle-label">Meniu</span>
+        </button>
+        <div class="brand-small">
+          <strong>FarmaSystem</strong>
+          <span>Necesar Produse</span>
+        </div>
+      </div>
+
+<div class="view-switcher">
+  <span class="view-btn active">Necesar Normal</span>
+  <a href="comenzi_speciale.html" class="view-btn">Comenzi Speciale</a>
+</div>
+
+      <div class="actions" style="display: flex; align-items: center;">
+        <select id="selectGestiune" class="select-style">
+          <option value="cumulat">Gestiune Cumulată</option>
+          <option value="corni">Corni</option>
+          <option value="suharau">Suharau</option>
+          <option value="sulita">Sulita</option>
+          <option value="ungureni">Ungureni</option>
+          <option value="mihalaseni">Mihalaseni</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <input type="text" id="searchInput" placeholder="Caută medicament sau CIM...">
+
+        <select id="sortField">
+          <option value="">— Fără sortare —</option>
+          <option value="name">Sortare după Nume</option>
+          <option value="qty">Sortare după Cantitate</option>
+          <option value="priority">Sortare după Urgență + Status</option>
+        </select>
+
+        <select id="sortOrder">
+          <option value="asc">Crescător</option>
+          <option value="desc">Descrescător</option>
+        </select>
+
+        <div class="dropdown">
+          <button type="button" class="btn-filter" id="filterBtn">
+            Filtre <span class="arrow">▼</span>
+          </button>
+          <div class="dropdown-content" id="filterMenu">
+            <div class="filter-section">
+              <strong>Urgență</strong>
+              <label><input type="checkbox" data-value="SCAZUT"> Scăzut</label>
+              <label><input type="checkbox" data-value="MEDIU"> Mediu</label>
+              <label><input type="checkbox" data-value="CRITIC"> Critic</label>
+            </div>
+            <div class="filter-section">
+              <strong>Status comandă</strong>
+              <label><input type="checkbox" data-value="NECOMANDAT" checked> Necomandat</label>
+              <label><input type="checkbox" data-value="COMANDAT" checked> Comandat</label>
+              <label><input type="checkbox" data-value="RECEPTIONAT"> Recepționat</label>
+            </div>
+            <div class="filter-section">
+              <strong>Cantitate</strong>
+              <div class="quantity-input">
+                <span>Minim:</span>
+                <input type="number" id="minQty" placeholder="1" style="width: 60px;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-add" id="btnDeschideAdauga">+ Adaugă Medicament</button>
+    </div>
+
+    <main class="content">
+      <div id="view-normal" class="table-container">
+        <table class="stoc-table">
+          <thead>
+            <tr>
+              <th>Nume Produs</th>
+              <th>CIM</th>
+              <th>Cantitate</th>
+              <th class="ai-column">AI</th>
+              <th>Urgență</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th id="actionsHeader">Acțiuni</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== POPUP ADĂUGARE ==================== -->
+  <div id="popupOverlay" class="popup-overlay">
+    <div class="popup-container">
+      <div class="popup-header">
+        <h2 id="popupTitle">Adaugă Medicament</h2>
+        <button class="btn-close" id="closePopup">&times;</button>
+      </div>
+      <form class="popup-form">
+        <div class="form-group">
+          <label for="addNume">Nume Produs</label>
+          <input type="text" id="addNume" placeholder="Ex: Paracetamol">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addCim">Cod CIM</label>
+            <input type="text" id="addCim" placeholder="Ex: W12345001">
+          </div>
+          <div class="form-group">
+            <label for="addConcentratie">Concentrație</label>
+            <input type="text" id="addConcentratie" placeholder="Ex: 500mg">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="addCantitate">Cantitate</label>
+            <input type="number" id="addCantitate" min="1" value="1">
+          </div>
+          <div class="form-group" id="sectiuneUrgentaAdauga">
+            <label for="popupUrgenta">Nivel Urgență</label>
+            <select id="popupUrgenta" name="urgenta" class="popup-select">
+              <option value="p-3">Scăzut (Verde)</option>
+              <option value="p-2">Medie (Galben)</option>
+              <option value="p-1">Critic (Roșu)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <small style="color: #666;">
+            Data propunerii se setează automat la creare. Datele de comandă și recepționare se completează automat când modifici statusul.
+          </small>
+        </div>
+        <div class="popup-actions">
+          <button type="button" class="btn-secondary" id="btnAnuleaza">Anulează</button>
+          <button type="button" class="btn-primary" id="btnSalveazaAdauga">Salvează</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP EDITARE ==================== -->
+  <div id="popupEditare" class="popup-overlay">
+    <div class="popup-container">
+      <div class="popup-header">
+        <h2>Editează Medicament</h2>
+        <button class="btn-close" id="closeEditare">&times;</button>
+      </div>
+      <form class="popup-form" id="formEditare">
+        <div class="form-group">
+          <label for="editNume">Nume Produs</label>
+          <input type="text" id="editNume">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCim">Cod CIM</label>
+            <input type="text" id="editCim">
+          </div>
+          <div class="form-group">
+            <label for="editConcentratie">Concentrație</label>
+            <input type="text" id="editConcentratie">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editCantitate">Cantitate</label>
+            <input type="number" id="editCantitate" min="0">
+          </div>
+          <div class="form-group">
+            <label for="editUrgenta">Nivel Urgență</label>
+            <select id="editUrgenta" class="popup-select">
+              <option value="p-3">Scăzut (Verde)</option>
+              <option value="p-2">Medie (Galben)</option>
+              <option value="p-1">Critic (Roșu)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editDataPropunere">Data propunerii</label>
+            <input type="text" id="editDataPropunere" readonly>
+          </div>
+          <div class="form-group">
+            <label for="editDataComanda">Data comenzii</label>
+            <input type="text" id="editDataComanda" readonly>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editDataReceptionare">Data recepționării</label>
+          <input type="text" id="editDataReceptionare" readonly>
+        </div>
+        <div class="popup-actions">
+          <button type="button" class="btn-secondary" id="btnAnuleazaEdit">Anulează</button>
+          <button type="button" class="btn-primary" id="btnSalveazaEditare">Salvează Modificările</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP ȘTERGERE ==================== -->
+  <div id="popupStergere" class="popup-overlay">
+    <div class="popup-container popup-small">
+      <div class="popup-header">
+        <h2>Confirmare Ștergere</h2>
+        <button class="btn-close" id="closeStergere">&times;</button>
+      </div>
+      <div class="popup-body">
+        <p>Ești sigur că vrei să ștergi acest medicament?</p>
+      </div>
+      <div class="popup-actions flex-center">
+        <button type="button" class="btn-secondary" id="btnAnuleazaStergere">Anulează</button>
+        <button type="button" class="btn-danger" id="btnConfirmaStergere">Da, Șterge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP OBSERVAȚII ==================== -->
+  <div id="popupObs" class="popup-overlay">
+    <div class="popup-container popup-obs-size">
+      <div class="popup-header">
+        <h2 id="obsTitle">Observații</h2>
+        <button class="btn-close" id="closeObs">&times;</button>
+      </div>
+      <div class="popup-body">
+        <div class="form-group">
+          <textarea id="obsTextarea" rows="6"
+            style="width:100%; border:1px solid var(--border); border-radius:8px; padding:12px; font-family:inherit; resize:none;"
+            placeholder="Adaugă note aici..."></textarea>
+        </div>
+      </div>
+      <div class="popup-actions flex-center">
+        <button type="button" class="btn-secondary" id="btnInchideObs">Închide</button>
+        <button type="button" class="btn-primary" id="btnSalveazaObs">Salvează Notă</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="popupLogout" class="logout-overlay">
+  <div class="logout-container">
+    <div class="logout-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </div>
+    <h2 class="logout-title">Deconectare</h2>
+    <p class="logout-text">Esti sigur ca vrei sa te deconectezi din FarmaSystem?</p>
+    <div class="logout-actions">
+      <button class="logout-btn-cancel" id="btnAnuleazaLogout">Raman conectat</button>
+      <button class="logout-btn-confirm" id="btnConfirmaLogout">Da, deconecteaza-ma</button>
+    </div>
+  </div>
+</div>
+
+<script src="comenzi_normale.js"></script>
+    <script src="../logout/logout.js"></script>
+
+
+</body>
+</html>

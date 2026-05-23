@@ -2,6 +2,7 @@ package com.example.remediaStats.common.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +29,23 @@ public class GlobalExceptionHandler {
             ex.getErrorCode(),
             ex.getMessage(),
             400
+        );
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
+        String message = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .findFirst()
+                .map(error -> error.getDefaultMessage())
+                .orElse("Datele trimise sunt invalide.");
+
+        ErrorResponse response = new ErrorResponse(
+                "VALIDATION_ERROR",
+                message,
+                400
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
