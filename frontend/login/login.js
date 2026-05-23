@@ -37,7 +37,7 @@ async function handleLogin() {
     btn.disabled = true;
 
     try {
-        const response = await fetch('http://192.168.1.132:8090/api/auth/login', {
+        const response = await fetch('https://remediastats.onrender.com/api/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username: user, password: pass })
