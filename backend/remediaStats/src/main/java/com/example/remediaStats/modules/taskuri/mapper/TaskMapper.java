@@ -17,7 +17,7 @@ public class TaskMapper {
         task.setAssignedTo(request.getAssignedTo());
         task.setGestiuneId(request.getGestiuneId());
         task.setComandaNormalaId(request.getComandaNormalaId());
-        task.setComienzaSpecialaId(request.getComienzaSpecialaId());
+        task.setComenzaSpecialaId(request.getComenzaSpecialaId());
         return task;
     }
 
@@ -32,7 +32,7 @@ public class TaskMapper {
         response.setAssignedTo(task.getAssignedTo());
         response.setGestiuneId(task.getGestiuneId());
         response.setComandaNormalaId(task.getComandaNormalaId());
-        response.setComienzaSpecialaId(task.getComienzaSpecialaId());
+        response.setComenzaSpecialaId(task.getComenzaSpecialaId());
         response.setCreatedAt(task.getCreatedAt());
         response.setUpdatedAt(task.getUpdatedAt());
         response.setCreatedBy(task.getCreatedBy());

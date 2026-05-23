@@ -21,4 +21,69 @@ public class CreateTaskRequest {
     private Long gestiuneId;
     private Long comandaNormalaId;
     private Long comenzaSpecialaId;
+
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
+    public LocalDateTime getDueDate() {
+        return dueDate;
+    }
+
+    public void setDueDate(LocalDateTime dueDate) {
+        this.dueDate = dueDate;
+    }
+
+    public Long getAssignedTo() {
+        return assignedTo;
+    }
+
+    public void setAssignedTo(Long assignedTo) {
+        this.assignedTo = assignedTo;
+    }
+
+    public Long getGestiuneId() {
+        return gestiuneId;
+    }
+
+    public void setGestiuneId(Long gestiuneId) {
+        this.gestiuneId = gestiuneId;
+    }
+
+    public Long getComandaNormalaId() {
+        return comandaNormalaId;
+    }
+
+    public void setComandaNormalaId(Long comandaNormalaId) {
+        this.comandaNormalaId = comandaNormalaId;
+    }
+
+    public Long getComenzaSpecialaId() {
+        return comenzaSpecialaId;
+    }
+
+    public void setComenzaSpecialaId(Long comenzaSpecialaId) {
+        this.comenzaSpecialaId = comenzaSpecialaId;
+    }
 }

@@ -25,7 +25,6 @@ public class TaskController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<TaskResponse>> create(@RequestBody CreateTaskRequest request) {
-        log.info("POST /api/taskuri - Creating new task");
         TaskResponse response = taskService.create(request);
         return ResponseEntity
             .status(HttpStatus.CREATED)
@@ -34,28 +33,24 @@ public class TaskController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<TaskResponse>>> getAll() {
-        log.info("GET /api/taskuri - Fetching all tasks");
         List<TaskResponse> response = taskService.getAll();
         return ResponseEntity.ok(ApiResponse.ok(response, "Taskuri încărcate cu succes"));
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<TaskResponse>> getById(@PathVariable Long id) {
-        log.info("GET /api/taskuri/{} - Fetching task", id);
         TaskResponse response = taskService.getById(id);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 
     @GetMapping("/status/{status}")
     public ResponseEntity<ApiResponse<List<TaskResponse>>> getByStatus(@PathVariable String status) {
-        log.info("GET /api/taskuri/status/{} - Fetching tasks by status", status);
         List<TaskResponse> response = taskService.getByStatus(status);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
 
     @GetMapping("/gestiune/{gestiuneId}")
     public ResponseEntity<ApiResponse<List<TaskResponse>>> getByGestiune(@PathVariable Long gestiuneId) {
-        log.info("GET /api/taskuri/gestiune/{} - Fetching tasks by gestiune", gestiuneId);
         List<TaskResponse> response = taskService.getByGestiune(gestiuneId);
         return ResponseEntity.ok(ApiResponse.ok(response));
     }
@@ -64,7 +59,6 @@ public class TaskController {
     public ResponseEntity<ApiResponse<TaskResponse>> update(
             @PathVariable Long id,
             @RequestBody CreateTaskRequest request) {
-        log.info("PATCH /api/taskuri/{} - Updating task", id);
         TaskResponse response = taskService.update(id, request);
         return ResponseEntity.ok(ApiResponse.ok(response, "Task actualizat cu succes"));
     }
@@ -73,7 +67,6 @@ public class TaskController {
     public ResponseEntity<ApiResponse<TaskResponse>> updateStatus(
             @PathVariable Long id,
             @RequestBody Map<String, String> request) {
-        log.info("PUT /api/taskuri/{}/status - Updating task status", id);
         String newStatus = request.get("status");
         TaskResponse response = taskService.updateStatus(id, newStatus);
         return ResponseEntity.ok(ApiResponse.ok(response, "Status task actualizat"));
@@ -81,7 +74,6 @@ public class TaskController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        log.info("DELETE /api/taskuri/{} - Deleting task", id);
         taskService.delete(id);
         return ResponseEntity.noContent().build();
     }

@@ -27,14 +27,12 @@ public class TaskService {
     }
 
     public TaskResponse create(CreateTaskRequest request) {
-        log.info("Creating new task: {}", request.getTitle());
-        
+
         validateCreateRequest(request);
         
         Task task = taskMapper.toEntity(request);
         task = taskRepository.save(task);
         
-        log.info("Task created successfully with ID: {}", task.getId());
         return taskMapper.toResponse(task);
     }
 
@@ -66,8 +64,7 @@ public class TaskService {
     }
 
     public TaskResponse update(Long id, CreateTaskRequest request) {
-        log.info("Updating task with ID: {}", id);
-        
+
         Task task = taskRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Task", id));
         
@@ -79,13 +76,11 @@ public class TaskService {
         
         task = taskRepository.save(task);
         
-        log.info("Task updated successfully: {}", id);
         return taskMapper.toResponse(task);
     }
 
     public TaskResponse updateStatus(Long id, String newStatus) {
-        log.info("Updating task status to: {} for task ID: {}", newStatus, id);
-        
+
         Task task = taskRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Task", id));
         
@@ -98,14 +93,12 @@ public class TaskService {
     }
 
     public void delete(Long id) {
-        log.info("Deleting task with ID: {}", id);
-        
+
         Task task = taskRepository.findById(id)
             .orElseThrow(() -> new ResourceNotFoundException("Task", id));
         
         taskRepository.delete(task);
         
-        log.info("Task deleted successfully: {}", id);
     }
 
     private void validateCreateRequest(CreateTaskRequest request) {
