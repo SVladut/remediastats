@@ -41,6 +41,7 @@ if (!userRol || !userId) {
   // 2. CONFIG
   // ============================================================
   const API_BASE = "https://remediastats.onrender.com/api";
+    //const API_BASE = "http://localhost:8090/api";
 
   // ============================================================
   // 3. STARE
