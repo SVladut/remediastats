@@ -75,17 +75,10 @@ if (!userRol || !userId) {
   // 6. MAPĂRI STATUS
   // ============================================================
   const statusClass = {
-    ASTEPTARE: "s-necomandat",
+    NECOMANDAT: "s-necomandat",
     COMANDAT: "s-comandat",
-    IN_FARMACIE: "s-farmacie",
+    RECEPTIONAT: "s-farmacie",
     RIDICAT: "s-receptionat",
-  };
-
-  const statusLabel = {
-    ASTEPTARE: "Așteptare",
-    COMANDAT: "Comandat",
-    IN_FARMACIE: "În Farmacie",
-    RIDICAT: "Ridicat",
   };
 
   // ============================================================
@@ -133,8 +126,19 @@ if (!userRol || !userId) {
   }
 
   function getSelectedUserId() {
-    const indexGestiune = selectGestiune?.selectedIndex ?? 0;
-    return indexGestiune;
+    const selectedOption = selectGestiune?.selectedOptions?.[0];
+    const gestiuneVal = selectGestiune?.value ?? "";
+
+    if (gestiuneVal && gestiuneVal.toLowerCase() === (userName || "").toLowerCase()) {
+      return Number(userId);
+    }
+
+    return Number(selectedOption?.dataset?.userId || selectGestiune?.selectedIndex || 0);
+  }
+
+  function parsePositiveInteger(value) {
+    const numericValue = Number(value);
+    return Number.isInteger(numericValue) && numericValue > 0 ? numericValue : null;
   }
 
   function updateUIBasedOnPermissions() {
@@ -166,7 +170,7 @@ if (!userRol || !userId) {
       if (el) el.value = "";
     });
     const addStatus = document.getElementById("addStatus");
-    if (addStatus) addStatus.value = "ASTEPTARE";
+    if (addStatus) addStatus.value = "NECOMANDAT";
   }
 
   // ============================================================
@@ -178,34 +182,32 @@ if (!userRol || !userId) {
     row.dataset.id = item.id;
     row.dataset.pacient = item.numePacient || "";
     row.dataset.telefon = item.telefon || "";
-    row.dataset.medicament = item.medicament || "";
+    row.dataset.medicament = item.denumireComerciala || "";
     row.dataset.cantitate = item.cantitate || "";
-    row.dataset.status = item.status || "ASTEPTARE";
+    row.dataset.status = item.statusComanda || "NECOMANDAT";
     row.dataset.observatii = item.observatii || "";
-    row.dataset.dataAdaugare = item.dataAdaugare || "";
-    row.dataset.dataRidicare = item.dataRidicare || "";
+    row.dataset.dataAdaugare = item.dataPropunere || "";
+    row.dataset.dataRidicare = item.dataReceptionare || "";
 
-    const cls = statusClass[item.status] || "s-necomandat";
-    const lbl = statusLabel[item.status] || item.status;
-
+    const cls = statusClass[item.statusComanda || "NECOMANDAT"] || "s-necomandat";
     row.innerHTML = `
       <td>
         <strong>${item.numePacient || "—"}</strong><br>
         <small style="color:#64748b;">${item.telefon || ""}</small>
       </td>
 
-      <td>${item.medicament || "—"}</td>
+      <td>${item.denumireComerciala || "—"}</td>
 
       <td style="text-align:center;">${item.cantitate || "—"}</td>
 
       <td>${item.telefon || "—"}</td>
 
       <td style="text-align:center;">
-        <select class="status-select-special ${cls}" data-id="${item.id}" data-previous="${item.status || "ASTEPTARE"}">
-          <option value="ASTEPTARE" ${item.status === "ASTEPTARE" ? "selected" : ""}>Așteptare</option>
-          <option value="COMANDAT"  ${item.status === "COMANDAT"  ? "selected" : ""}>Comandat</option>
-          <option value="IN_FARMACIE" ${item.status === "IN_FARMACIE" ? "selected" : ""}>În Farmacie</option>
-          <option value="RIDICAT"   ${item.status === "RIDICAT"   ? "selected" : ""}>Ridicat</option>
+        <select class="status-select-special ${cls}" data-id="${item.id}" data-previous="${item.statusComanda || "NECOMANDAT"}">
+          <option value="NECOMANDAT" ${item.statusComanda === "NECOMANDAT" ? "selected" : ""}>Necomandat</option>
+          <option value="COMANDAT"  ${item.statusComanda === "COMANDAT"  ? "selected" : ""}>Comandat</option>
+          <option value="RECEPTIONAT" ${item.statusComanda === "RECEPTIONAT" ? "selected" : ""}>Receptionat</option>
+          <option value="RIDICAT"   ${item.statusComanda === "RIDICAT"   ? "selected" : ""}>Ridicat</option>
         </select>
       </td>
 
@@ -296,7 +298,7 @@ if (!userRol || !userId) {
       }
 
       if (camp === "status") {
-        const statusRank = { ASTEPTARE: 0, COMANDAT: 1, IN_FARMACIE: 2, RIDICAT: 3 };
+        const statusRank = { NECOMANDAT: 0, COMANDAT: 1, RECEPTIONAT: 2, RIDICAT: 3 };
         const ra = statusRank[a.dataset.status] ?? 99;
         const rb = statusRank[b.dataset.status] ?? 99;
         return dir === "asc" ? ra - rb : rb - ra;
@@ -347,12 +349,21 @@ if (!userRol || !userId) {
     const numePacient = document.getElementById("addNumePacient")?.value.trim();
     const telefon = document.getElementById("addTelefon")?.value.trim();
     const medicament = document.getElementById("addMedicament")?.value.trim();
-    const cantitate = document.getElementById("addCantitate")?.value.trim();
-    const status = document.getElementById("addStatus")?.value || "ASTEPTARE";
+    const cantitateRaw = document.getElementById("addCantitate")?.value.trim();
+    const cantitate = parsePositiveInteger(cantitateRaw);
+    const status = document.getElementById("addStatus")?.value || "NECOMANDAT";
     const observatii = document.getElementById("addObservatii")?.value.trim();
 
     if (!numePacient) { alert("⚠️ Completați numele pacientului."); return; }
     if (!medicament) { alert("⚠️ Completați medicamentul."); return; }
+    if (!telefon) {
+      alert("Completati numarul de telefon.");
+      return;
+    }
+    if (cantitate === null) {
+      alert("Cantitatea trebuie sa fie un numar intreg mai mare decat 0.");
+      return;
+    }
     if ((selectGestiune?.value ?? "cumulat") === "cumulat") {
       alert("⚠️ Selectați o gestiune din dropdown înainte de adăugare.");
       return;
@@ -361,10 +372,11 @@ if (!userRol || !userId) {
     const payload = {
       idUser: getSelectedUserId(),
       numePacient,
-      telefon: telefon || "",
-      medicament,
-      cantitate: cantitate || "",
-      status,
+      telefon,
+      denumireComerciala: medicament,
+      cantitate,
+      statusComanda: status,
+      urgenta: "SCAZUT",
       observatii: observatii || "",
     };
 
@@ -408,7 +420,7 @@ if (!userRol || !userId) {
     document.getElementById("editTelefon").value = row.dataset.telefon || "";
     document.getElementById("editMedicament").value = row.dataset.medicament || "";
     document.getElementById("editCantitate").value = row.dataset.cantitate || "";
-    document.getElementById("editStatus").value = row.dataset.status || "ASTEPTARE";
+    document.getElementById("editStatus").value = row.dataset.status || "NECOMANDAT";
     document.getElementById("editObservatii").value = row.dataset.observatii || "";
     document.getElementById("editDataAdaugare").value = formatDateTime(row.dataset.dataAdaugare);
     document.getElementById("editDataRidicare").value = formatDateTime(row.dataset.dataRidicare);
@@ -431,41 +443,62 @@ if (!userRol || !userId) {
     const campos = [
       ["numePacient", "editNumePacient", "pacient"],
       ["telefon", "editTelefon", "telefon"],
-      ["medicament", "editMedicament", "medicament"],
+      ["denumireComerciala", "editMedicament", "medicament"],
       ["cantitate", "editCantitate", "cantitate"],
       ["observatii", "editObservatii", "observatii"],
     ];
 
     campos.forEach(([key, inputId, dataKey]) => {
       const val = document.getElementById(inputId)?.value.trim() || "";
-      if (val !== (row.dataset[dataKey] || "")) payload[key] = val;
+      if (val !== (row.dataset[dataKey] || "")) {
+        payload[key] = key === "cantitate" ? parsePositiveInteger(val) : val;
+      }
     });
 
     const statusVal = document.getElementById("editStatus")?.value;
-    if (statusVal && statusVal !== row.dataset.status) payload.status = statusVal;
+    const statusChanged = statusVal && statusVal !== row.dataset.status;
 
-    if (!Object.keys(payload).length) {
-      alert("⚠️ Nu există modificări de trimis.");
+    if (!Object.keys(payload).length && !statusChanged) {
+      alert("Nu exista modificari de trimis.");
       return;
     }
 
+    if (payload.cantitate !== undefined && payload.cantitate === null) {
+      alert("Cantitatea trebuie sa fie un numar intreg mai mare decat 0.");
+      return;
+    }
     const btn = document.getElementById("btnSalveazaEditare");
 
     try {
       setBtnLoading(btn, true, "Salvează Modificările");
 
-      const res = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      if (Object.keys(payload).length) {
+        const res = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
 
-      if (!res.ok) {
-        const text = await res.text();
-        const data = safeJsonParse(text);
-        throw new Error(data?.message || `HTTP ${res.status}`);
+        if (!res.ok) {
+          const text = await res.text();
+          const data = safeJsonParse(text);
+          throw new Error(data?.message || `HTTP ${res.status}`);
+        }
       }
 
+      if (statusChanged) {
+        const resStatus = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}/status`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ statusComanda: statusVal }),
+        });
+
+        if (!resStatus.ok) {
+          const text = await resStatus.text();
+          const data = safeJsonParse(text);
+          throw new Error(data?.message || `HTTP ${resStatus.status}`);
+        }
+      }
       inchideToatePopupurile();
       await incarcaDateTabel();
     } catch (err) {
@@ -517,7 +550,7 @@ if (!userRol || !userId) {
 
     const id = select.dataset.id;
     const statusNou = select.value;
-    const statusVechi = select.dataset.previous || "ASTEPTARE";
+    const statusVechi = select.dataset.previous || "NECOMANDAT";
 
     select.className = `status-select-special ${statusClass[statusNou] || "s-necomandat"}`;
 
@@ -525,7 +558,7 @@ if (!userRol || !userId) {
       const res = await fetch(`${API_BASE}/comenzi-speciale/${id}/status`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: statusNou }),
+        body: JSON.stringify({ statusComanda: statusNou }),
       });
 
       if (!res.ok) {

@@ -7,7 +7,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="login.css">
   <link rel="stylesheet" href="../shared/app-ui.css">
-  <link rel="stylesheet" href="../shared/app-v2.css">
 </head>
 <body>
 <div class="page">
@@ -22,27 +21,27 @@
       </div>
       <div class="brand-name">
         RemediaStats
-        <small>Sistem integrat de management</small>
+        <small>Dashboard operational</small>
       </div>
     </div>
 
     <div class="panel-hero">
-      <h2>Farmacia ta,<br>inteligent<br>gestionată.</h2>
-      <p>Stocuri, predicții, comenzi și rapoarte — totul într-un singur loc.</p>
+      <h2>Date clare pentru fiecare gestiune.</h2>
+      <p>Taskuri, necesar produse, comenzi si rapoarte intr-un singur flux de lucru.</p>
     </div>
 
     <div class="features">
       <div class="feature">
         <div class="feature-dot"></div>
-        <span>Predicții stoc pe baza istoricului din 2018</span>
+        <span>Necesar produse si comenzi urmarite pe gestiune</span>
       </div>
       <div class="feature">
         <div class="feature-dot"></div>
-        <span>Comparare automată prețuri furnizori</span>
+        <span>Statusuri clare pentru fiecare actiune importanta</span>
       </div>
       <div class="feature">
         <div class="feature-dot"></div>
-        <span>Agent AI pentru recomandări și rapoarte</span>
+        <span>Taskuri delegate cu responsabilitati vizibile</span>
       </div>
     </div>
   </div>
@@ -61,7 +60,7 @@
           <line x1="12" y1="8" x2="12" y2="12"/>
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
-        <span id="errorText">Utilizator sau parolă incorectă.</span>
+        <span id="errorText">Utilizator sau parola incorecta.</span>
       </div>
 
       <div class="form-group">
@@ -71,32 +70,25 @@
             <circle cx="12" cy="8" r="4"/>
             <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
           </svg>
-          <input type="text" id="username" placeholder="ex: ion.popescu" autocomplete="username">
+          <input type="text" id="username" placeholder="ex: corni" autocomplete="username">
         </div>
       </div>
 
       <div class="form-group">
-        <label for="password">Parolă</label>
+        <label for="password">Parola</label>
         <div class="input-wrap">
           <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2"/>
             <path d="M7 11V7a5 5 0 0110 0v4"/>
           </svg>
-          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
-          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Afișează parola">
+          <input type="password" id="password" placeholder="........" autocomplete="current-password">
+          <button class="pw-toggle" type="button" onclick="togglePw()" aria-label="Afiseaza parola">
             <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
           </button>
         </div>
-      </div>
-
-      <div class="form-options">
-        <label class="remember">
-          <input type="checkbox" id="rememberMe"> Ține-mă minte
-        </label>
-        <a href="#" class="forgot" onclick="showForgot(event)">Am uitat parola</a>
       </div>
 
       <button class="btn-login" id="btnLogin" onclick="handleLogin()">
@@ -106,11 +98,6 @@
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
       </button>
-
-      <div class="login-footer">
-        Probleme de acces? <a href="mailto:suport@remediastats.ro">Contactează administratorul</a><br>
-        RemediaStats v2.1 &nbsp;·&nbsp; &copy; 2025
-      </div>
 
     </div>
   </div>

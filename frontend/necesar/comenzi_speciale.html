@@ -113,11 +113,11 @@
       <div class="actions" style="display: flex; align-items: center;">
         <select id="selectGestiune" class="select-style">
           <option value="cumulat">Gestiune Cumulată</option>
-          <option value="corni">Corni</option>
-          <option value="suharau">Suharau</option>
-          <option value="sulita">Sulita</option>
-          <option value="ungureni">Ungureni</option>
-          <option value="mihalaseni">Mihalaseni</option>
+          <option value="corni" data-user-id="1">Corni</option>
+          <option value="suharau" data-user-id="2">Suharau</option>
+          <option value="sulita" data-user-id="3">Sulita</option>
+          <option value="ungureni" data-user-id="4">Ungureni</option>
+          <option value="mihalaseni" data-user-id="5">Mihalaseni</option>
         </select>
       </div>
     </header>
@@ -145,9 +145,9 @@
           <div class="dropdown-content" id="filterMenu">
             <div class="filter-section">
               <strong>Status comandă</strong>
-              <label><input type="checkbox" data-value="ASTEPTARE"> Așteptare</label>
+              <label><input type="checkbox" data-value="NECOMANDAT"> Necomandat</label>
               <label><input type="checkbox" data-value="COMANDAT"> Comandat</label>
-              <label><input type="checkbox" data-value="IN_FARMACIE"> În Farmacie</label>
+              <label><input type="checkbox" data-value="RECEPTIONAT"> Receptionat</label>
               <label><input type="checkbox" data-value="RIDICAT"> Ridicat</label>
             </div>
           </div>
@@ -188,31 +188,31 @@
         <div style="padding: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; margin-bottom: 15px;">
           <div class="form-group">
             <label for="addNumePacient">Nume Pacient</label>
-            <input type="text" id="addNumePacient" placeholder="Ex: Popescu Ion">
+            <input type="text" id="addNumePacient" placeholder="Ex: Popescu Ion" required>
           </div>
           <div class="form-group">
             <label for="addTelefon">Număr Telefon</label>
-            <input type="text" id="addTelefon" placeholder="Ex: 0740 123 456">
+            <input type="tel" id="addTelefon" placeholder="Ex: 0740 123 456" required>
           </div>
         </div>
         <div class="form-group">
           <label for="addMedicament">Medicament</label>
           <div style="position: relative;">
-            <input type="text" id="addMedicament" placeholder="Ex: Xarelto 20mg">
+            <input type="text" id="addMedicament" placeholder="Ex: Xarelto 20mg" required>
             <div class="suggestion-box" id="suggestionBoxSpecial"></div>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label for="addCantitate">Cantitate</label>
-            <input type="text" id="addCantitate" placeholder="Ex: 2 cutii">
+            <input type="number" id="addCantitate" min="1" step="1" inputmode="numeric" placeholder="Ex: 2 cutii" required>
           </div>
           <div class="form-group">
             <label for="addStatus">Status inițial</label>
             <select id="addStatus" class="popup-select">
-              <option value="ASTEPTARE">Așteptare</option>
+              <option value="NECOMANDAT">Necomandat</option>
               <option value="COMANDAT">Comandat</option>
-              <option value="IN_FARMACIE">În Farmacie</option>
+              <option value="RECEPTIONAT">Receptionat</option>
             </select>
           </div>
         </div>
@@ -255,14 +255,14 @@
         <div class="form-row">
           <div class="form-group">
             <label for="editCantitate">Cantitate</label>
-            <input type="text" id="editCantitate">
+            <input type="number" id="editCantitate" min="1" step="1" inputmode="numeric">
           </div>
           <div class="form-group">
             <label for="editStatus">Status</label>
             <select id="editStatus" class="popup-select">
-              <option value="ASTEPTARE">Așteptare</option>
+              <option value="NECOMANDAT">Necomandat</option>
               <option value="COMANDAT">Comandat</option>
-              <option value="IN_FARMACIE">În Farmacie</option>
+              <option value="RECEPTIONAT">Receptionat</option>
               <option value="RIDICAT">Ridicat</option>
             </select>
           </div>
