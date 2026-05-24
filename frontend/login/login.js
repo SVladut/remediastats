@@ -54,7 +54,7 @@ async function handleLogin() {
             btn.querySelector('.btn-text').textContent = 'Autentificat!';
             
             setTimeout(() => {
-                window.location.href = '/necesar/comenzi_normale.html'; 
+                window.location.href = '../necesar/comenzi_normale.html';
             }, 500);
         } else {
             showError(data.message || 'Utilizator sau parolă incorectă.');

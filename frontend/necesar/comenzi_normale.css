@@ -990,12 +990,16 @@ option[value="p-3"] { color: #166534; font-weight: bold; }
   }
 
   .stoc-table {
-    min-width: 560px;
+    min-width: 760px;
   }
 
-  /* Ascunde coloana AI pe mobil */
-  .stoc-table th:nth-child(3),
-  .stoc-table td:nth-child(3) {
+  .special-theme {
+    min-width: 880px;
+  }
+
+  /* Ascunde coloana AI pe mobil pentru necesar normal */
+  .stoc-table:not(.special-theme) th:nth-child(4),
+  .stoc-table:not(.special-theme) td:nth-child(4) {
     display: none;
   }
 

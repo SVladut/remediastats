@@ -658,10 +658,10 @@ if (!userRol || !userId) {
     const gestiuneSalvata = localStorage.getItem("user_name") || "cumulat";
 
     if (selectGestiune) {
-      selectGestiune.value =
-        [...selectGestiune.options].some((opt) => opt.value === gestiuneSalvata)
-          ? gestiuneSalvata
-          : "cumulat";
+      const optiuneGestiune = [...selectGestiune.options].find(
+        (opt) => opt.value.toLowerCase() === gestiuneSalvata.toLowerCase()
+      );
+      selectGestiune.value = optiuneGestiune ? optiuneGestiune.value : "cumulat";
     }
 
     await incarcaDateTabel();
