@@ -14,6 +14,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -49,21 +50,21 @@ public class ComandaNormalaService {
         
         // Setează data propunerii
         if (entity.getDataPropunere() == null) {
-            entity.setDataPropunere(LocalDateTime.now());
+            entity.setDataPropunere(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
         
         // Pentru statusul COMANDAT, setează automat data comandei
         if (entity.getStatusComanda() == EnumStatusComanda.COMANDAT && entity.getDataComanda() == null) {
-            entity.setDataComanda(LocalDateTime.now());
+            entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
         
         // Pentru statusul RECEPTIONAT, setează ambele date
         if (entity.getStatusComanda() == EnumStatusComanda.RECEPTIONAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             if (entity.getDataReceptionare() == null) {
-                entity.setDataReceptionare(LocalDateTime.now());
+                entity.setDataReceptionare(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
         }
         
@@ -155,7 +156,7 @@ public class ComandaNormalaService {
                                            EnumStatusComanda statusNou) {
         // Asigură că dataPropunere este setată
         if (entity.getDataPropunere() == null) {
-            entity.setDataPropunere(LocalDateTime.now());
+            entity.setDataPropunere(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
         
         // Tranzitie la NECOMANDAT: golește datele de comandă și receptionare
@@ -167,7 +168,7 @@ public class ComandaNormalaService {
         // Tranzitie la COMANDAT: setează data comenzii
         if (statusNou == EnumStatusComanda.COMANDAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             // Dacă vine dintr-un status care are dataReceptionare, o golește
             if (statusVechi == EnumStatusComanda.RECEPTIONAT) {
@@ -178,10 +179,10 @@ public class ComandaNormalaService {
         // Tranzitie la RECEPTIONAT: setează data receptionarii
         if (statusNou == EnumStatusComanda.RECEPTIONAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             if (entity.getDataReceptionare() == null) {
-                entity.setDataReceptionare(LocalDateTime.now());
+                entity.setDataReceptionare(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
         }
     }

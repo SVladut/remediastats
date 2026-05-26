@@ -13,6 +13,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -96,7 +97,7 @@ public class GestiuneService {
         
         mapper.updateEntity(request, entity);
         validator.validate(entity);
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         
         Gestiune updated = repository.save(entity);
         return mapper.toResponse(updated);
@@ -118,7 +119,7 @@ public class GestiuneService {
         Gestiune entity = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Gestiune", id));
         entity.setActiva(false);
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         
         Gestiune updated = repository.save(entity);
         return mapper.toResponse(updated);

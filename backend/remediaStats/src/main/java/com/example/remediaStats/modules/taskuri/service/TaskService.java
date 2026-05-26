@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -62,8 +63,8 @@ public class TaskService {
         if (entity.getStatus() == null) {
             entity.setStatus(TaskStatus.DE_FACUT);
         }
-        entity.setCreatedAt(LocalDateTime.now());
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setCreatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         entity.syncFinalizatWithStatus();
 
         Task saved = repository.save(entity);
@@ -168,7 +169,7 @@ public class TaskService {
         validateRelatedEntities(request.getAssignedTo(), null, request.getUpdatedBy(), request.getGestiuneId());
 
         mapper.updateEntity(request, entity);
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         entity.syncFinalizatWithStatus();
 
         Task updated = repository.save(entity);
@@ -186,7 +187,7 @@ public class TaskService {
 
         validator.validateStatusTransition(entity.getStatus(), request.getStatus());
         entity.setStatus(request.getStatus());
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
 
         Task updated = repository.save(entity);
         return mapper.toResponse(updated);

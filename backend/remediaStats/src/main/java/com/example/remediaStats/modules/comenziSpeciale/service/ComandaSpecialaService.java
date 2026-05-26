@@ -153,7 +153,7 @@ public class ComandaSpecialaService {
         }
 
         entity.setStatusComanda(nextStatus);
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
     }
 
     private Comparator<ComandaSpeciala> buildComparator(String sortBy, String sortOrder) {

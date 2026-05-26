@@ -8,6 +8,7 @@ import com.example.remediaStats.modules.comenziSpeciale.model.ComandaSpeciala;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * Mapper pentru comenzile speciale.
@@ -34,7 +35,7 @@ public class ComandaSpecialaMapper {
         entity.setUrgenta(request.getUrgenta());
         entity.setStatusComanda(request.getStatusComanda() != null ? request.getStatusComanda() : EnumStatusComanda.NECOMANDAT);
         entity.setObservatii(trimToNull(request.getObservatii()));
-        entity.setDataPropunere(LocalDateTime.now());
+        entity.setDataPropunere(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         return entity;
     }
 

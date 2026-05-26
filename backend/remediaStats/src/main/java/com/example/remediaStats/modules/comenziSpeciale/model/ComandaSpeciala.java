@@ -14,6 +14,7 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * Entitate pentru comenzile speciale.
@@ -84,7 +85,7 @@ public class ComandaSpeciala {
 
     @PrePersist
     public void onCreate() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = (LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         if (statusComanda == null) {
             statusComanda = EnumStatusComanda.NECOMANDAT;
         }

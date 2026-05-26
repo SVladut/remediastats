@@ -13,6 +13,7 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * Entitate pentru task-uri.
@@ -87,7 +88,7 @@ public class Task {
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = (LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         syncFinalizatWithStatus();
     }
 
