@@ -108,27 +108,27 @@ public class ComandaSpecialaService {
         }
 
         if (entity.getDataPropunere() == null) {
-            entity.setDataPropunere(LocalDateTime.now());
+            entity.setDataPropunere(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
 
         if (entity.getStatusComanda() == EnumStatusComanda.COMANDAT && entity.getDataComanda() == null) {
-            entity.setDataComanda(LocalDateTime.now());
+            entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
 
         if (entity.getStatusComanda() == EnumStatusComanda.RECEPTIONAT
                 || entity.getStatusComanda() == EnumStatusComanda.RIDICAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             if (entity.getDataReceptionare() == null) {
-                entity.setDataReceptionare(LocalDateTime.now());
+                entity.setDataReceptionare(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
         }
     }
 
     private void applyStatusTransitionLogic(ComandaSpeciala entity, EnumStatusComanda nextStatus) {
         if (entity.getDataPropunere() == null) {
-            entity.setDataPropunere(LocalDateTime.now());
+            entity.setDataPropunere(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         }
 
         if (nextStatus == EnumStatusComanda.NECOMANDAT) {
@@ -138,17 +138,17 @@ public class ComandaSpecialaService {
 
         if (nextStatus == EnumStatusComanda.COMANDAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             entity.setDataReceptionare(null);
         }
 
         if (nextStatus == EnumStatusComanda.RECEPTIONAT || nextStatus == EnumStatusComanda.RIDICAT) {
             if (entity.getDataComanda() == null) {
-                entity.setDataComanda(LocalDateTime.now());
+                entity.setDataComanda(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
             if (entity.getDataReceptionare() == null) {
-                entity.setDataReceptionare(LocalDateTime.now());
+                entity.setDataReceptionare(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
             }
         }
 
