@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -78,7 +79,7 @@ public class ComandaSpecialaService {
                 .orElseThrow(() -> new ResourceNotFoundException("Comanda speciala", id));
 
         mapper.updateEntity(request, entity);
-        entity.setUpdatedAt(LocalDateTime.now());
+        entity.setUpdatedAt(LocalDateTime.now(ZoneId.of("Europe/Bucharest")));
         return mapper.toResponse(repository.save(entity));
     }
 
