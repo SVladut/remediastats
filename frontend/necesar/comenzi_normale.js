@@ -307,7 +307,11 @@ if (!userRol || !userId) {
     produsSelectat = null;
   }
 
-  function existaComandaDuplicata(payload, excludeId = null) {
+  function existaComandaNecomandataCuAcelasiCim(payload) {
+    if ((selectGestiune?.value ?? "cumulat") === "cumulat") {
+      return false;
+    }
+
     const rows = originalRows.length
       ? originalRows
       : Array.from(tableBody?.querySelectorAll("tr") || []);
@@ -316,10 +320,19 @@ if (!userRol || !userId) {
 
     return rows.some((row) => {
       if (!row?.dataset?.id) return false;
-      if (excludeId !== null && String(row.dataset.id) === String(excludeId)) return false;
 
       const cimExistent = (row.dataset.cim || "").trim().toLowerCase();
-      return cimNou !== "" && cimExistent === cimNou;
+      const statusExistent = (
+        row.querySelector(".status-select")?.value ||
+        row.dataset.status ||
+        "NECOMANDAT"
+      ).trim().toUpperCase();
+
+      return (
+        cimNou !== "" &&
+        cimExistent === cimNou &&
+        statusExistent === "NECOMANDAT"
+      );
     });
   }
 
@@ -754,15 +767,13 @@ if (!userRol || !userId) {
       return;
     }
 
-    if ((selectGestiune?.value ?? "cumulat") === "cumulat") {
-      alert("âš ï¸ SelectaÈ›i o gestiune din dropdown Ã®nainte de adÄƒugare.");
+    if (existaComandaNecomandataCuAcelasiCim(payload)) {
+      alert(`⚠️ Există deja o comandă necomandată cu CIM ${payload.cim} pe această gestiune. Editați poziția existentă.`);
       return;
     }
 
-    const duplicat = existaComandaDuplicata(payload);
-
-    if (duplicat) {
-      alert(`⚠️ Există deja o comandă normală cu CIM ${payload.cim} în listă.`);
+    if ((selectGestiune?.value ?? "cumulat") === "cumulat") {
+      alert("âš ï¸ SelectaÈ›i o gestiune din dropdown Ã®nainte de adÄƒugare.");
       return;
     }
 
