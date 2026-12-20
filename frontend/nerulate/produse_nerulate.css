@@ -1,0 +1,355 @@
+/* ============================================================
+   PRODUSE_NERULATE.CSS
+   Layout de bază (sidebar/top-bar) e preluat din taskuri.css.
+   Aici sunt doar stilurile specifice acestei pagini.
+   ============================================================ */
+
+/* ── User badge (culoarea reflectă gestiunea userului conectat) ── */
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  background: var(--gray-100);
+  color: var(--gray-700);
+  border: 1px solid var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.user-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.user-badge.role-admin {
+  background: var(--amber-light);
+  color: var(--amber);
+  border-color: rgba(180, 83, 9, 0.22);
+}
+
+/* ── Select gestiune (top-bar) ── */
+
+.gestiune-select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--white);
+  color: var(--gray-900);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--ease);
+}
+
+.gestiune-select:focus { border-color: var(--green); }
+
+/* ── Stare încărcare (top-bar) ── */
+
+.upload-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 16px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.upload-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--gray-900);
+  white-space: nowrap;
+}
+
+.upload-status-row svg {
+  width: 14px;
+  height: 14px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.upload-status-row.muted {
+  font-size: 11.5px;
+  color: var(--gray-500);
+  padding-left: 20px;
+}
+
+/* ── Sumar produse (top-bar) ── */
+
+.produse-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 16px;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.summary-row {
+  font-size: 12.5px;
+  color: var(--gray-900);
+}
+
+.summary-row strong {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.summary-row.muted {
+  font-size: 11.5px;
+  color: var(--gray-500);
+}
+
+.summary-row.muted strong {
+  color: var(--gray-700);
+}
+
+/* ── Container produse ── */
+
+.produse-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state-nerulate {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gray-500);
+  font-size: 14px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.btn-add-task:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Grup arie terapeutică ── */
+
+.arie-group {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.arie-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  text-align: left;
+}
+
+.arie-nume {
+  font-size: 13.5px;
+  font-weight: 600;
+  flex: 1;
+}
+
+.arie-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+}
+
+.arie-arrow {
+  font-size: 12px;
+  transition: transform 0.18s ease;
+  opacity: 0.85;
+}
+
+.arie-group.collapsed .arie-arrow {
+  transform: rotate(-90deg);
+}
+
+.arie-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.arie-group.collapsed .arie-body {
+  display: none;
+}
+
+/* Secțiunea de produse validate — la grămadă, sub grupele pe arie */
+
+.validated-group .validated-header {
+  background: var(--gray-700);
+}
+
+.validated-group .arie-nume::before {
+  content: "✓ ";
+}
+
+/* ── Rând produs ── */
+
+.produs-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--ease), opacity var(--ease);
+}
+
+.produs-row:last-child { border-bottom: none; }
+.produs-row:hover { background: var(--off-white); }
+
+.produs-row-validated {
+  opacity: 0.55;
+}
+
+.produs-row-validated .produs-denumire {
+  text-decoration: line-through;
+}
+
+.produs-check-cell {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.produs-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.produs-checkbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.produs-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.produs-denumire {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.produs-indicatie {
+  font-size: 12px;
+  color: var(--gray-500);
+  line-height: 1.4;
+}
+
+.produs-validare-meta {
+  font-size: 11.5px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
+
+.produs-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.meta-chip {
+  background: var(--gray-100);
+  color: var(--gray-700);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.zile-badge.zile-mediu   { background: var(--green-light); color: var(--green-dark); }
+.zile-badge.zile-avansat { background: var(--amber-light); color: var(--amber); }
+.zile-badge.zile-critic  { background: var(--red-light);   color: var(--red); }
+
+.validare-info {
+  font-size: 11.5px;
+  color: var(--gray-300);
+  white-space: nowrap;
+}
+
+/* ── Popup import ── */
+
+.import-hint {
+  font-size: 11.5px;
+  color: var(--gray-500);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.import-preview {
+  background: var(--green-light);
+  border: 1px solid rgba(26, 122, 74, 0.18);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1050px) {
+  .upload-status,
+  .produse-summary {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .user-badge {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gestiune-select {
+    flex: 1;
+  }
+
+  .produs-row {
+    flex-wrap: wrap;
+  }
+
+  .produs-main {
+    width: 100%;
+  }
+}

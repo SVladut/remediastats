@@ -1,6 +1,60 @@
 (function () {
-  const API_BASE = "https://remediastats.onrender.com/api";
+  const local = ["", "localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const API_BASE = local ? "http://localhost:8090/api" : "https://remediastats.onrender.com/api";
+  window.remediaApiBase = API_BASE;
   let toastTimer = null;
+
+  // Păstrăm rezultatele filtrate în memorie. Doar pagina curentă ajunge în DOM.
+  window.createPagination = function (scrollArea, renderPage) {
+    const pageSize = 50;
+    let items = [];
+    let page = 1;
+    const nav = document.createElement("nav");
+    nav.className = "list-pagination";
+    nav.setAttribute("aria-label", "Paginare");
+    nav.hidden = true;
+    nav.innerHTML = `
+      <span class="page-range"></span>
+      <button type="button" aria-label="Prima pagină">«</button>
+      <button type="button" aria-label="Pagina anterioară">‹</button>
+      <span class="page-number" aria-live="polite"></span>
+      <button type="button" aria-label="Pagina următoare">›</button>
+      <button type="button" aria-label="Ultima pagină">»</button>
+    `;
+    scrollArea.after(nav);
+    const [first, previous, next, last] = nav.querySelectorAll("button");
+
+    function showPage(target, scrollToTop) {
+      const pages = Math.max(1, Math.ceil(items.length / pageSize));
+      const newPage = Math.max(1, Math.min(target, pages));
+      if (scrollToTop || newPage !== page) scrollArea.scrollTop = 0;
+      page = newPage;
+      const start = (page - 1) * pageSize;
+      const end = Math.min(start + pageSize, items.length);
+      nav.hidden = pages === 1;
+      nav.querySelector(".page-range").textContent = `${start + 1}–${end} din ${items.length}`;
+      nav.querySelector(".page-number").textContent = `Pagina ${page} din ${pages}`;
+      first.disabled = previous.disabled = page === 1;
+      next.disabled = last.disabled = page === pages;
+      renderPage(items.slice(start, end));
+    }
+
+    first.onclick = () => showPage(1);
+    previous.onclick = () => showPage(page - 1);
+    next.onclick = () => showPage(page + 1);
+    last.onclick = () => showPage(Math.ceil(items.length / pageSize));
+
+    return {
+      setItems(results, reset = false) {
+        items = results;
+        showPage(reset ? 1 : page, reset);
+      },
+      clear() {
+        items = [];
+        nav.hidden = true;
+      },
+    };
+  };
 
   function showToast(message) {
     let toast = document.getElementById("appToast");
@@ -73,10 +127,10 @@
 
   async function updateTaskMenuCount() {
     const counter = document.getElementById("menuTaskCount");
-    if (!counter || !localStorage.getItem("user_id")) return;
+    if (!counter || document.getElementById("taskTableBody") || !localStorage.getItem("user_id")) return;
 
     try {
-      const res = await fetch(`${API_BASE}/taskuri/summary?finalizat=false`);
+      const res = await fetch(`${API_BASE}/taskuri/summary?finalizat=false`, { priority: "low" });
       if (!res.ok) return;
 
       const payload = await res.json();

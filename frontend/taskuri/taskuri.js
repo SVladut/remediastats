@@ -1,7 +1,7 @@
 // ============================================================
 // 0. CONFIG SI AUTENTIFICARE
 // ============================================================
-const API_BASE = "https://remediastats.onrender.com/api";
+const API_BASE = window.remediaApiBase;
 
 const userIdRaw = localStorage.getItem("user_id");
 const userRole = localStorage.getItem("user_rol");
@@ -19,7 +19,7 @@ let taskToDelete = null;
 let taskToEdit = null;
 let tasks = [];
 let gestiuni = [];
-let currentTaskView = "mine";
+let currentTaskView = isAdmin() ? "all" : "mine";
 let currentSort = {
   field: "deadline",
   direction: "asc",
@@ -116,6 +116,12 @@ function normalizeDate(value) {
   return String(value).slice(0, 10);
 }
 
+const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+});
+
 function formatDate(value) {
   const iso = normalizeDate(value);
   if (!iso) return "-";
@@ -125,11 +131,7 @@ function formatDate(value) {
 
   if (Number.isNaN(date.getTime())) return iso;
 
-  return new Intl.DateTimeFormat("ro-RO", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(date);
+  return dateFormatter.format(date);
 }
 
 function formatDateTimeDate(value) {
@@ -257,28 +259,28 @@ async function loadGestiuni() {
   populateGestiuneSelects();
 }
 
-async function loadTasks() {
-  const tbody = document.getElementById("taskTableBody");
-  if (tbody) {
-    tbody.innerHTML =
-      '<tr><td colspan="7" style="text-align:center;color:#64748b;">Se incarca taskurile...</td></tr>';
-  }
-
-  const data = await requestJson(`${API_BASE}/taskuri?sortBy=dueDate&sortOrder=asc`);
-  tasks = unwrapResponse(data);
-  renderTasks();
-}
+let taskRequest;
+let gestiuniReady;
 
 async function refreshTasks() {
+  const tbody = document.getElementById("taskTableBody");
+  const request = requestJson(`${API_BASE}/taskuri?sortBy=dueDate&sortOrder=asc`);
+  taskRequest = request;
+  taskPagination.clear();
+  document.getElementById("selectAll").disabled = true;
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Se încarcă taskurile...</td></tr>';
   try {
-    await loadTasks();
+    const [data] = await Promise.all([request, gestiuniReady]);
+    if (taskRequest !== request) return;
+    tasks = unwrapResponse(data);
+    renderTasks();
   } catch (err) {
+    if (taskRequest !== request) return;
+    tasks = [];
     console.error("Eroare incarcare taskuri:", err);
-    const tbody = document.getElementById("taskTableBody");
-    if (tbody) {
-      tbody.innerHTML =
-        '<tr><td colspan="7" style="text-align:center;color:red;">Eroare la conectarea cu serverul.</td></tr>';
-    }
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:red;">Eroare la conectarea cu serverul.</td></tr>';
+  } finally {
+    if (taskRequest === request) taskRequest = null;
   }
 }
 
@@ -292,24 +294,12 @@ function buildTaskRow(task) {
   const priorityKey = backendToPriority[task.priority] || "med";
   const gestiuneName = getGestiuneName(task.gestiuneId);
   const dueDate = normalizeDate(task.dueDate);
-  const createdDate = normalizeDate(task.createdAt);
   const canManage = canManageTask(task);
   const canToggleStatus = canUpdateTaskStatus(task);
 
   row.className = `task-row${done ? " task-completed" : ""}`;
   row.id = `task-${id}`;
   row.dataset.id = id;
-  row.dataset.done = done ? "true" : "false";
-  row.dataset.category = "";
-  row.dataset.person = String(task.gestiuneId || "");
-  row.dataset.assigner = String(task.createdBy || "");
-  row.dataset.assignedTo = String(task.assignedTo || "");
-  row.dataset.urgency = priorityKey;
-  row.dataset.priority = task.priority || "MEDIE";
-  row.dataset.deadline = dueDate;
-  row.dataset.created = createdDate;
-  row.dataset.title = task.title || "";
-  row.dataset.status = task.status || "DE_FACUT";
 
   const details = [task.description, task.observatii]
     .filter(Boolean)
@@ -358,28 +348,25 @@ function buildTaskRow(task) {
   return row;
 }
 
-function renderTasks() {
+const taskPagination = window.createPagination(document.querySelector(".table-scroll"), (page) => {
   const tbody = document.getElementById("taskTableBody");
-  if (!tbody) return;
-
-  tbody.innerHTML = "";
-
-  if (!tasks.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="7" style="text-align:center;color:#64748b;">Nu exista taskuri.</td></tr>';
-    updateCount();
-    return;
+  tbody.replaceChildren(...page.map(buildTaskRow));
+  if (!page.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Nu există taskuri pentru selecția curentă.</td></tr>';
   }
 
-  tasks.forEach((task) => tbody.appendChild(buildTaskRow(task)));
-  sortTable(currentSort.field, true);
-  filterTasks();
-}
+  const selectAll = document.getElementById("selectAll");
+  const editable = page.filter(canUpdateTaskStatus);
+  selectAll.disabled = !editable.length;
+  selectAll.checked = editable.length > 0 && editable.every(isDone);
+  selectAll.indeterminate = !selectAll.checked && editable.some(isDone);
+  selectAll.setAttribute("aria-label", "Finalizează taskurile de pe această pagină");
+});
 
 // ============================================================
 // 6. BIFARE & CHECKBOX-URI
 // ============================================================
-async function markComplete(id, checkbox) {
+async function markComplete(id, checkbox, refresh = true) {
   const task = tasks.find((item) => String(item.id) === String(id));
   if (!task) return;
   if (!canUpdateTaskStatus(task)) {
@@ -401,7 +388,7 @@ async function markComplete(id, checkbox) {
       }),
     });
 
-    await refreshTasks();
+    if (refresh) await refreshTasks();
   } catch (err) {
     checkbox.checked = previousChecked;
     console.error("Eroare actualizare status task:", err);
@@ -414,15 +401,18 @@ function toggleSubtask(cb) {
 }
 
 async function toggleAllCheckboxes(source) {
-  const visibleCheckboxes = Array.from(document.querySelectorAll(".task-check"))
-    .filter((cb) => !cb.disabled && cb.closest(".task-row")?.style.display !== "none");
+  const checked = source.checked;
+  const checkboxes = Array.from(document.querySelectorAll(".task-check:enabled"))
+    .filter((cb) => cb.checked !== checked);
+  if (!checkboxes.length) return;
 
-  for (const cb of visibleCheckboxes) {
-    if (cb.checked !== source.checked) {
-      cb.checked = source.checked;
-      await markComplete(cb.closest(".task-row")?.dataset.id, cb);
-    }
+  source.disabled = true;
+  for (const cb of checkboxes) {
+    cb.checked = checked;
+    cb.disabled = true;
+    await markComplete(cb.closest(".task-row").dataset.id, cb, false);
   }
+  await refreshTasks();
 }
 
 // ============================================================
@@ -622,47 +612,37 @@ function setTaskView(view) {
 }
 
 function filterTasks() {
-  const search = document.getElementById("taskSearch")?.value.toLowerCase() || "";
-  const status = document.getElementById("filterStatus")?.value || "all";
-  const person = document.getElementById("filterPerson")?.value || "all";
-  const currentGestiune = getCurrentGestiune();
-  let visibleCount = 0;
+  if (!taskRequest) renderTasks(true);
+}
 
-  document.querySelectorAll(".task-row").forEach((row) => {
-    const title = row.querySelector(".task-title")?.textContent.toLowerCase() || "";
-    const pName = row.querySelector(".person-name")?.textContent.toLowerCase() || "";
-    const done = row.dataset.done === "true";
-    const gestiuneId = row.dataset.person;
-    const assignedTo = row.dataset.assignedTo;
-    const createdBy = row.dataset.assigner;
-
-    const matchSearch = !search || title.includes(search) || pName.includes(search);
-    const matchStatus =
-      status === "all" ||
-      (status === "done" && done) ||
-      (status === "pending" && !done);
-    const matchPerson = person === "all" || gestiuneId === person;
-
-    let matchOwnership = true;
-    if (currentTaskView === "mine") {
-      matchOwnership =
-        (currentGestiune && gestiuneId === String(currentGestiune.id)) ||
-        assignedTo === String(currentUserId);
-    } else if (currentTaskView === "delegated") {
-      matchOwnership = createdBy === String(currentUserId);
-    }
-
-    const shouldShow = matchSearch && matchStatus && matchPerson && matchOwnership;
-    row.style.display = shouldShow ? "" : "none";
-    if (shouldShow) visibleCount++;
+function renderTasks(reset = false) {
+  const search = document.getElementById("taskSearch").value.toLowerCase();
+  const status = document.getElementById("filterStatus").value;
+  const person = document.getElementById("filterPerson").value;
+  const filtered = tasks.filter((task) => {
+    if (currentTaskView === "mine" && !isTaskAssignedHere(task)) return false;
+    if (currentTaskView === "delegated" && !isTaskCreator(task)) return false;
+    if (status === "done" && !isDone(task)) return false;
+    if (status === "pending" && isDone(task)) return false;
+    if (person !== "all" && String(task.gestiuneId) !== person) return false;
+    return !search || (task.title || "-").toLowerCase().includes(search)
+      || getGestiuneName(task.gestiuneId).toLowerCase().includes(search);
   });
 
-  const txtTask = visibleCount === 1 ? " task" : " task-uri";
-  const tasksCount = document.getElementById("tasksCount");
-  if (tasksCount) tasksCount.textContent = visibleCount + txtTask;
+  const value = sortValues[currentSort.field];
+  const direction = currentSort.direction === "asc" ? 1 : -1;
+  filtered.sort((a, b) => {
+    const left = value(a);
+    const right = value(b);
+    const comparison = typeof left === "number" ? left - right : left.localeCompare(right, "ro");
+    return comparison * direction;
+  });
 
+  taskPagination.setItems(filtered, reset);
+  const count = filtered.length;
+  document.getElementById("tasksCount").textContent = count + (count === 1 ? " task" : " task-uri");
   const menuCounter = document.getElementById("menuTaskCount");
-  if (menuCounter) menuCounter.textContent = visibleCount;
+  if (menuCounter) menuCounter.textContent = count;
 }
 
 // ============================================================
@@ -681,56 +661,18 @@ function updateSortIcons() {
   });
 }
 
-function sortTable(field, keepDirection = false) {
-  if (!keepDirection) {
-    if (currentSort.field === field) {
-      currentSort.direction = currentSort.direction === "asc" ? "desc" : "asc";
-    } else {
-      currentSort.field = field;
-      currentSort.direction = "asc";
-    }
-  }
+const sortValues = {
+  created: (task) => normalizeDate(task.createdAt),
+  deadline: (task) => normalizeDate(task.dueDate),
+  urgency: (task) => backendPriorityRank[task.priority || "MEDIE"] ?? 99,
+  person: (task) => getGestiuneName(task.gestiuneId).toLowerCase(),
+  title: (task) => (task.title || "").toLowerCase(),
+};
 
+function sortTable(field) {
+  const descending = currentSort.field === field && currentSort.direction === "asc";
+  currentSort = { field, direction: descending ? "desc" : "asc" };
   updateSortIcons();
-
-  const tbody = document.getElementById("taskTableBody");
-  const rows = Array.from(tbody?.querySelectorAll(".task-row") || []);
-
-  rows.sort((a, b) => {
-    let va = "";
-    let vb = "";
-
-    if (field === "created") {
-      va = a.dataset.created || "";
-      vb = b.dataset.created || "";
-    } else if (field === "deadline") {
-      va = a.dataset.deadline || "";
-      vb = b.dataset.deadline || "";
-    } else if (field === "urgency") {
-      va = backendPriorityRank[a.dataset.priority] ?? 99;
-      vb = backendPriorityRank[b.dataset.priority] ?? 99;
-    } else if (field === "person") {
-      va = a.querySelector(".person-name")?.textContent.toLowerCase() || "";
-      vb = b.querySelector(".person-name")?.textContent.toLowerCase() || "";
-    } else if (field === "title") {
-      va = a.dataset.title.toLowerCase();
-      vb = b.dataset.title.toLowerCase();
-    }
-
-    let result = 0;
-    if (typeof va === "number" && typeof vb === "number") {
-      result = va - vb;
-    } else {
-      result = String(va).localeCompare(String(vb), "ro");
-    }
-
-    return currentSort.direction === "asc" ? result : -result;
-  });
-
-  rows.forEach((row) => tbody.appendChild(row));
-}
-
-function updateCount() {
   filterTasks();
 }
 
@@ -758,17 +700,9 @@ window.addEventListener("DOMContentLoaded", async () => {
     taskToEdit = null;
   });
 
-  try {
-    await loadGestiuni();
-    await loadTasks();
-  } catch (err) {
-    console.error("Eroare initializare taskuri:", err);
-    const tbody = document.getElementById("taskTableBody");
-    if (tbody) {
-      tbody.innerHTML =
-        '<tr><td colspan="7" style="text-align:center;color:red;">Eroare la conectarea cu serverul.</td></tr>';
-    }
-  }
-
-  setTaskView(userRole === "ADMIN" ? "all" : "mine");
+  gestiuniReady = loadGestiuni();
+  const initialLoad = refreshTasks();
+  setTaskView(currentTaskView);
+  updateSortIcons();
+  await initialLoad;
 });

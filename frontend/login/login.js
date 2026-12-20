@@ -37,7 +37,7 @@ async function handleLogin() {
     btn.disabled = true;
 
     try {
-        const response = await fetch('https://remediastats.onrender.com/api/auth/login', {
+        const response = await fetch(`${window.remediaApiBase}/auth/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username: user, password: pass })
@@ -53,9 +53,7 @@ async function handleLogin() {
 
             btn.querySelector('.btn-text').textContent = 'Autentificat!';
             
-            setTimeout(() => {
-                window.location.href = '../necesar/comenzi_normale.html';
-            }, 500);
+            window.location.href = '../necesar/comenzi_normale.html';
         } else {
             showError(data.message || 'Utilizator sau parolă incorectă.');
         }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RemediaStats - Necesar Produse</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="comenzi_normale.css">
 <link rel="stylesheet" href="../taskuri/taskuri.css">
 <link rel="stylesheet" href="../logout/logout.css">
@@ -50,18 +50,18 @@
         Necesar Produse
       </a>
 
-      <a href="#" class="menu-item" data-coming-soon data-feature="Produse Nerulate">
+      <a href="../nerulate/produse_nerulate.html" class="menu-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
         </svg>
         Produse Nerulate
       </a>
 
-      <a href="#" class="menu-item" data-coming-soon data-feature="Expiră în Curând">
+      <a href="../termen_scurt/termen_scurt.html" class="menu-item">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
         </svg>
-        Expiră în Curând
+        Termen Scurt
       </a>
 
       <div class="side-section-label">Rapoarte</div>
@@ -103,6 +103,7 @@
           <strong>RemediaStats</strong>
           <span>Necesar Produse</span>
         </div>
+        <div id="connectedUserGestiune" style="font-size: 0.95rem; font-weight: 600; margin-left: 15px; padding: 5px 12px; border-radius: 6px; background: #f0f0f0; color: #333; transition: all 0.3s ease;"></div>
       </div>
 
 <div class="view-switcher">
@@ -163,6 +164,11 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div id="uncomandedCounter" style="display: flex; align-items: center; gap: 8px; padding: 0 12px; border-left: 1px solid #e0e0e0; margin-left: 12px;">
+          <span style="font-size: 0.9rem; color: #666;">Comenzi Necomandate:</span>
+          <span id="uncomandedCount" style="font-weight: 600; color: #ef4444; font-size: 1rem;">0</span>
         </div>
       </div>
 
@@ -356,6 +362,7 @@
 </div>
 
 <script src="../shared/app-ui.js"></script>
+<script src="tabel_comenzi.js"></script>
 <script src="comenzi_normale.js"></script>
     <script src="../logout/logout.js"></script>
 

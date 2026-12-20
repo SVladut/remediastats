@@ -1,3 +1,55 @@
+.list-pagination:not([hidden]) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #fff;
+  border-top: 1px solid var(--v2-line);
+  color: var(--v2-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-pagination .page-range {
+  margin-right: auto;
+  color: var(--v2-muted);
+}
+
+.list-pagination .page-number {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.list-pagination button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: white;
+  color: var(--v2-green-2);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.list-pagination button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.list-pagination button:enabled:hover {
+  background: var(--v2-mint);
+}
+
+@media (max-width: 480px) {
+  .list-pagination .page-range {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 .app-toast {
   position: fixed;
   left: 50%;

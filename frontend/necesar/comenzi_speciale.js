@@ -32,6 +32,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Afișare conectare utilizator
+  const connectedUserElement = document.getElementById("connectedUserGestiune");
+
+  function updateUserDisplayColor() {
+    if (!connectedUserElement || !userName) return;
+
+    // Culoarea badge-ului utilizatorului este MEREU din gestiunea lui (userId),
+    // indiferent pe ce gestiune se uită în dropdown
+    const displayColor = getGestiuneColorFromId(userId) || { bg: "#f0f0f0", text: "#333" };
+
+    connectedUserElement.textContent = userName;
+    connectedUserElement.style.backgroundColor = displayColor.bg;
+    connectedUserElement.style.color = displayColor.text;
+  }
+
+  // ============================================================
+  // 1B. MAPARE GESTIUNI (ID -> Nume + Culoare)
+  // ============================================================
+  const gestiuniMap = {
+    1: { name: "Corni", color: "#FF6B6B", textColor: "#fff" },
+    2: { name: "Suharau", color: "#4ECDC4", textColor: "#fff" },
+    3: { name: "Sulita", color: "#FFE66D", textColor: "#333" },
+    4: { name: "Ungureni", color: "#95E1D3", textColor: "#333" },
+    5: { name: "Mihalaseni", color: "#C7CEEA", textColor: "#333" },
+  };
+
+  function getGestiuneColorFromId(idUser) {
+    const gestiune = gestiuniMap[idUser];
+    return gestiune ? { bg: gestiune.color, text: gestiune.textColor } : { bg: "#e0e0e0", text: "#333" };
+  }
+
+  function getGestiuneNameFromId(idUser) {
+    const gestiune = gestiuniMap[idUser];
+    return gestiune ? gestiune.name : `Gestiune ${idUser}`;
+  }
+
 if (!userRol || !userId) {
   window.location.href = "../login/login.html"; // CORECT
   return;
@@ -40,14 +76,13 @@ if (!userRol || !userId) {
   // ============================================================
   // 2. CONFIG
   // ============================================================
-  const API_BASE = "https://remediastats.onrender.com/api";
+  const API_BASE = window.remediaApiBase;
 
   // ============================================================
   // 3. STARE
   // ============================================================
   let idActiv = null;
   let randActiv = null;
-  let originalRows = [];
 
   // ============================================================
   // 4. ELEMENTE PRINCIPALE
@@ -133,7 +168,11 @@ if (!userRol || !userId) {
       return Number(userId);
     }
 
-    return Number(selectedOption?.dataset?.userId || selectGestiune?.selectedIndex || 0);
+    const idUser = Number(
+      selectedOption?.dataset?.userId ?? selectGestiune?.selectedIndex
+    );
+
+    return Number.isInteger(idUser) && idUser > 0 ? idUser : null;
   }
 
   function parsePositiveInteger(value) {
@@ -229,118 +268,57 @@ if (!userRol || !userId) {
   // ============================================================
   // 9. ÎNCĂRCARE DATE
   // ============================================================
-  async function incarcaDateTabel() {
-    const gestiuneVal = selectGestiune?.value ?? "cumulat";
+  const tabel = window.createOrderTable({
+    tableBody,
+    buildRow: construiesteRand,
+    filterAndSort: getComenziFiltrateSiSortate,
+    updatePermissions: updateUIBasedOnPermissions,
+  });
 
-    const url =
-      gestiuneVal === "cumulat"
-        ? `${API_BASE}/comenzi-speciale`
-        : `${API_BASE}/comenzi-speciale/user/${getSelectedUserId()}`;
-
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-      const responseData = await res.json();
-      const date = Array.isArray(responseData)
-        ? responseData
-        : (responseData?.data || responseData?.content || responseData?.items || []);
-      tableBody.innerHTML = "";
-
-      if (!Array.isArray(date) || !date.length) {
-        tableBody.innerHTML =
-          '<tr><td colspan="7" style="text-align:center;color:#888;">Nu există comenzi speciale.</td></tr>';
-        updateUIBasedOnPermissions();
-        return;
-      }
-
-      date
-        .slice()
-        .reverse()
-        .forEach((item) => tableBody.appendChild(construiesteRand(item)));
-
-      originalRows = Array.from(tableBody.querySelectorAll("tr"));
-      updateUIBasedOnPermissions();
-      sorteazaTabel();
-      aplicaFiltre();
-    } catch (err) {
-      console.error("❌ Eroare tabel comenzi speciale:", err);
-      tableBody.innerHTML =
-        '<tr><td colspan="7" style="text-align:center;color:red;">Eroare la conectarea cu serverul.</td></tr>';
-    }
+  function incarcaDateTabel(reset = true) {
+    const id = getSelectedUserId();
+    const url = selectGestiune.value === "cumulat" || id === null
+      ? `${API_BASE}/comenzi-speciale`
+      : `${API_BASE}/comenzi-speciale/user/${id}`;
+    return tabel.load(url, reset);
   }
 
-  // ============================================================
-  // 10. SORTARE
-  // ============================================================
-  function sorteazaTabel() {
-    if (!sortField?.value) {
-      originalRows.forEach((row) => tableBody.appendChild(row));
-      aplicaFiltre();
-      return;
-    }
-
-    const rows = Array.from(tableBody.querySelectorAll("tr"));
-    const camp = sortField.value;
-    const dir = sortOrder?.value || "asc";
-
-    rows.sort((a, b) => {
-      if (camp === "pacient") {
-        const va = (a.dataset.pacient || "").toLowerCase();
-        const vb = (b.dataset.pacient || "").toLowerCase();
-        return dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
-      }
-
-      if (camp === "medicament") {
-        const va = (a.dataset.medicament || "").toLowerCase();
-        const vb = (b.dataset.medicament || "").toLowerCase();
-        return dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
-      }
-
-      if (camp === "status") {
-        const statusRank = { NECOMANDAT: 0, COMANDAT: 1, RECEPTIONAT: 2, RIDICAT: 3 };
-        const ra = statusRank[a.dataset.status] ?? 99;
-        const rb = statusRank[b.dataset.status] ?? 99;
-        return dir === "asc" ? ra - rb : rb - ra;
-      }
-
-      return 0;
-    });
-
-    rows.forEach((row) => tableBody.appendChild(row));
-    aplicaFiltre();
+  async function aplicaRaspuns(res, lista) {
+    const data = safeJsonParse(await res.text());
+    const item = data?.data || data;
+    if (lista !== tabel.items) return;
+    if (item?.id) tabel.upsert(item);
+    else await incarcaDateTabel(false);
   }
 
-  sortField?.addEventListener("change", sorteazaTabel);
-  sortOrder?.addEventListener("change", sorteazaTabel);
-
-  // ============================================================
-  // 11. FILTRARE
-  // ============================================================
-  function aplicaFiltre() {
-    const query = searchInput?.value.toLowerCase().trim() ?? "";
+  function getComenziFiltrateSiSortate(comenzi) {
+    const query = searchInput.value.toLowerCase().trim();
     const statusBifate = getStatusFilterSelection();
+    const rezultate = comenzi.filter((item) => {
+      const status = item.statusComanda || "NECOMANDAT";
+      const treceStatus = statusBifate.length ? statusBifate.includes(status) : status !== "RIDICAT";
+      return treceStatus && (!query ||
+        (item.numePacient || "").toLowerCase().includes(query) ||
+        (item.denumireComerciala || "").toLowerCase().includes(query));
+    });
 
-    document.querySelectorAll("#tableBodySpecial tr").forEach((row) => {
-      const pacient = (row.dataset.pacient || "").toLowerCase();
-      const medicament = (row.dataset.medicament || "").toLowerCase();
-      const status = row.dataset.status || "";
-
-      const treceSearch =
-        query === "" || pacient.includes(query) || medicament.includes(query);
-
-      const treceStatus =
-        statusBifate.length === 0 ||
-        statusBifate.includes(status);
-
-      row.style.display = treceSearch && treceStatus ? "" : "none";
+    const camp = sortField.value;
+    if (!camp) return rezultate;
+    const directie = sortOrder.value === "desc" ? -1 : 1;
+    const rang = { NECOMANDAT: 0, COMANDAT: 1, RECEPTIONAT: 2, RIDICAT: 3 };
+    const cheie = camp === "pacient" ? "numePacient" : "denumireComerciala";
+    return rezultate.sort((a, b) => {
+      if (camp === "status") {
+        return directie * ((rang[a.statusComanda] ?? 0) - (rang[b.statusComanda] ?? 0));
+      }
+      return directie * (a[cheie] || "").toLowerCase().localeCompare((b[cheie] || "").toLowerCase());
     });
   }
 
-  searchInput?.addEventListener("keyup", aplicaFiltre);
-  document.querySelectorAll('#filterMenu input[type="checkbox"]').forEach((cb) =>
-    cb.addEventListener("change", aplicaFiltre)
-  );
+  sortField.addEventListener("change", tabel.refreshResults);
+  sortOrder.addEventListener("change", tabel.refreshResults);
+  searchInput.addEventListener("input", tabel.refreshResults);
+  filterMenu.addEventListener("change", tabel.refreshResults);
 
   // ============================================================
   // 12. ADĂUGARE
@@ -382,6 +360,7 @@ if (!userRol || !userId) {
 
     const btn = document.getElementById("btnSalveazaAdauga");
 
+    const lista = tabel.items;
     try {
       setBtnLoading(btn, true, "Salvează");
 
@@ -399,7 +378,7 @@ if (!userRol || !userId) {
 
       clearAddForm();
       inchideToatePopupurile();
-      await incarcaDateTabel();
+      await aplicaRaspuns(res, lista);
     } catch (err) {
       console.error("❌ Eroare adăugare:", err);
       alert(`Eroare la salvare: ${err.message}`);
@@ -420,7 +399,8 @@ if (!userRol || !userId) {
     document.getElementById("editTelefon").value = row.dataset.telefon || "";
     document.getElementById("editMedicament").value = row.dataset.medicament || "";
     document.getElementById("editCantitate").value = row.dataset.cantitate || "";
-    document.getElementById("editStatus").value = row.dataset.status || "NECOMANDAT";
+    // Citeşte status din select, nu din dataset (care nu se actualizeaza)
+    document.getElementById("editStatus").value = row.querySelector(".status-select-special")?.value || row.dataset.status || "NECOMANDAT";
     document.getElementById("editObservatii").value = row.dataset.observatii || "";
     document.getElementById("editDataAdaugare").value = formatDateTime(row.dataset.dataAdaugare);
     document.getElementById("editDataRidicare").value = formatDateTime(row.dataset.dataRidicare);
@@ -456,7 +436,9 @@ if (!userRol || !userId) {
     });
 
     const statusVal = document.getElementById("editStatus")?.value;
-    const statusChanged = statusVal && statusVal !== row.dataset.status;
+    // Compara cu valoarea curenta din select, nu din dataset
+    const currentStatus = row.querySelector(".status-select-special")?.value || row.dataset.status || "";
+    const statusChanged = statusVal && statusVal !== currentStatus;
 
     if (!Object.keys(payload).length && !statusChanged) {
       alert("Nu exista modificari de trimis.");
@@ -467,13 +449,15 @@ if (!userRol || !userId) {
       alert("Cantitatea trebuie sa fie un numar intreg mai mare decat 0.");
       return;
     }
+    const lista = tabel.items;
+    const id = idActiv;
     const btn = document.getElementById("btnSalveazaEditare");
 
     try {
       setBtnLoading(btn, true, "Salvează Modificările");
 
       if (Object.keys(payload).length) {
-        const res = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}`, {
+        const res = await fetch(`${API_BASE}/comenzi-speciale/${id}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -484,10 +468,11 @@ if (!userRol || !userId) {
           const data = safeJsonParse(text);
           throw new Error(data?.message || `HTTP ${res.status}`);
         }
+        await aplicaRaspuns(res, lista);
       }
 
       if (statusChanged) {
-        const resStatus = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}/status`, {
+        const resStatus = await fetch(`${API_BASE}/comenzi-speciale/${id}/status`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ statusComanda: statusVal }),
@@ -498,9 +483,9 @@ if (!userRol || !userId) {
           const data = safeJsonParse(text);
           throw new Error(data?.message || `HTTP ${resStatus.status}`);
         }
+        await aplicaRaspuns(resStatus, lista);
       }
       inchideToatePopupurile();
-      await incarcaDateTabel();
     } catch (err) {
       console.error("❌ Eroare editare:", err);
       alert(`Eroare la salvare: ${err.message}`);
@@ -520,19 +505,21 @@ if (!userRol || !userId) {
   document.getElementById("btnConfirmaStergere")?.addEventListener("click", async () => {
     if (!idActiv) return;
 
+    const lista = tabel.items;
+    const id = idActiv;
     const btn = document.getElementById("btnConfirmaStergere");
 
     try {
       setBtnLoading(btn, true, "Da, Șterge");
 
-      const res = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}`, {
+      const res = await fetch(`${API_BASE}/comenzi-speciale/${id}`, {
         method: "DELETE",
       });
 
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       inchideToatePopupurile();
-      await incarcaDateTabel();
+      if (lista === tabel.items) tabel.remove(id);
     } catch (err) {
       console.error("❌ Eroare ștergere:", err);
       alert("Eroare la ștergere. Verificați conexiunea cu serverul.");
@@ -548,6 +535,7 @@ if (!userRol || !userId) {
     const select = e.target.closest(".status-select-special");
     if (!select) return;
 
+    const lista = tabel.items;
     const id = select.dataset.id;
     const statusNou = select.value;
     const statusVechi = select.dataset.previous || "NECOMANDAT";
@@ -568,7 +556,7 @@ if (!userRol || !userId) {
       }
 
       select.dataset.previous = statusNou;
-      await incarcaDateTabel();
+      await aplicaRaspuns(res, lista);
     } catch (err) {
       console.error("❌ Eroare status:", err);
       alert(`Eroare la salvarea statusului: ${err.message}`);
@@ -583,10 +571,12 @@ if (!userRol || !userId) {
   document.getElementById("btnSalveazaObs")?.addEventListener("click", async () => {
     if (!idActiv) return;
 
+    const lista = tabel.items;
+    const id = idActiv;
     const text = document.getElementById("obsTextarea")?.value.trim() ?? "";
 
     try {
-      const res = await fetch(`${API_BASE}/comenzi-speciale/${idActiv}`, {
+      const res = await fetch(`${API_BASE}/comenzi-speciale/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ observatii: text }),
@@ -595,7 +585,7 @@ if (!userRol || !userId) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
       inchideToatePopupurile();
-      await incarcaDateTabel();
+      await aplicaRaspuns(res, lista);
     } catch (err) {
       console.error("❌ Eroare salvare observații:", err);
       alert("Eroare la salvarea observațiilor.");
@@ -661,6 +651,16 @@ if (!userRol || !userId) {
   });
 
   // ============================================================
+  // 18. SCHIMBARE GESTIUNE
+  // ============================================================
+  selectGestiune?.addEventListener("change", () => {
+    // Salvează selecția curentă în localStorage pentru persistență între pagini
+    localStorage.setItem("selectedGestiune", selectGestiune.value);
+    updateUserDisplayColor();
+    incarcaDateTabel();
+  });
+
+  // ============================================================
   // 20. DROPDOWN FILTRU
   // ============================================================
   if (filterBtn && filterMenu) {
@@ -680,23 +680,30 @@ if (!userRol || !userId) {
   }
 
   // ============================================================
-  // 21. SCHIMBARE GESTIUNE
-  // ============================================================
-  selectGestiune?.addEventListener("change", incarcaDateTabel);
-
-  // ============================================================
   // 22. INIT
   // ============================================================
   (async function init() {
-    const gestiuneSalvata = localStorage.getItem("user_name") || "cumulat";
+    // Adminul nu are o gestiune proprie (id-ul lui poate fi -1), deci vede cumulat.
+    const esteAdmin = String(userRol || "").toUpperCase() === "ADMIN";
+    const userGestiune = esteAdmin
+      ? "cumulat"
+      : (userName || getGestiuneNameFromId(parseInt(userId, 10))).toLowerCase();
+    const gestiuneSalvata = localStorage.getItem("selectedGestiune") || userGestiune || "cumulat";
 
     if (selectGestiune) {
       const optiuneGestiune = [...selectGestiune.options].find(
         (opt) => opt.value.toLowerCase() === gestiuneSalvata.toLowerCase()
       );
-      selectGestiune.value = optiuneGestiune ? optiuneGestiune.value : "cumulat";
+      const optiuneImplicita = [...selectGestiune.options].find(
+        (opt) => opt.value.toLowerCase() === userGestiune
+      ) || [...selectGestiune.options].find((opt) => opt.value === "cumulat");
+
+      selectGestiune.value = (optiuneGestiune || optiuneImplicita)?.value || "cumulat";
+      localStorage.setItem("selectedGestiune", selectGestiune.value);
     }
 
+    // Actualizeaza culoarea badge-ului DUPA ce sunt definite functiile
+    updateUserDisplayColor();
     await incarcaDateTabel();
   })();
 });
