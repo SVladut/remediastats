@@ -11,6 +11,8 @@ NGINX selectează aplicația după domeniu. Procesele Java ascultă pe interfaț
 
 Site-ul public poate fi verificat la [previzualizarea de pe Render](https://remediastats.onrender.com/website-preview/) înainte de configurarea DNS. Previzualizarea afișează paginile și articolele publicate. Formularul de contact este dezactivat, iar vizitele sunt excluse din statistici.
 
+[Panoul de administrare de pe Render](https://remediastats.onrender.com/admin) folosește parola site-ului configurată prin `ADMIN_PASSWORD_HASH`. Modificările din panou se salvează în baza de date a site-ului, `remedia_web`.
+
 ## Serviciul Render
 
 Modifică serviciul **remediastats** existent. În **Settings** folosește repository-ul RemediaStats, lasă **Root Directory** gol, setează Dockerfile-ul la `./Dockerfile`, contextul Docker la `.` și **Health Check Path** la `/healthz`. Dacă serviciul este deja gestionat prin Blueprint, actualizează definiția aceluiași serviciu conform `render.yaml`. Păstrează planul și regiunea existente. [Servicii web](https://render.com/docs/web-services) · [Actualizarea unui serviciu prin Blueprint](https://render.com/docs/infrastructure-as-code#adding-an-existing-resource)

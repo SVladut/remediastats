@@ -31,10 +31,10 @@ import '../styles/admin.css';
         <div class="login-card">
           <div class="admin-icon"><LockKeyhole size={22} /></div>
           <h1 id="login-title">Autentificare</h1>
-          <form id="login-form">
+          <form id="login-form" method="post">
             <label for="admin-password">Parolă</label>
             <input id="admin-password" type="password" name="password" required autocomplete="current-password" />
-            <button type="submit" class="button">Intră în panou <ArrowRight size={17} /></button>
+            <button type="submit" class="button" disabled>Intră în panou <ArrowRight size={17} /></button>
             <p id="login-status" role="status">Se verifică sesiunea…</p>
           </form>
         </div>
