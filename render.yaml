@@ -1,8 +1,12 @@
 services:
   - type: web
     name: remediastats
+    branch: main
+    autoDeployTrigger: commit
     runtime: docker
+    rootDir: .
     dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /healthz
     domains:
       - gestiuni.farmaciaremedia.ro
