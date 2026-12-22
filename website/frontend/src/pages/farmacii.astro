@@ -2,12 +2,12 @@
 import Site from '../layouts/Site.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Photo from '../components/Photo.astro';
-import { logo, pharmacy, pharmacyIds } from '../data/site';
+import { logo, pharmacy, pharmacyIds, pharmacyLocationNames } from '../data/site';
 
 const { title, form, locations } = pharmacy;
 ---
 
-<Site title={title} description="Adresele, numerele de telefon și programul farmaciilor Remedia din Corni, Suharău, Sulița, Mihălășeni și Ungureni.">
+<Site title={title} description={`Adresele, numerele de telefon și programul farmaciilor Remedia din ${pharmacyLocationNames}.`}>
   <Breadcrumbs label={pharmacy.breadcrumbs.at(-1) ?? title} />
   <h1>{title}</h1>
   <nav class="location-nav" aria-label="Mergi la farmacie">

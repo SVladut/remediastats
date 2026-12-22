@@ -4,7 +4,7 @@ import Site from '../layouts/Site.astro';
 import Photo from '../components/Photo.astro';
 import Carousel from '../components/Carousel.astro';
 import PharmacyFinder from '../components/PharmacyFinder.astro';
-import { home, siteName } from '../data/site';
+import { home, pharmacyLocationNames, siteName } from '../data/site';
 
 const { about, network, medicine, posts } = home;
 const [welcome, intro, mission, goal, history] = about.body.split(/(?=<p>)/);
@@ -40,32 +40,29 @@ const postAlts = [
     </div>
   </section>
   <PharmacyFinder />
-  <section class="container section home-about split">
-    <Photo image={about.image} class="feature-photo" sizes="(max-width: 720px) 94vw, 46vw" />
-    <div>
-      <h2 class="eyebrow">{about.title}</h2>
-      <div class="welcome" set:html={welcome}></div>
-      <Fragment set:html={intro} />
-      <details class="more-info">
-        <summary><Fragment set:html={mission.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
-        <Fragment set:html={goal} />
-      </details>
-      <details class="more-info">
-        <summary><Fragment set:html={history.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
-        <p>Farmacia Remedia s-a deschis în octombrie 2005. În 2026 a împlinit 21 de ani.</p>
-      </details>
-      <details class="more-info">
-        <summary><Fragment set:html={about.values.split('</p>')[0].replace('<p>', '')} /><ChevronDown /></summary>
-        <Fragment set:html={about.values.split('</p>')[1]} />
-      </details>
-      <a class="text-link" href="/despre-noi">Povestea noastră <ArrowRight /></a>
-    </div>
+  <section class="container section home-about">
+    <h2 class="eyebrow">{about.title}</h2>
+    <div class="welcome" set:html={welcome}></div>
+    <Fragment set:html={intro} />
+    <details class="more-info">
+      <summary><Fragment set:html={mission.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
+      <Fragment set:html={goal} />
+    </details>
+    <details class="more-info">
+      <summary><Fragment set:html={history.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
+      <p>Farmacia Remedia s-a deschis în octombrie 2005. În 2026 a împlinit 21 de ani.</p>
+    </details>
+    <details class="more-info">
+      <summary><Fragment set:html={about.values.split('</p>')[0].replace('<p>', '')} /><ChevronDown /></summary>
+      <Fragment set:html={about.values.split('</p>')[1]} />
+    </details>
+    <a class="text-link" href="/despre-noi">Povestea noastră <ArrowRight /></a>
   </section>
   <section class="network-band">
     <div class="container section split home-network">
       <div>
         <h2>{network.title}</h2>
-        <div class="network-info" set:html={network.body}></div>
+        <p><b>Accesibilitate extinsă</b><br />Descoperă farmaciile noastre din {pharmacyLocationNames}. Indiferent unde te afli, farmaciile noastre sunt aproape de tine.</p>
         <a class="text-link" href="/farmacii">Toate farmaciile <ArrowRight /></a>
       </div>
       <Carousel slides={home.slides} />

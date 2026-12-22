@@ -22,6 +22,7 @@ export const pharmacy = {
     },
   ],
 };
+export const pharmacyLocationNames = new Intl.ListFormat('ro').format(pharmacy.locations.map(({ name }) => name));
 export const photos = manifest as Record<string, {
   width: number;
   height: number;

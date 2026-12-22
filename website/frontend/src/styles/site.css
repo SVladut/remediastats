@@ -195,7 +195,7 @@ details[open] > summary .lucide-chevron-down { transform: rotate(180deg) }
 .map-link:hover { background: #dcf5e5 }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6.5vw, 105px); align-items: center; font-size: 1.075rem }
-.feature-photo { width: 100%; max-height: 520px; align-self: start; border-radius: 30px; object-fit: cover }
+.home-about { max-width: 840px; font-size: 1.075rem }
 .welcome b { font-weight: inherit }
 .home-about .more-info:first-of-type { margin-top: 20px }
 .more-info { border-bottom: 1px solid var(--line) }
@@ -275,11 +275,7 @@ details[open] > summary .lucide-chevron-down { transform: rotate(180deg) }
 [data-source-body] ul, .article-body ul { padding-left: 1.35em }
 li::marker { color: var(--green) }
 .review-tag, .missing { display: inline-block; border-radius: 6px; background: #ffe8de; color: #922c0f; padding: 3px 8px; font-size: .8rem; font-weight: 720 }
-.about-body { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 6vw; align-items: center }
-.about-body p { text-align: left !important; grid-column: 2 }
-.about-body p:first-child, .about-body p:last-child, .about-body p > br:first-child { display: none }
-.about-body .about-photo { grid-area: 1 / 1 / span 6; align-self: start }
-.about-photo img { width: 100%; border-radius: 24px }
+.about-body { max-width: 840px }
 .team-gallery { grid-template-columns: repeat(5, 1fr); gap: 14px }
 .team-gallery img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 14px }
 
@@ -378,8 +374,6 @@ li::marker { color: var(--green) }
   .location-media > * { height: 245px }
   .location-info { display: flex; gap: 40px }
   .location-info address { margin: 0 }
-  .about-body { display: block }
-  .about-photo { float: left; width: 45%; margin-right: 32px }
   .footer-columns { grid-template-columns: 1fr 1fr }
 }
 @media (max-width: 850px) {
@@ -417,8 +411,7 @@ li::marker { color: var(--green) }
   .hero-actions .button { font-size: .9rem; padding-inline: 15px }
   .hero-intro { max-width: 45vw }
   .split { gap: 32px; font-size: 1rem }
-  .feature-photo { min-height: 0; height: auto }
-  .home-about { align-items: start }
+  .home-about { font-size: 1rem }
 }
 @media (max-width: 720px) {
   :root { --gutter: max(20px, 5vw); scroll-padding-top: 85px }
@@ -443,7 +436,6 @@ li::marker { color: var(--green) }
   .finder-card { border-radius: 19px; padding: 21px; gap: 20px 16px }
   .hours .popup { right: 0 }
   .split { grid-template-columns: 1fr; gap: 26px }
-  .feature-photo { max-height: none; min-height: 0; height: auto }
   .section { margin-block: 58px }
   .home-network { padding-block: 46px }
   .team-gallery { grid-template-columns: repeat(2,1fr) }
@@ -458,7 +450,6 @@ li::marker { color: var(--green) }
   .inner { padding-bottom: 58px }
   .inner h1 { margin-bottom: 22px }
   [data-source-body], .article-body { font-size: 1rem }
-  .about-photo { width: 100%; float: none; margin-right: 0 }
   .posts-grid, .blog-layout section.blog-main { gap: 32px 18px }
   .site-footer { padding-top: 42px }
   .site-footer li { font-size: .925rem }

@@ -167,10 +167,6 @@
   "about": {
     "title": "Despre noi",
     "body": "<p><b>Bun venit la Farmacia Remedia</b></p>\n<p> Suntem dedicați sănătății și bunăstării tale! Cu o experiență vastă și o echipă de profesioniști pasionați, Farmacia Remedia îți oferă soluții personalizate pentru nevoile tale medicale și farmaceutice. \n        </p>\n<p><b>Misiunea noastră:</b> </p>\n<p>Să îți oferim produse și servicii de cea mai înaltă calitate, într-un mediu prietenos și profesionist.\n        </p>\n<p><b>Istoria companiei</b></p>\n<p>Ne-am infiintat in 2005 luna octombrie. Anul acesta împlinim 20 ani.\n \t\t</p>",
-    "image": {
-      "src": "https://farmaciaremedia.ro/image/catalog/corni.jpg",
-      "alt": "Farmacia Remedia din Corni"
-    },
     "values": "<p><b>Valorile companiei</b></p>\n<ul style=\"text-align: left;\">\n\t\t\t<li>Excelență profesională – Ne perfecționăm continuu pentru a oferi servicii de cea mai înaltă calitate.</li>\n\t\t\t<li>Accesibilitate și empatie – Suntem mereu disponibili și receptivi la nevoile clienților noștri.</li>\n\t\t\t<li>Adaptablitate și promptitudine - Asigurăm soluții rapide și eficiente pentru pacienți și parteneri.</li>\n  </ul>",
     "gallery": [
       {
@@ -238,8 +234,7 @@
     ]
   },
   "network": {
-    "title": "Rețele de farmacii",
-    "body": "<p><b>Accesibilitate extinsă</b><br>    \n            Descoperă locațiile noastre în orașele Sulița, Corni, Suharău și multe altele! Indiferent unde te afli, farmaciile noastre sunt aproape de tine.\n        </p>"
+    "title": "Rețele de farmacii"
   },
   "medicine": {
     "title": "Tipuri de medicamente disponibile",
