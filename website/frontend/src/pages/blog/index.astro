@@ -1,0 +1,87 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { ArrowRight } from '@lucide/astro';
+---
+<Site title="Blog" description="Articole de la Farmacia Remedia despre sănătate, dietă și îngrijire.">
+  <Breadcrumbs label="Blog" />
+  <h1 id="titlu-blog">Blog</h1>
+  <div class="blog-layout">
+    <nav aria-label="Categorii de articole"><ul class="blog-topics"></ul></nav>
+    <p id="blog-status" role="status">Se încarcă articolele…</p>
+    <section class="blog-main" aria-labelledby="titlu-blog"></section>
+  </div>
+  <template id="blog-card">
+    <article class="blog-card">
+      <h2><a></a></h2>
+      <a class="thumbnail-link" tabindex="-1" aria-hidden="true"><img class="blog-thumbnail" loading="lazy" decoding="async" alt="" /></a>
+      <p class="card-byline">Creat de <strong></strong> <time></time></p>
+      <p class="card-excerpt"></p>
+      <a class="text-link">Citește mai mult <ArrowRight /></a>
+    </article>
+  </template>
+</Site>
+<script>
+  import { articleUrl, BlogService, type BlogContent } from '../../services/blog';
+  import { formatDate } from '../../services/dates';
+  const template = document.querySelector<HTMLTemplateElement>('#blog-card')!;
+  const container = document.querySelector<HTMLElement>('.blog-main')!;
+  const filters = document.querySelector<HTMLElement>('.blog-topics')!;
+  const status = document.querySelector<HTMLElement>('#blog-status')!;
+  let content: BlogContent;
+  function showCards() {
+    if (!content) return;
+    const requested = new URLSearchParams(location.search).get('categorie');
+    const category = content.categories.some(item => item.id === requested) ? requested : null;
+    filters.querySelectorAll('a').forEach(item => {
+      if ((item.dataset.category || null) === category) item.setAttribute('aria-current','true');
+      else item.removeAttribute('aria-current');
+    });
+    const articles = content.articles.filter(article => article.status === 'published' && (!category || article.categoryIds.includes(category)));
+    container.replaceChildren(...articles.map(article => {
+      const card = template.content.cloneNode(true) as DocumentFragment;
+      card.querySelectorAll('a').forEach(link => { link.href = articleUrl(article); });
+      card.querySelector('h2 a')!.textContent = article.title;
+      const image = card.querySelector('img')!;
+      image.src = article.image;
+      image.alt = article.alt;
+      card.querySelector('strong')!.textContent = article.author;
+      card.querySelector('.card-excerpt')!.textContent = article.excerpt;
+      const time = card.querySelector('time')!;
+      time.textContent = formatDate(article.date);
+      time.dateTime = article.date;
+      card.querySelector('.text-link')!.setAttribute('aria-label','Citește mai mult – ' + article.title);
+      return card;
+    }));
+    status.hidden = articles.length > 0;
+    status.textContent = articles.length ? '' : 'Nu există articole publicate pentru această selecție.';
+  }
+  async function loadBlog() {
+    try {
+      content = await BlogService.read();
+      filters.replaceChildren(...[{ id: '', name: 'Toate' }, ...content.categories].map(category => {
+        const link = document.createElement('a');
+        link.href = category.id ? '/blog?categorie=' + encodeURIComponent(category.id) : '/blog';
+        link.dataset.category = category.id;
+        link.textContent = category.name;
+        const item = document.createElement('li');
+        item.append(link);
+        return item;
+      }));
+      showCards();
+    } catch {
+      status.hidden = false;
+      status.textContent = 'Blogul nu a putut fi încărcat. Reîncarcă pagina.';
+    }
+  }
+  filters.addEventListener('click', event => {
+    const link = (event.target as Element).closest('a');
+    if (!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.href !== link.href) history.pushState(null,'',link.href);
+    showCards();
+  });
+  window.addEventListener('popstate', showCards);
+  window.addEventListener('pageshow', event => { if (event.persisted) void loadBlog(); });
+  void loadBlog();
+</script>

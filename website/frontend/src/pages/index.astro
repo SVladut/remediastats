@@ -1,0 +1,96 @@
+---
+import { ArrowRight, ArrowUpRight, MapPin, ChevronDown } from '@lucide/astro';
+import Site from '../layouts/Site.astro';
+import Photo from '../components/Photo.astro';
+import Carousel from '../components/Carousel.astro';
+import PharmacyFinder from '../components/PharmacyFinder.astro';
+import { home, siteName } from '../data/site';
+
+const { about, network, medicine, posts } = home;
+const [welcome, intro, mission, goal, history] = about.body.split(/(?=<p>)/);
+const types = medicine.body.split(/(?=<p>)/);
+const postAlts = [
+  'Protecțiile solare',
+  'Arsurile solare',
+  'Sănătatea picioarelor în sezonul estival',
+  'Suplimente pentru energie și vitalitate',
+  'Protecție împotriva insectelor',
+  'Farmacia Remedia acceptă plata cu carduri pentru nou-născuți, carduri de masă și carduri cadou',
+];
+---
+
+<Site title={siteName} description={home.description} home>
+  <section class="hero">
+    <img class="hero-photo" src="/images/echipa-remedia.webp" width="1152" height="864" fetchpriority="high" alt="Doi farmaciști în halate albe, în fața rafturilor farmaciei" />
+    <div class="container">
+      <div class="hero-copy">
+        <p class="eyebrow">{siteName}</p>
+        <h1>Sănătate aproape<br />
+          <span>de casa ta</span>
+          <svg class="heart" aria-hidden="true" viewBox="0 0 90 76" fill="none">
+            <path d="M47 69C30 58 4 41 5 21 6 3 26 5 36 28 40 14 55 1 69 5 96 14 62 54 38 68" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </h1>
+        <p class="hero-intro">De 21 de ani, îți suntem alături cu sfaturi de încredere și grijă pentru sănătatea întregii familii.</p>
+        <div class="hero-actions">
+          <a class="button" href="/farmacii"><MapPin size={21} />Găsește o farmacie</a>
+          <a class="button secondary" href="/despre-noi">Despre noi <ArrowRight size={19} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <PharmacyFinder />
+  <section class="container section home-about split">
+    <Photo image={about.image} alt="Echipa Farmacia Remedia" class="feature-photo" sizes="(max-width: 720px) 94vw, 46vw" />
+    <div>
+      <h2 class="eyebrow">{about.title}</h2>
+      <div class="welcome" set:html={welcome}></div>
+      <Fragment set:html={intro} />
+      <details class="more-info">
+        <summary><Fragment set:html={mission.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
+        <Fragment set:html={goal} />
+      </details>
+      <details class="more-info">
+        <summary><Fragment set:html={history.replace(/<\/?p>/g, '')} /><ChevronDown /></summary>
+        <p>Farmacia Remedia s-a deschis în octombrie 2005. În 2026 a împlinit 21 de ani.</p>
+      </details>
+      <details class="more-info">
+        <summary><Fragment set:html={about.values.split('</p>')[0].replace('<p>', '')} /><ChevronDown /></summary>
+        <Fragment set:html={about.values.split('</p>')[1]} />
+      </details>
+      <a class="text-link" href="/despre-noi">Povestea noastră <ArrowRight /></a>
+    </div>
+  </section>
+  <section class="network-band">
+    <div class="container section split home-network">
+      <div>
+        <h2>{network.title}</h2>
+        <div class="network-info" set:html={network.body}></div>
+        <a class="text-link" href="/farmacii">Toate farmaciile <ArrowRight /></a>
+      </div>
+      <Carousel slides={home.slides} />
+    </div>
+  </section>
+  <section class="container section home-medicine">
+    <h2>{medicine.title}</h2>
+    <div class="types">
+      {medicine.gallery.map((image, index) => (
+        <div>
+          <Photo image={image} alt="" sizes="156px" />
+          <Fragment set:html={types[index]} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="container section home-posts">
+    <h2>{posts.title}</h2>
+    <div class="posts-grid">
+      {posts.items.map((post, index) => (
+        <a href={post.href} target="_blank" rel="noopener noreferrer">
+          <Photo image={post} alt={postAlts[index]} sizes="(max-width: 580px) 92vw, 400px" />
+          <ArrowUpRight aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  </section>
+</Site>

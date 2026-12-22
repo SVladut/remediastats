@@ -1,0 +1,81 @@
+<aside class="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <div>
+    <h2 id="cookie-title">Statistici de utilizare</h2>
+    <p>Cu acordul tău, măsurăm accesările și apăsările pe „Sună” cu un identificator anonim stocat în browser. Poți schimba oricând opțiunea.</p>
+    <p class="cookie-error" role="status"></p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button secondary" type="button" data-consent="decline">Refuză</button>
+    <button class="button" type="button" data-consent="accept">Acceptă statisticile</button>
+  </div>
+</aside>
+<script>
+  import { consentKey, StatsService } from '../services/stats';
+  const banner = document.querySelector<HTMLElement>('.cookie-banner')!;
+  const settings = document.querySelector<HTMLButtonElement>('[data-cookie-settings]')!;
+  const warning = banner.querySelector('.cookie-error')!;
+  let counted = false;
+  function recordView() {
+    if (counted || StatsService.consent() !== 'accepted') return;
+    counted = true;
+    void StatsService.record('view').catch(() => { counted = false; });
+  }
+  banner.hidden = !!StatsService.consent();
+  settings.addEventListener('click', () => {
+    banner.hidden = false;
+    banner.querySelector('button')?.focus();
+  });
+  banner.addEventListener('click', async event => {
+    if (!(event.target instanceof HTMLElement)) return;
+    const consent = event.target.closest<HTMLElement>('[data-consent]')?.dataset.consent;
+    if (!consent) return;
+    const buttons = banner.querySelectorAll('button');
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+      await StatsService.setConsent(consent === 'accept');
+      banner.hidden = true;
+      if (settings.getBoundingClientRect().top < innerHeight) settings.focus();
+      recordView();
+    } catch {
+      warning.textContent = 'Preferința nu a putut fi salvată. Încearcă din nou.';
+    } finally {
+      buttons.forEach(button => { button.disabled = false; });
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || event.defaultPrevented) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="tel:"][data-pharmacy]');
+    if (link) void StatsService.record('call', link.dataset.pharmacy).catch(() => {});
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== consentKey) return;
+    banner.hidden = !!StatsService.consent();
+    recordView();
+  });
+  recordView();
+</script>
+<style>
+  .cookie-banner {
+    position: fixed;
+    z-index: 20;
+    inset: auto clamp(12px, 4vw, 56px) 16px;
+    max-width: 760px;
+    margin-inline: auto;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: .9rem;
+  }
+  .cookie-banner h2 { font-size: 1.15rem; text-wrap: initial; margin-bottom: 6px; }
+  .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+  .cookie-actions button { padding: 10px 15px; min-height: 44px; font-size: .9rem; }
+  .cookie-error { color: #a4261a; }
+  @media(max-width: 680px) {
+    .cookie-banner { flex-direction: column; align-items: start; gap: 12px; }
+  }
+</style>

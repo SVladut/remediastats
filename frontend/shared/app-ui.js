@@ -1,6 +1,6 @@
 (function () {
   const local = ["", "localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const API_BASE = local ? "http://localhost:8090/api" : "https://remediastats.onrender.com/api";
+  const API_BASE = local ? "http://localhost:8090/api" : "/api";
   window.remediaApiBase = API_BASE;
   let toastTimer = null;
 

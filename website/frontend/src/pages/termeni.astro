@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import terms from '../../content/termeni.json';
+
+const body = terms.body.replace(
+  /<strong>([23457]\. [^<]+)<\/strong>/g,
+  '<strong>$1</strong> <span class="review-tag">[DE REVIZUIT]</span>',
+);
+---
+
+<Site title={terms.title} description="Termenii și condițiile de utilizare a site-ului Farmacia Remedia.">
+  <Breadcrumbs label={terms.title} />
+  <h1>{terms.title}</h1>
+  <div data-source-body set:html={body}></div>
+</Site>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  label: string;
+  article?: boolean;
+}
+const { label, article = false } = Astro.props;
+---
+
+<nav aria-label="Traseu de navigare">
+  <ol class="breadcrumbs">
+    <li><a href="/" aria-label="Acasă"><span class="home-icon" aria-hidden="true"></span></a></li>
+    {article && <li><a href="/blog">Blog</a></li>}
+    <li aria-current="page">{label}</li>
+  </ol>
+</nav>

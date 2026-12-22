@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import about from '../../content/despre-noi.json';
+import { home } from '../data/site';
+
+const photoParagraph = /(<p[^>]*>\s*<br>\s*)<a\b[^>]*gstatic\.com[^>]*>\s*<img[^>]*>\s*<\/a>(\s*<\/p>)/i;
+const match = about.body.match(photoParagraph);
+const photoStart = match?.index ?? about.body.length;
+const photoEnd = photoStart + (match?.[0].length ?? 0);
+---
+
+<Site title={about.title} description="Povestea Farmaciei Remedia, echipa și farmaciile din Corni, Sulița, Suharău și Mihălășeni.">
+  <Breadcrumbs label={about.title} />
+  <h1>{about.title}</h1>
+  <div class="about-body" data-source-body>
+    <Fragment set:html={about.body.slice(0, photoStart)} />
+    <p class="about-photo"><Photo image={home.about.image} alt="Echipa Farmacia Remedia" sizes="(max-width: 720px) 92vw, 520px" priority /></p>
+    <Fragment set:html={about.body.slice(photoEnd)} />
+  </div>
+  <div class="team-gallery">
+    {[home.medicine.image,...home.about.gallery].map((image, index) => (
+      <Photo image={image} alt={`Echipa și interiorul farmaciilor Remedia, fotografia ${index + 1}`} sizes="(max-width: 720px) 46vw, 230px" />
+    ))}
+  </div>
+</Site>

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+graphify-out/
+.env
+.env.*
+!.env.example
+public/images/optimized/
+src/data/image-variants.json
+frontend/.build/
+frontend/reference/
+frontend/content/*.html
+frontend/content/extraction.json
+frontend/public/images/optimized/
+frontend/src/data/image-variants.json
+backend/target/

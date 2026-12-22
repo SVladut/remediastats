@@ -1,0 +1,26 @@
+{
+  "name": "farmacia-remedia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "node scripts/extract.mjs",
+    "import:articles": "node scripts/import-articles.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "dev": "npm run images && astro dev --host 127.0.0.1",
+    "build": "npm run images && astro build && node scripts/write-seed.mjs",
+    "start": "astro preview --host 127.0.0.1",
+    "verify": "node scripts/verify-frontend.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@lucide/astro": "^1.94.0",
+    "astro": "^7.5.3",
+    "dompurify": "^3.5.2",
+    "parse5": "^8.0.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

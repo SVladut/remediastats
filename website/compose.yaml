@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: remedia_web
+      MYSQL_USER: ${LOCAL_DB_USERNAME:-remedia}
+      MYSQL_PASSWORD: ${LOCAL_DB_PASSWORD:?Configurează LOCAL_DB_PASSWORD în fișierul local de mediu}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "127.0.0.1:${LOCAL_DB_PORT:-3317}:3306"
+    volumes:
+      - remedia_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    profiles: ["web"]
+    build: .
+    ports:
+      - "127.0.0.1:8080:10000"
+    environment:
+      PORT: "10000"
+      DB_URL: jdbc:mysql://mysql:3306/remedia_web?sslMode=DISABLED&connectionTimeZone=UTC&allowPublicKeyRetrieval=true
+      DB_USERNAME: ${LOCAL_DB_USERNAME:-remedia}
+      DB_PASSWORD: ${LOCAL_DB_PASSWORD:?Configurează LOCAL_DB_PASSWORD în fișierul local de mediu}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      PUBLIC_SITE_URL: http://localhost:8080
+      COOKIE_SECURE: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+volumes:
+  remedia_mysql:

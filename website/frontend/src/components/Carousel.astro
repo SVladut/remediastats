@@ -1,0 +1,119 @@
+---
+import Photo from './Photo.astro';
+interface Props {
+  slides: { src: string; alt: string }[];
+}
+const { slides } = Astro.props;
+const descriptions = [
+  'Farmacia Remedia. Sănătate aproape de casa ta',
+  'Farmacia Remedia, imagine din galerie 2',
+  'Farmacia Remedia, imagine din galerie 3',
+  'Farmacia Remedia, imagine din galerie 4',
+  'Farmacia Remedia, imagine din galerie 5',
+  'Farmacia Remedia, imagine din galerie 6',
+];
+const sizes = '(min-width: 1400px) 1288px, (min-width: 1200px) 1108px, (min-width: 992px) 928px, (min-width: 768px) 688px, (min-width: 576px) 508px, calc(100vw - 32px)';
+---
+
+<section class="carousel" aria-label="Galerie foto Farmacia Remedia" aria-roledescription="carusel">
+  <div class="carousel-window">
+    <div class="carousel-track" id="fotografii">
+      <div class="carousel-slide" aria-hidden="true">
+        <Photo image={slides[slides.length - 1]} alt="" sizes={sizes} />
+      </div>
+      {slides.map((slide, index) => (
+        <div class="carousel-slide" data-photo role="group" aria-roledescription="diapozitiv" aria-label={`${index + 1} din ${slides.length}`} aria-hidden={index !== 0 ? 'true' : undefined}>
+          <Photo image={slide} alt={descriptions[index]} sizes={sizes} />
+        </div>
+      ))}
+      <div class="carousel-slide" aria-hidden="true">
+        <Photo image={slides[0]} alt="" sizes={sizes} />
+      </div>
+    </div>
+    <button class="carousel-arrow prev" type="button" aria-label="Imaginea anterioară" aria-controls="fotografii"><span aria-hidden="true"></span></button>
+    <button class="carousel-arrow next" type="button" aria-label="Imaginea următoare" aria-controls="fotografii"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="carousel-controls">
+    {slides.map((_, index) => (
+      <button type="button" class="carousel-dot" data-slide={index} aria-label={`Imaginea ${index + 1}`} aria-current={index === 0 ? 'true' : undefined}></button>
+    ))}
+  </div>
+</section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('.carousel');
+  if (carousel) {
+    const track = carousel.querySelector<HTMLElement>('.carousel-track')!;
+    const slides = Array.from(track.querySelectorAll('[data-photo]'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-slide]'));
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let wrapTimer: ReturnType<typeof setTimeout>;
+    let wrapping = false;
+    let timer: ReturnType<typeof setTimeout>;
+    let touchStart: { x: number; y: number } | undefined;
+
+    function show(target: number) {
+      if (wrapping) return;
+      index = (target + slides.length) % slides.length;
+      wrapping = !reduceMotion.matches && (target < 0 || target >= slides.length);
+      track.style.setProperty('--slide-offset', `${-((wrapping ? target : index) + 1) * 100}%`);
+      if (wrapping) wrapTimer = setTimeout(finishWrap, 650);
+      dots.forEach((dot, offset) => {
+        if (offset === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+        slides[offset].setAttribute('aria-hidden', String(offset !== index));
+      });
+    }
+
+    function finishWrap() {
+      if (!wrapping) return;
+      clearTimeout(wrapTimer);
+      wrapping = false;
+      track.classList.add('carousel-jump');
+      track.style.setProperty('--slide-offset', `${-(index + 1) * 100}%`);
+      track.getBoundingClientRect();
+      track.classList.remove('carousel-jump');
+    }
+
+    track.addEventListener('transitionend', finishWrap);
+
+    function schedule() {
+      clearTimeout(timer);
+      if (reduceMotion.matches || document.hidden || carousel!.matches(':hover, :focus-within')) return;
+      timer = setTimeout(() => {
+        show(index + 1);
+        schedule();
+      }, 5000);
+    }
+
+    carousel.querySelector('.prev')?.addEventListener('click', () => show(index - 1));
+    carousel.querySelector('.next')?.addEventListener('click', () => show(index + 1));
+    dots.forEach((dot, offset) => dot.addEventListener('click', () => show(offset)));
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(index + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    carousel.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY };
+    });
+    carousel.addEventListener('pointercancel', () => { touchStart = undefined; });
+    carousel.addEventListener('pointerup', (event) => {
+      if (!touchStart) return;
+      const horizontal = event.clientX - touchStart.x;
+      const vertical = event.clientY - touchStart.y;
+      touchStart = undefined;
+      if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical)) {
+        show(index + (horizontal < 0 ? 1 : -1));
+        schedule();
+      }
+    });
+    for (const event of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) {
+      carousel.addEventListener(event, () => queueMicrotask(schedule));
+    }
+    reduceMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
+</script>

@@ -1,0 +1,49 @@
+---
+const { slug } = Astro.props;
+---
+<section data-public-article data-slug={slug}>
+  <p data-article-status role="status">Se încarcă articolul…</p>
+  <article class="blog-main" hidden>
+    <h1 data-title></h1>
+    <img data-image class="blog-thumbnail article-feature" alt="" fetchpriority="high" />
+    <p class="article-byline">De <strong data-author></strong> · <time data-date></time></p>
+    <div class="article-body"></div>
+  </article>
+  <a class="text-link" href="/blog">Înapoi la blog</a>
+</section>
+<style>
+  section { max-width: 840px; margin-inline: auto; }
+</style>
+<script>
+  import { BlogService, cleanArticle } from '../services/blog';
+  import { ApiError } from '../services/api';
+  import { formatDate } from '../services/dates';
+  const page = document.querySelector<HTMLElement>('[data-public-article]')!;
+  const status = page.querySelector<HTMLElement>('[data-article-status]')!;
+  async function loadArticle() {
+    try {
+      const slug = page.dataset.slug;
+      if (!slug) throw new ApiError(404,{});
+      const article = await BlogService.published(slug);
+      const image = page.querySelector<HTMLImageElement>('[data-image]')!;
+      image.src = article.image;
+      image.alt = article.alt;
+      page.querySelector('[data-title]')!.textContent = article.title;
+      page.querySelector('[data-author]')!.textContent = article.author;
+      const time = page.querySelector<HTMLTimeElement>('[data-date]')!;
+      time.textContent = formatDate(article.date);
+      time.dateTime = article.date;
+      page.querySelector('.article-body')!.innerHTML = cleanArticle(article.body);
+      document.title = article.title + ' | Farmacia Remedia';
+      status.hidden = true;
+      page.querySelector('article')!.hidden = false;
+    } catch (error) {
+      page.querySelector('article')!.hidden = true;
+      status.hidden = false;
+      status.textContent = error instanceof ApiError && error.status === 404
+        ? 'Articolul nu este disponibil.' : 'Articolul nu a putut fi încărcat.';
+    }
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) void loadArticle(); });
+  if (!page.hasAttribute('data-server-rendered')) void loadArticle();
+</script>

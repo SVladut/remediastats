@@ -1,0 +1,14 @@
+---
+import { blogTopics } from '../data/site';
+const { article = false } = Astro.props;
+---
+
+<aside class:list={['blog-sidebar', { 'article-sidebar': article }]}>
+  <nav aria-label="Categorii de articole">
+    <ul class="blog-topics">
+      {blogTopics.map(({ id, label, href }) => (
+        <li><a href={href} data-topic={id} aria-current={id === 'toate' ? 'true' : undefined}>{label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</aside>

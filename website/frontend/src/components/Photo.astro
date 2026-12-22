@@ -1,0 +1,30 @@
+---
+import { photos } from '../data/site';
+
+interface Props {
+  image: { src: string; alt: string };
+  alt?: string;
+  sizes: string;
+  eager?: boolean;
+  priority?: boolean;
+  class?: string;
+}
+
+const { image, alt = image.alt, sizes, eager = false, priority = false, class: className } = Astro.props;
+const photo = photos[image.src];
+---
+
+{photo ? (
+  <img
+    src={photo.variants.at(-1)?.path}
+    srcset={photo.variants.map(({ path, width }) => `${path} ${width}w`).join(', ')}
+    sizes={sizes}
+    width={photo.width}
+    height={photo.height}
+    alt={alt}
+    class={className}
+    loading={eager || priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+) : <span class="missing">[DE COMPLETAT]</span>}

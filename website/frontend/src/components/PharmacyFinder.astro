@@ -1,0 +1,96 @@
+---
+import { MapPin, Phone, Clock3, ChevronDown, ArrowUpRight, Map as MapIcon } from '@lucide/astro';
+import { home, pharmacy, pharmacyIds } from '../data/site';
+const { schedule } = home;
+const { locations } = pharmacy;
+---
+<section class="finder container" aria-label={schedule.title}>
+  <div class="finder-card">
+    <label class="picker finder-item">
+      <span class="icon"><MapPin /></span>
+      <span>
+        <span class="finder-label">Alege farmacia</span>
+        <span class="finder-value"><span id="localitate">{locations[0].name}</span> <ChevronDown size={19} /></span>
+      </span>
+      <select id="locatie" aria-label="Alege farmacia" aria-controls="orar">
+        {locations.map(({id, name}) => <option value={id}>{name}</option>)}
+      </select>
+    </label>
+    <div id="orar" aria-live="polite">
+      {locations.map((location, index) => (
+        <div data-schedule={location.id} hidden={index !== 0}>
+          <details class="hours">
+            <summary class="finder-item">
+              <span class="icon"><Clock3 /></span>
+              <span>
+                <span class="finder-label">Program astăzi</span>
+                <span class="finder-value"><span data-today>Vezi programul</span><ChevronDown size={18} /></span>
+              </span>
+            </summary>
+            <div class="popup">
+              {location.program.slice(1).map(line => <div data-hours={line.split(': ')[1]}>{line}</div>)}
+            </div>
+          </details>
+          <a class="finder-item" href={'tel:' + location.phone.replace(/\D/g, '')} data-pharmacy={location.id} aria-label={'Sună la farmacia ' + location.name + ', ' + location.phone.split(': ')[1]}>
+            <span class="icon"><Phone /></span>
+            <span>
+              <span class="finder-label">Sună</span>
+              <span class="finder-value">{location.phone.split(': ')[1]}</span>
+            </span>
+          </a>
+          <a class="map-link" href={'/farmacii#' + pharmacyIds[index]}>
+            <MapIcon size={20} /> Vezi pe hartă <ArrowUpRight size={18} />
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const select = document.querySelector<HTMLSelectElement>('#locatie')!;
+  const name = document.querySelector('#localitate')!;
+  const panels = document.querySelectorAll<HTMLElement>('[data-schedule]');
+  const dayFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Bucharest', weekday: 'short' });
+  function updateHours() {
+    const day = dayFormat.format(new Date());
+    const row = day === 'Sun' ? 2 : day === 'Sat' ? 1 : 0;
+    for (const panel of panels) {
+      const hours = panel.querySelectorAll<HTMLElement>('[data-hours]')[row].dataset.hours!;
+      const value = hours.replace(/\b(\d):/g, '0$1:').replace(' - ', ' – ');
+      const target = panel.querySelector('[data-today]')!;
+      if (target.textContent !== value) target.textContent = value;
+    }
+  }
+  function showPharmacy() {
+    name.textContent = select.selectedOptions[0].text;
+    panels.forEach(panel => {
+      panel.hidden = panel.dataset.schedule !== select.value;
+      panel.querySelector('details')!.open = false;
+    });
+    updateHours();
+  }
+  select.addEventListener('change', showPharmacy);
+  window.addEventListener('pageshow', showPharmacy);
+  showPharmacy();
+  setInterval(updateHours, 60000);
+  for (const hours of document.querySelectorAll<HTMLDetailsElement>('.hours')) {
+    hours.addEventListener('toggle', () => {
+      if (!hours.open) return;
+      const {top, bottom} = hours.getBoundingClientRect();
+      const required = hours.querySelector('.popup')!.clientHeight + 20;
+      hours.classList.toggle('above', innerHeight - bottom < required && top > required + 90);
+    });
+    hours.addEventListener('focusout', () => { hours.open = false; });
+  }
+  document.addEventListener('click', event => {
+    const opened = document.querySelector<HTMLDetailsElement>('.hours[open]');
+    if (opened && !opened.contains(event.target as Node)) opened.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    const opened = document.querySelector<HTMLDetailsElement>('.hours[open]');
+    if (event.key === 'Escape' && opened) {
+      opened.open = false;
+      opened.querySelector('summary')?.focus();
+    }
+  });
+</script>

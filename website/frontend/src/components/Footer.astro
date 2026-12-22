@@ -1,0 +1,52 @@
+---
+import Photo from './Photo.astro';
+import { anpc, anpcUrl, pharmacy, pharmacyIds } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      <section>
+        <h2>Informații</h2>
+        <ul>
+          <li><a href="/despre-noi">Despre noi</a></li>
+          <li><a href="/termeni">Termeni și condiții</a></li>
+          <li><a href="/confidentialitate">Politica GDPR</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="/farmacii#formular">Contactați-ne</a></li>
+          <li><button class="cookie-settings" type="button" data-cookie-settings>Preferințe cookie-uri</button></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Link-uri utile</h2>
+        <ul>
+          <li><a href={anpcUrl}>ANPC</a></li>
+          <li><a href={anpcUrl} class="anpc-logo"><Photo image={anpc} sizes="120px" /></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Farmacii</h2>
+        <ul>
+          {pharmacy.locations.map(({ name }, index) => (
+            <li><a href={`/farmacii#${pharmacyIds[index]}`}><i class="map-pin" aria-hidden="true"></i>Farmacia Remedia {name}</a></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+    <hr />
+    <div class="footer-credit">
+      <p>Copyright © 2026. Farmaciaremedia.ro</p>
+      <p>Made with a lot of love&nbsp;<span aria-hidden="true">❤️</span> and coffee&nbsp;<span aria-hidden="true">☕</span> by&nbsp;<strong>INO&DEV SRL</strong></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer-credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+  .footer-credit strong { color: white; font-weight: 650; }
+  .cookie-settings { text-align: left; min-height: 32px; }
+  .cookie-settings:hover { text-decoration: underline; }
+</style>

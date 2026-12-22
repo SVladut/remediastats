@@ -1,0 +1,42 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { siteName } from '../data/site';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, home = false, noindex = false } = Astro.props;
+const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/images/catalog/97.png" type="image/png" />
+  </head>
+  <body class={home ? 'home-page' : undefined}>
+    <a class="skip-link" href="#continut">Mergi la conținut</a>
+    <Header />
+    <main id="continut" tabindex="-1" class={home ? undefined : 'container inner'}>
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

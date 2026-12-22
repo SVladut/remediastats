@@ -1,0 +1,191 @@
+---
+import { LayoutDashboard, BookOpen, Tags, ExternalLink, LogOut, Plus, Download, Upload, LockKeyhole, ArrowRight, Mail } from '@lucide/astro';
+import { logo, pharmacy } from '../data/site';
+import Photo from '../components/Photo.astro';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/dm-sans';
+import '../styles/site.css';
+import '../styles/admin.css';
+---
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/images/catalog/97.png" />
+  <title>Administrare | Farmacia Remedia</title>
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">Mergi la conținut</a>
+  <div id="admin-shell">
+    <main id="admin-main" tabindex="-1">
+      <section id="login-view" class="login-view" aria-labelledby="login-title">
+        <aside>
+          <a href="/" class="admin-brand"><Photo image={logo} sizes="170px" eager /></a>
+          <p>Farmacia Remedia</p>
+          <strong>Panou de<br />administrare</strong>
+          <p>Articole, categorii și activitatea site-ului.</p>
+          <a href="/" class="login-back">Vezi site-ul public <ArrowRight size={17} /></a>
+        </aside>
+        <div class="login-card">
+          <div class="admin-icon"><LockKeyhole size={22} /></div>
+          <h1 id="login-title">Autentificare</h1>
+          <form id="login-form">
+            <label for="admin-password">Parolă</label>
+            <input id="admin-password" type="password" name="password" required autocomplete="current-password" />
+            <button type="submit" class="button">Intră în panou <ArrowRight size={17} /></button>
+            <p id="login-status" role="status">Se verifică sesiunea…</p>
+          </form>
+        </div>
+      </section>
+
+      <div id="dashboard" hidden>
+        <aside class="admin-sidebar">
+          <a href="/" class="admin-brand"><Photo image={logo} sizes="145px" eager /></a>
+          <nav aria-label="Administrare">
+            <button type="button" data-tab="stats" aria-current="true"><LayoutDashboard size={20} /> Statistici</button>
+            <button type="button" data-tab="articles"><BookOpen size={20} /> Articole</button>
+            <button type="button" data-tab="categories"><Tags size={20} /> Categorii</button>
+            <button type="button" data-tab="messages"><Mail size={20} /> Mesaje</button>
+          </nav>
+          <div class="admin-sidebar-footer">
+            <a href="/"><ExternalLink size={17} /> Site-ul public</a>
+            <button type="button" id="logout"><LogOut size={17} /> Delogare</button>
+          </div>
+        </aside>
+
+        <div class="admin-content">
+          <div class="admin-top">
+            <p>Administrare Farmacia Remedia</p>
+          </div>
+          <p id="admin-status" role="status"></p>
+          <section data-panel="stats" aria-labelledby="stats-title">
+            <div class="admin-heading"><h1 id="stats-title">Statistici</h1></div>
+            <form id="stats-filters" class="admin-filters">
+              <div><label for="stats-range">Perioada</label>
+                <select id="stats-range" name="range"><option value="today">Azi</option><option value="7" selected>7 zile</option><option value="30">30 de zile</option><option value="custom">Interval ales</option></select>
+              </div>
+              <label data-custom-date hidden>De la<input type="date" name="from" /></label>
+              <label data-custom-date hidden>Până la<input type="date" name="to" /></label>
+            </form>
+            <p id="stats-status" role="status">Se încarcă statisticile…</p>
+            <div id="stats-results" hidden>
+              <div class="metric-grid">
+                <div><p>Accesări totale</p><strong data-metric="accesses">0</strong></div>
+                <div><p>Vizitatori unici</p><strong data-metric="visitors">0</strong></div>
+                <div><p>Persoane unice care au apăsat pe Sună</p><strong data-metric="callers">0</strong></div>
+                <div><p>Apăsări pe Sună</p><strong data-metric="clicks">0</strong></div>
+              </div>
+              <section class="admin-card" aria-labelledby="traffic-title">
+                <div class="admin-heading inline"><h2 id="traffic-title">Activitate pe zile</h2></div>
+                <div class="chart-legend" aria-hidden="true"><span>Accesări</span><span>Apăsări pe Sună</span></div>
+                <div id="stats-chart" class="stats-chart" aria-hidden="true"></div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Statistici pe zile">
+                  <table>
+                    <thead><tr><th>Ziua</th><th>Accesări</th><th>Vizitatori unici</th><th>Persoane unice care au apăsat pe Sună</th><th>Apăsări pe Sună</th></tr></thead>
+                    <tbody id="stats-days"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="admin-card" aria-labelledby="calls-title">
+                <h2 id="calls-title">Apăsări pe Sună pe farmacie</h2>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Apăsări pe Sună pe farmacie">
+                  <table>
+                    <thead><tr><th>Farmacia</th><th>Persoane unice care au apăsat pe Sună</th><th>Apăsări pe Sună</th></tr></thead>
+                    <tbody id="stats-pharmacies">
+                      {pharmacy.locations.map(({ id, name }) => <tr data-id={id}><th scope="row">{name}</th><td>0</td><td>0</td></tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section data-panel="articles" aria-labelledby="articles-title" hidden>
+            <div class="admin-heading inline">
+              <h1 id="articles-title">Articole</h1>
+              <button type="button" class="button" id="new-article"><Plus size={19} /> Articol nou</button>
+            </div>
+            <div class="admin-filters" id="article-filters">
+              <label>Caută<input type="search" id="article-search" placeholder="Titlu sau autor" /></label>
+              <div><label for="article-status">Stare</label><select id="article-status"><option value="">Toate</option><option value="published">Publicat</option><option value="draft">Ciornă</option></select></div>
+              <div><label for="article-category">Categorie</label><select id="article-category"><option value="">Toate</option></select></div>
+            </div>
+            <p id="articles-status" role="status">Se încarcă articolele…</p>
+            <div id="article-list" class="article-list"></div>
+            <div class="admin-transfer">
+              <button type="button" id="export-content" class="button secondary"><Download size={18} /> Exportă JSON</button>
+              <button type="button" id="import-content" class="button secondary"><Upload size={18} /> Importă JSON</button>
+              <input type="file" id="import-file" accept=".json,application/json" hidden />
+            </div>
+          </section>
+
+          <section data-panel="categories" aria-labelledby="categories-title" hidden>
+            <div class="admin-heading"><h1 id="categories-title">Categorii</h1></div>
+            <form id="new-category" class="admin-filters">
+              <label>Categorie nouă<input name="name" required maxlength="60" /></label>
+              <button type="submit" class="button"><Plus size={19} /> Adaugă</button>
+            </form>
+            <p id="categories-status" role="status">Se încarcă categoriile…</p>
+            <div id="category-list" class="category-list"></div>
+          </section>
+          <section data-panel="messages" aria-labelledby="messages-title" hidden>
+            <div class="admin-heading"><h1 id="messages-title">Mesaje de contact</h1></div>
+            <p id="messages-status" role="status">Se încarcă mesajele…</p>
+            <div id="messages-list" class="article-list"></div>
+            <div class="row-actions">
+              <button type="button" class="admin-action" id="messages-prev" disabled>Pagina anterioară</button>
+              <button type="button" class="admin-action" id="messages-next" disabled>Pagina următoare</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="editor-dialog" class="admin-dialog" aria-labelledby="editor-title">
+    <form id="article-form">
+      <header><h2 id="editor-title">Articol nou</h2><button type="button" class="button secondary" data-close-editor>Închide</button></header>
+      <div class="editor-fields">
+        <label>Titlu<input name="title" maxlength="180" required /></label>
+        <div class="editor-grid">
+          <label>Autor<input name="author" maxlength="100" required /></label>
+          <label>Dată<input name="date" type="date" required /></label>
+        </div>
+        <fieldset><legend>Categorii</legend><div id="article-tags" class="tag-list"></div></fieldset>
+        <label>Imagine JPG, PNG sau WebP, max. 5 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp" /></label>
+        <img id="image-preview" alt="" hidden />
+        <label>Text alternativ<input name="alt" maxlength="250" required /></label>
+        <div>
+          <label id="article-body-label">Textul articolului</label>
+          <div class="editor-toolbar" aria-label="Formatare">
+            <button type="button" data-format="formatBlock" data-value="h2">Subtitlu</button>
+            <button type="button" data-format="formatBlock" data-value="p">Paragraf</button>
+            <button type="button" data-format="bold"><strong>Aldin</strong></button>
+            <button type="button" data-format="insertUnorderedList">Listă</button>
+            <button type="button" data-format="insertOrderedList">Listă numerotată</button>
+            <button type="button" data-format="createLink">Link</button>
+          </div>
+          <div id="article-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="article-body-label"></div>
+        </div>
+      </div>
+      <p id="editor-status" role="status"></p>
+      <footer>
+        <button type="button" class="button secondary" id="preview-article">Previzualizează</button>
+        <button type="submit" class="button secondary" value="draft">Salvează ciorna</button>
+        <button type="submit" class="button" value="published">Publică</button>
+        <button type="button" class="button secondary" id="withdraw-article" hidden>Retrage</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="preview-dialog" class="admin-dialog preview-dialog" aria-labelledby="preview-title">
+    <header><h2 id="preview-title">Previzualizare</h2><form method="dialog"><button class="button secondary">Închide</button></form></header>
+    <div id="article-preview"></div>
+  </dialog>
+
+  <script>
+    import '../admin/admin';
+  </script>
+</body>
+</html>

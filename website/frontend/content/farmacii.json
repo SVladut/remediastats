@@ -1,0 +1,153 @@
+{
+  "key": "farmacii",
+  "path": "/farmacii",
+  "kind": "contact",
+  "url": "https://farmaciaremedia.ro/index.php?language=ro-ro&route=information%2Fcontact",
+  "title": "Pagina de contact",
+  "documentTitle": "Contactaţi-ne",
+  "description": "",
+  "visibleText": "Pagina de contact\nCorni\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 588 069\nAdresă: Medical Corni, Corni 717086\nSuharău\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 9:00 - 13:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 623 067\nAdresă: Strada Principală, Suharău 717360\nSulița\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 8:00 - 13:00\nContact:\nNr telefon: 0372 937 408\nAdresă: Strada Principală 159, Sulița 717370\nMihălășeni\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: Închis\nDuminică: Închis\nContact:\nNr telefon: 0331 402 652\nAdresă: Str. Principală, Mihălășeni 717270\nFormular de contact\nNume\nE-mail\nMesaj\nTrimite",
+  "images": [
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/97.jpeg",
+      "alt": "Farmacia Remedia"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/corni.jpg",
+      "alt": "Imagine Corni"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/suh.jpg",
+      "alt": "Imagine Suharău"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/sulita.jpg",
+      "alt": "Imagine Sulița"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/mih.jpg",
+      "alt": "Imagine Mihălășeni"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/anpc-logo.png",
+      "alt": "ANPC"
+    },
+    {
+      "src": "https://farmaciaremedia.ro/image/catalog/solutionare.png",
+      "alt": "Soluționarea online"
+    }
+  ],
+  "icon": "https://farmaciaremedia.ro/image/catalog/97.png",
+  "links": [],
+  "breadcrumbs": [
+    "Contactaţi-ne"
+  ],
+  "footer": {
+    "text": "Informații\nTermeni și condiții\nLivrări si retur\nDespre noi\nPolitica GDPR\nServiciu clienți\nContactaţi-ne\nHartă site\nLink-uri utile\nANPC\nFarmacii\nFarmacia Remedia Corni\nFarmacia Remedia Suharău\nFarmacia Remedia Sulița\nFarmacia Remedia Mihălășeni\nContul meu\nContul meu\nIstoric comenzi\nBuletin informativ\n\nCopyright © 2025. Farmaciaremedia.ro Creat de EduWebLab",
+    "copyright": "Copyright © 2025. Farmaciaremedia.ro Creat de EduWebLab",
+    "author": "https://eduweblab.ro/"
+  },
+  "form": {
+    "title": "Formular de contact",
+    "labels": [
+      "Nume",
+      "E-mail",
+      "Mesaj"
+    ],
+    "submit": "Trimite"
+  },
+  "locations": [
+    {
+      "id": "loc1",
+      "href": "index.php?route=information/contact&language=ro-ro#loc1",
+      "name": "Corni",
+      "program": [
+        "Program:",
+        "Luni - Vineri: 8:00 - 16:00",
+        "Sâmbătă: 8:00 - 14:00",
+        "Duminică: 9:00 - 13:00"
+      ],
+      "contact": [
+        "Contact:",
+        "Nr telefon: 0231 588 069",
+        "Adresă: Medical Corni, Corni 717086"
+      ],
+      "phone": "Nr telefon: 0231 588 069",
+      "address": "Adresă: Medical Corni, Corni 717086",
+      "image": {
+        "src": "https://farmaciaremedia.ro/image/catalog/corni.jpg",
+        "alt": "Imagine Corni"
+      },
+      "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1344.133828153709!2d26.569699217728626!3d47.640365371193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734e79e58a45889%3A0x908b6c76744cdcb5!2sFarmacia%20Remedia%20Corni!5e0!3m2!1sro!2sro!4v1748508146584!5m2!1sro!2sro"
+    },
+    {
+      "id": "loc2",
+      "href": "index.php?route=information/contact&language=ro-ro#loc2",
+      "name": "Suharău",
+      "program": [
+        "Program:",
+        "Luni - Vineri: 8:00 - 16:00",
+        "Sâmbătă: 9:00 - 13:00",
+        "Duminică: 9:00 - 13:00"
+      ],
+      "contact": [
+        "Contact:",
+        "Nr telefon: 0231 623 067",
+        "Adresă: Strada Principală, Suharău 717360"
+      ],
+      "phone": "Nr telefon: 0231 623 067",
+      "address": "Adresă: Strada Principală, Suharău 717360",
+      "image": {
+        "src": "https://farmaciaremedia.ro/image/catalog/suh.jpg",
+        "alt": "Imagine Suharău"
+      },
+      "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d665.9319078127515!2d26.43890081448022!3d48.11548965210921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47347de9d7eaa57f%3A0xb6448fcea31db00e!2sFarmacia%20Remedia%20Suharau!5e0!3m2!1sro!2sro!4v1748508033945!5m2!1sro!2sro"
+    },
+    {
+      "id": "loc3",
+      "href": "index.php?route=information/contact&language=ro-ro#loc3",
+      "name": "Sulița",
+      "program": [
+        "Program:",
+        "Luni - Vineri: 8:00 - 16:00",
+        "Sâmbătă: 8:00 - 14:00",
+        "Duminică: 8:00 - 13:00"
+      ],
+      "contact": [
+        "Contact:",
+        "Nr telefon: 0372 937 408",
+        "Adresă: Strada Principală 159, Sulița 717370"
+      ],
+      "phone": "Nr telefon: 0372 937 408",
+      "address": "Adresă: Strada Principală 159, Sulița 717370",
+      "image": {
+        "src": "https://farmaciaremedia.ro/image/catalog/sulita.jpg",
+        "alt": "Imagine Sulița"
+      },
+      "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d771.9204684558406!2d26.92431597223978!3d47.64589729211491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734cf7d610da217%3A0x7f23d77e9584a770!2sREMEDIA%20%26%20FARM%20S.R.L.!5e0!3m2!1sro!2sro!4v1748508383203!5m2!1sro!2sro"
+    },
+    {
+      "id": "loc4",
+      "href": "index.php?route=information/contact&language=ro-ro#loc4",
+      "name": "Mihălășeni",
+      "program": [
+        "Program:",
+        "Luni - Vineri: 8:00 - 16:00",
+        "Sâmbătă: Închis",
+        "Duminică: Închis"
+      ],
+      "contact": [
+        "Contact:",
+        "Nr telefon: 0331 402 652",
+        "Adresă: Str. Principală, Mihălășeni 717270"
+      ],
+      "phone": "Nr telefon: 0331 402 652",
+      "address": "Adresă: Str. Principală, Mihălășeni 717270",
+      "image": {
+        "src": "https://farmaciaremedia.ro/image/catalog/mih.jpg",
+        "alt": "Imagine Mihălășeni"
+      },
+      "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d768.4279822234565!2d27.067915623082264!3d47.88178401365445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4734bb005e662c11%3A0x985918b03fe79d75!2sFarmacia%20Remedia!5e0!3m2!1sro!2sro!4v1748508300434!5m2!1sro!2sro"
+    }
+  ]
+}

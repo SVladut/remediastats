@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import policy from '../../content/confidentialitate.json';
+---
+
+<Site title={policy.title} description="Politica Farmaciei Remedia privind colectarea și protecția datelor cu caracter personal.">
+  <Breadcrumbs label={policy.title} />
+  <h1>{policy.title}</h1>
+  <div data-source-body set:html={policy.body}></div>
+</Site>

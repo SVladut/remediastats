@@ -1,0 +1,69 @@
+---
+import { ChevronDown, Menu, X, Phone, ArrowUpRight } from '@lucide/astro';
+import Photo from './Photo.astro';
+import { logo, navigation, pharmacy } from '../data/site';
+const current = Astro.url.pathname;
+const links = [
+  { href: '/', text: 'Acasă' },
+  ...navigation,
+  { href: '/farmacii#formular', text: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="/" aria-label="Farmacia Remedia – Acasă">
+      <Photo image={logo} sizes="(max-width: 720px) 140px, 174px" eager />
+    </a>
+    <nav class="site-menu" aria-label="Navigare principală">
+      <button class="menu-toggle" type="button" aria-label="Meniu" aria-controls="primary-links" aria-expanded="false">
+        <Menu /><X />
+      </button>
+      <ul id="primary-links" class="menu-links">
+        {links.map(({ href, text }) => (
+          <li><a href={href} aria-current={current === href || current.startsWith(href + '/') ? 'page' : undefined}>{text}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <details class="call-menu">
+      <summary class="button"><Phone size={18} />Sună acum<ChevronDown size={16} /></summary>
+      <div class="popup">
+        {pharmacy.locations.map(({ name, phone, id }) => (
+          <a href={'tel:' + phone.replace(/\D/g,'')} data-pharmacy={id}>
+            <strong>{name}</strong> {phone.split(': ')[1]} <ArrowUpRight size={16} />
+          </a>
+        ))}
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const calls = document.querySelector<HTMLDetailsElement>('.call-menu')!;
+  const menu = toggle.closest('nav')!;
+  const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') === 'false'));
+  });
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (!toggle.contains(target)) closeMenu();
+    if (!calls.contains(target) || target.closest('a')) calls.open = false;
+  });
+  document.addEventListener('focusin', (event) => {
+    if (!menu.contains(event.target as Node)) closeMenu();
+    if (!calls.contains(event.target as Node)) calls.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      toggle.focus();
+    }
+    if (calls.open) {
+      calls.open = false;
+      calls.querySelector('summary')?.focus();
+    }
+  });
+</script>
