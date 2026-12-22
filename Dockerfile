@@ -26,7 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends nginx && rm -rf
 WORKDIR /app
 COPY --from=website-build /app/backend/target/remedia-web.jar website.jar
 COPY --from=stats-build /app/target/remediaStats-*.jar gestiuni.jar
-COPY deployment/nginx.conf deployment/health.conf deployment/website-health.conf deployment/start.sh ./
+COPY deployment/nginx.conf deployment/management.conf deployment/website-preview.conf deployment/health.conf deployment/website-health.conf deployment/start.sh ./
 COPY frontend/login/ /app/gestiuni/login/
 COPY frontend/logout/ /app/gestiuni/logout/
 COPY frontend/necesar/ /app/gestiuni/necesar/

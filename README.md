@@ -9,6 +9,8 @@ Serviciul Docker de la rădăcina repository-ului servește ambele domenii print
 
 NGINX selectează aplicația după domeniu. Procesele Java ascultă pe interfața internă a containerului. Domeniul `remediastats.onrender.com` servește interfața de gestiune. Ruta `/healthz` verifică conexiunea ambelor aplicații la bazele lor de date.
 
+Site-ul public poate fi verificat la [previzualizarea de pe Render](https://remediastats.onrender.com/website-preview/) înainte de configurarea DNS. Previzualizarea afișează paginile și articolele publicate. Formularul de contact este dezactivat, iar vizitele sunt excluse din statistici.
+
 ## Serviciul Render
 
 Modifică serviciul **remediastats** existent. În **Settings** folosește repository-ul RemediaStats, lasă **Root Directory** gol, setează Dockerfile-ul la `./Dockerfile`, contextul Docker la `.` și **Health Check Path** la `/healthz`. Dacă serviciul este deja gestionat prin Blueprint, actualizează definiția aceluiași serviciu conform `render.yaml`. Păstrează planul și regiunea existente. [Servicii web](https://render.com/docs/web-services) · [Actualizarea unui serviciu prin Blueprint](https://render.com/docs/infrastructure-as-code#adding-an-existing-resource)

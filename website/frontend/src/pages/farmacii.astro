@@ -71,7 +71,9 @@ const { title, form, locations } = pharmacy;
 <script>
   import { api } from '../services/api';
   const form = document.querySelector<HTMLFormElement>('.contact-form');
-  if (form) {
+  if (form && document.documentElement.hasAttribute('data-website-preview')) {
+    form.querySelector<HTMLElement>('.form-status')!.textContent = 'Trimiterea mesajelor este dezactivată în previzualizare.';
+  } else if (form) {
     const status = form.querySelector<HTMLElement>('.form-status')!;
     const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     submit.disabled = false;

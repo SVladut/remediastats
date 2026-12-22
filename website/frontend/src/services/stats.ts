@@ -6,6 +6,7 @@ type Counts = { accesses:number; visitors:number; clicks:number; callers:number 
 type Report = { total:Counts; daily:(Counts & {day:string})[]; pharmacies:(Counts & {id:string})[] };
 export const consentKey = 'remedia-analytics-consent-v2';
 const visitorKey = 'remedia-analytics-visitor';
+const websitePreview = document.documentElement.hasAttribute('data-website-preview');
 
 export function dayOffset(offset: number) {
   const date = new Date(dateKey() + 'T12:00:00Z');
@@ -22,11 +23,11 @@ export const StatsService = {
       localStorage.setItem(consentKey,'declined');
       localStorage.removeItem(visitorKey);
     }
-    await api('/analytics/consent','POST',{ accepted });
+    if (!websitePreview) await api('/analytics/consent','POST',{ accepted });
     if (accepted) localStorage.setItem(consentKey,'accepted');
   },
   async record(type: 'view' | 'call', pharmacy?: string) {
-    if (this.consent() !== 'accepted') return;
+    if (websitePreview || this.consent() !== 'accepted') return;
     let visitor = localStorage.getItem(visitorKey);
     if (!visitor) {
       visitor = createUuid();

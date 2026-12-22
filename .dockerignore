@@ -2,6 +2,8 @@
 !Dockerfile
 !deployment/
 !deployment/nginx.conf
+!deployment/management.conf
+!deployment/website-preview.conf
 !deployment/health.conf
 !deployment/website-health.conf
 !deployment/start.sh
