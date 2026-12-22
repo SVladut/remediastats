@@ -16,7 +16,7 @@ const photoEnd = photoStart + (match?.[0].length ?? 0);
   <h1>{about.title}</h1>
   <div class="about-body" data-source-body>
     <Fragment set:html={about.body.slice(0, photoStart)} />
-    <p class="about-photo"><Photo image={home.about.image} alt="Echipa Farmacia Remedia" sizes="(max-width: 720px) 92vw, 520px" priority /></p>
+    <p class="about-photo"><Photo image={home.about.image} sizes="(max-width: 720px) 92vw, 520px" priority /></p>
     <Fragment set:html={about.body.slice(photoEnd)} />
   </div>
   <div class="team-gallery">
