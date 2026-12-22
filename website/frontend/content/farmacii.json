@@ -6,7 +6,7 @@
   "title": "Pagina de contact",
   "documentTitle": "Contactaţi-ne",
   "description": "",
-  "visibleText": "Pagina de contact\nCorni\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 588 069\nAdresă: Medical Corni, Corni 717086\nSuharău\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 9:00 - 13:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 623 067\nAdresă: Strada Principală, Suharău 717360\nSulița\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 8:00 - 13:00\nContact:\nNr telefon: 0372 937 408\nAdresă: Strada Principală 159, Sulița 717370\nMihălășeni\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: Închis\nDuminică: Închis\nContact:\nNr telefon: 0331 402 652\nAdresă: Str. Principală, Mihălășeni 717270\nFormular de contact\nNume\nE-mail\nMesaj\nTrimite",
+  "visibleText": "Pagina de contact\nCorni\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 588 069\nAdresă: Medical Corni, Corni 717086\nSuharău\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 9:00 - 13:00\nDuminică: 9:00 - 13:00\nContact:\nNr telefon: 0231 623 067\nAdresă: Strada Principală, Suharău 717360\nSulița\nProgram:\nLuni - Vineri: 8:00 - 16:00\nSâmbătă: 8:00 - 14:00\nDuminică: 8:00 - 13:00\nContact:\nNr telefon: 0372 937 408\nAdresă: Strada Principală 159, Sulița 717370\nMihălășeni\nProgram:\nLuni - Vineri: 9:00 - 15:00\nSâmbătă: Închis\nDuminică: Închis\nContact:\nNr telefon: 0331 402 652\nAdresă: Str. Principală, Mihălășeni 717270\nFormular de contact\nNume\nE-mail\nMesaj\nTrimite",
   "images": [
     {
       "src": "https://farmaciaremedia.ro/image/catalog/97.jpeg",
@@ -132,7 +132,7 @@
       "name": "Mihălășeni",
       "program": [
         "Program:",
-        "Luni - Vineri: 8:00 - 16:00",
+        "Luni - Vineri: 9:00 - 15:00",
         "Sâmbătă: Închis",
         "Duminică: Închis"
       ],

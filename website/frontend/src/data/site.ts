@@ -12,7 +12,7 @@ export const pharmacy = {
     {
       id: 'loc5',
       name: 'Ungureni',
-      program: ['Program:', 'Luni - Vineri: 8:00 - 16:00', 'Sâmbătă: 8:00 - 13:00', 'Duminică: Închis'],
+      program: ['Program:', 'Luni - Vineri: 8:00 - 16:00', 'Sâmbătă: 8:00 - 13:00', 'Duminică: 9:00 - 12:00'],
       contact: ['Contact:'],
       phone: 'Nr telefon: 0785 552 755',
       address: 'Adresă: Strada Eugen Neculau nr. 9 (DN29), Plopenii Mari, comuna Ungureni, Botoșani',
