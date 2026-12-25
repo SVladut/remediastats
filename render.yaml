@@ -27,7 +27,7 @@ services:
       - key: STATS_DB_PASSWORD
         sync: false
       - key: PUBLIC_SITE_URL
-        value: https://farmaciaremedia.ro
+        value: https://www.farmaciaremedia.ro
       - key: COOKIE_SECURE
         value: "true"
       - key: STATS_COOKIE_SECURE

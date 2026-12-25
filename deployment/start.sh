@@ -33,6 +33,21 @@ java "${java_options[@]}" "-Xmx${WEBSITE_JAVA_HEAP:-76m}" -jar /app/website.jar 
 pids+=("$!")
 java "${java_options[@]}" "-Xmx${STATS_JAVA_HEAP:-96m}" -jar /app/gestiuni.jar &
 pids+=("$!")
+
+printf 'Waiting for the website and management readiness checks.\n'
+until curl --fail --silent --max-time 3 --output /dev/null http://127.0.0.1:8080/actuator/health/readiness \
+    && curl --fail --silent --max-time 3 --output /dev/null http://127.0.0.1:8090/actuator/health/readiness; do
+    for pid in "${pids[@]}"; do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            printf 'Java process %s exited before the service was ready.\n' "$pid" >&2
+            wait "$pid" || exit "$?"
+            exit 1
+        fi
+    done
+    sleep 1
+done
+
+printf 'Both applications are ready. Starting NGINX.\n'
 nginx -c /tmp/remedia-nginx.conf -g 'daemon off;' &
 pids+=("$!")
 

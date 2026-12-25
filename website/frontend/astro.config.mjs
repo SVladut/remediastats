@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://farmaciaremedia.ro',
+  site: 'https://www.farmaciaremedia.ro',
   output: 'static',
   trailingSlash: 'never',
   devToolbar: { enabled: false },

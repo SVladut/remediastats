@@ -30,7 +30,7 @@ class SecurityConfig {
             .authorizeHttpRequests(routes -> routes
                 .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.FORWARD).permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                .requestMatchers("/actuator/health","/actuator/health/").permitAll()
+                .requestMatchers("/actuator/health","/actuator/health/","/actuator/health/readiness").permitAll()
                 .requestMatchers("/actuator/**").denyAll()
                 .anyRequest().permitAll())
             .headers(headers -> headers.contentSecurityPolicy(csp -> csp.policyDirectives(

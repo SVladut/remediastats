@@ -40,8 +40,10 @@ spring:
 management:
   endpoints.web.exposure.include: health
   endpoint.health.show-details: never
+  endpoint.health.probes.enabled: true
+  endpoint.health.group.readiness.include: readinessState,db
 remedia:
   admin-password-hash: ${ADMIN_PASSWORD_HASH:}
-  site-url: ${PUBLIC_SITE_URL:https://farmaciaremedia.ro}
+  site-url: ${PUBLIC_SITE_URL:https://www.farmaciaremedia.ro}
   cookie-secure: ${COOKIE_SECURE:true}
   seed-enabled: ${SEED_ENABLED:true}

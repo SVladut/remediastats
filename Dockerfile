@@ -21,7 +21,7 @@ COPY deployment/stats-application.properties src/main/resources/application.prop
 RUN sh ./mvnw -B -ntp -Dmaven.test.skip=true package
 
 FROM eclipse-temurin:25-jre
-RUN apt-get update && apt-get install -y --no-install-recommends nginx && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y --no-install-recommends curl nginx && rm -rf /var/lib/apt/lists/* \
     && groupadd --system remedia && useradd --system --gid remedia --home-dir /app remedia
 WORKDIR /app
 COPY --from=website-build /app/backend/target/remedia-web.jar website.jar
