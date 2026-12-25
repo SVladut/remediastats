@@ -35,8 +35,15 @@ java "${java_options[@]}" "-Xmx${STATS_JAVA_HEAP:-96m}" -jar /app/gestiuni.jar &
 pids+=("$!")
 
 printf 'Waiting for the website and management readiness checks.\n'
-until curl --fail --silent --max-time 3 --output /dev/null http://127.0.0.1:8080/actuator/health/readiness \
-    && curl --fail --silent --max-time 3 --output /dev/null http://127.0.0.1:8090/actuator/health/readiness; do
+application_ready() {
+    timeout 3 bash -c '
+        exec 3<>"/dev/tcp/127.0.0.1/$1" || exit 1
+        printf "GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3
+        read -r protocol status rest <&3
+        [[ $status == 200 ]]
+    ' bash "$1" 2>/dev/null
+}
+until application_ready 8080 && application_ready 8090; do
     for pid in "${pids[@]}"; do
         if ! kill -0 "$pid" 2>/dev/null; then
             printf 'Java process %s exited before the service was ready.\n' "$pid" >&2

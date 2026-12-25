@@ -1,5 +1,9 @@
 package ro.remedia;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import com.luciad.imageio.webp.WebPImageReaderSpi;
+import com.luciad.imageio.webp.WebPReadParam;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.*;
@@ -16,7 +20,12 @@ class ImageService {
     static final int MAX_BYTES = 5 * 1024 * 1024;
     static final String PREFIX = "/api/v1/images/";
     static final String SHARE_SUFFIX = "/share";
+    private static final int SHARE_SIDE = 1200;
+    record ShareImage(String mediaType,byte[] bytes) {}
+
     private final Images images;
+    private final Cache<String,ShareImage> shareImages = Caffeine.newBuilder().maximumWeight(2 * 1024 * 1024)
+        .weigher((String id,ShareImage image) -> image.bytes().length).build();
 
     ImageService(Images images) { this.images = images; }
 
@@ -50,14 +59,39 @@ class ImageService {
 
     ImageEntity get(String id) { return images.findById(id).orElseThrow(() -> ApiFailure.missing("Imaginea nu a fost găsită.")); }
 
-    byte[] shareJpeg(byte[] webp) throws IOException {
-        var reader = ImageIO.getImageReadersByFormatName("WebP").next();
+    // Decode one preview at a time to stay within the website heap during crawler bursts.
+    synchronized ShareImage share(String id) throws IOException {
+        var cached = shareImages.getIfPresent(id);
+        if (cached != null) return cached;
+        var image = get(id);
+        if (!image.mediaType.equals("image/webp")) return new ShareImage(image.mediaType,image.bytes);
+        var preview = new ShareImage("image/jpeg",shareJpeg(image.bytes));
+        shareImages.put(id,preview);
+        return preview;
+    }
+
+    private byte[] shareJpeg(byte[] webp) throws IOException {
+        boolean animated = webp.length > 20 && ascii(webp,12,4).equals("VP8X") && (webp[20] & 2) != 0;
+        var reader = animated
+            ? new com.twelvemonkeys.imageio.plugins.webp.WebPImageReaderSpi().createReaderInstance(null)
+            : new WebPImageReaderSpi().createReaderInstance(null);
         try (var input = new MemoryCacheImageInputStream(new ByteArrayInputStream(webp))) {
             reader.setInput(input);
-            int longestSide = Math.max(reader.getWidth(0),reader.getHeight(0));
-            int sample = Math.max(1,Math.ceilDiv(longestSide,1200));
+            int width = reader.getWidth(0);
+            int height = reader.getHeight(0);
+            int longestSide = Math.max(width,height);
             var parameters = reader.getDefaultReadParam();
-            parameters.setSourceSubsampling(sample,sample,0,0);
+            if (parameters instanceof WebPReadParam scaling && longestSide > SHARE_SIDE) {
+                double ratio = (double) SHARE_SIDE / longestSide;
+                scaling.setUseScaling(true);
+                scaling.setScaledWidth(Math.max(1,(int)Math.round(width * ratio)));
+                scaling.setScaledHeight(Math.max(1,(int)Math.round(height * ratio)));
+            } else if (animated) {
+                // The Java animation reader allocates a full-size frame before subsampling.
+                if ((long) width * height > 1_000_000) throw ApiFailure.invalid("Imaginea animată este prea mare pentru previzualizare.");
+                int sample = Math.max(1,Math.ceilDiv(longestSide,SHARE_SIDE));
+                parameters.setSourceSubsampling(sample,sample,0,0);
+            }
             var source = reader.read(0,parameters);
             var rgb = new BufferedImage(source.getWidth(),source.getHeight(),BufferedImage.TYPE_INT_RGB);
             var graphics = rgb.createGraphics();
