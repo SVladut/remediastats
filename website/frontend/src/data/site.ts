@@ -6,8 +6,8 @@ import manifest from './image-variants.json';
 
 export { home, blog, topics };
 export const contactPhones = [
-  { name: 'Hutanu Radu', phone: '0755016778' },
-  { name: 'Hutanu Oana', phone: '0744403883' },
+  { name: 'Hutanu Radu', phone: '0755 016 778' },
+  { name: 'Hutanu Oana', phone: '0744 403 883' },
 ];
 export const pharmacy = {
   ...directory,

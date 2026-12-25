@@ -1,10 +1,10 @@
-import { BlogService, cleanArticle, readArticleImage, type Article, type BlogContent } from '../services/blog';
+import { articleUrl, BlogService, cleanArticle, readArticleImage, type Article, type BlogContent } from '../services/blog';
 import { dateKey, formatDate } from '../services/dates';
 import { createUuid } from '../services/ids';
 
 const dashboard = document.querySelector('#dashboard')!;
 const message = document.querySelector<HTMLElement>('#admin-status')!;
-const articleList = document.querySelector('#article-list')!;
+const articleList = document.querySelector<HTMLElement>('#article-list')!;
 const categoryList = document.querySelector('#category-list')!;
 const articleStatus = document.querySelector('#articles-status')!;
 const categoryStatus = document.querySelector('#categories-status')!;
@@ -46,6 +46,27 @@ function action(label: string, callback: () => void, disabled = false) {
   return button;
 }
 
+function facebookShare(article: Article) {
+  const share = document.createElement(article.status === 'published' ? 'a' : 'button');
+  share.className = 'admin-action';
+  share.textContent = 'Distribuie pe Facebook';
+
+  if (share instanceof HTMLAnchorElement) {
+    const publicUrl = new URL(articleUrl(article), articleList.dataset.publicSite || window.location.origin);
+    const shareUrl = new URL('https://www.facebook.com/sharer/sharer.php');
+    shareUrl.searchParams.set('u', publicUrl.href);
+    share.href = shareUrl.href;
+    share.target = '_blank';
+    share.rel = 'noopener noreferrer';
+  } else {
+    share.type = 'button';
+    share.disabled = true;
+    share.title = 'Publică articolul pentru a-l putea distribui.';
+  }
+
+  return share;
+}
+
 function listArticles() {
   const phrase = search.value.trim().toLocaleLowerCase('ro');
   const matches = content.articles.filter(article =>
@@ -75,6 +96,7 @@ function listArticles() {
     buttons.append(
       action('Vizualizează', () => previewArticle(article)),
       action('Editează', () => openEditor(article)),
+      facebookShare(article),
       action('Șterge', () => {
         if (window.confirm('Ștergi articolul „' + article.title + '”?')) {
           void run(() => BlogService.remove(article.id),'Articolul a fost șters.');

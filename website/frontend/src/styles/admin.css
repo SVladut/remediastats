@@ -83,6 +83,7 @@
 .contact-message .message-body { white-space: pre-wrap; }
 .row-actions,.admin-transfer { display: flex; gap: 6px; flex-wrap: wrap; }
 .admin-action,.editor-toolbar button { min-height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; background: white; font-weight: 620; font-size: .85rem; }
+a.admin-action { display: inline-flex; align-items: center; }
 .admin-action:hover,.editor-toolbar button:hover { background: var(--pale); color: var(--deep); }
 .admin-action:disabled { opacity: .4; }
 .article-state { color: #6a470d; background: #fcf1d8; padding: 4px 10px; border-radius: 20px; font-size: .8rem; font-weight: 650; }

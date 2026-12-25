@@ -113,7 +113,7 @@ import '../styles/admin.css';
               <div><label for="article-category">Categorie</label><select id="article-category"><option value="">Toate</option></select></div>
             </div>
             <p id="articles-status" role="status">Se încarcă articolele…</p>
-            <div id="article-list" class="article-list"></div>
+            <div id="article-list" class="article-list" data-public-site={Astro.site?.origin}></div>
             <div class="admin-transfer">
               <button type="button" id="export-content" class="button secondary"><Download size={18} /> Exportă JSON</button>
               <button type="button" id="import-content" class="button secondary"><Upload size={18} /> Importă JSON</button>
