@@ -1,7 +1,7 @@
 ---
 import { ChevronDown, Menu, X, Phone, ArrowUpRight } from '@lucide/astro';
 import Photo from './Photo.astro';
-import { logo, navigation, pharmacy } from '../data/site';
+import { contactPhones, logo, navigation, pharmacy } from '../data/site';
 const current = Astro.url.pathname;
 const links = [
   { href: '/', text: 'Acasă' },
@@ -31,6 +31,11 @@ const links = [
         {pharmacy.locations.map(({ name, phone, id }) => (
           <a href={'tel:' + phone.replace(/\D/g,'')} data-pharmacy={id}>
             <strong>{name}</strong> {phone.split(': ')[1]} <ArrowUpRight size={16} />
+          </a>
+        ))}
+        {contactPhones.map(({ name, phone }) => (
+          <a href={`tel:${phone}`}>
+            <strong>{name}</strong> {phone} <ArrowUpRight size={16} />
           </a>
         ))}
       </div>

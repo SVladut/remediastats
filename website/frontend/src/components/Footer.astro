@@ -1,6 +1,6 @@
 ---
 import Photo from './Photo.astro';
-import { anpc, anpcUrl, pharmacy, pharmacyIds } from '../data/site';
+import { anpc, anpcUrl, contactPhones, pharmacy, pharmacyIds } from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -18,6 +18,9 @@ import { anpc, anpcUrl, pharmacy, pharmacyIds } from '../data/site';
         <h2>Contact</h2>
         <ul>
           <li><a href="/farmacii#formular">Contactați-ne</a></li>
+          {contactPhones.map(({ name, phone }) => (
+            <li><a href={`tel:${phone}`}>{name} · {phone}</a></li>
+          ))}
           <li><button class="cookie-settings" type="button" data-cookie-settings>Preferințe cookie-uri</button></li>
         </ul>
       </section>

@@ -2,7 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Photo from '../components/Photo.astro';
-import { logo, pharmacy, pharmacyIds, pharmacyLocationNames } from '../data/site';
+import { contactPhones, logo, pharmacy, pharmacyIds, pharmacyLocationNames } from '../data/site';
 
 const { title, form, locations } = pharmacy;
 ---
@@ -48,6 +48,11 @@ const { title, form, locations } = pharmacy;
   <form id="formular" class="contact-form" method="post">
     <fieldset>
       <legend>{form.title}</legend>
+      <ul class="contact-phones">
+        {contactPhones.map(({ name, phone }) => (
+          <li><a href={`tel:${phone}`}>{name} · {phone}</a></li>
+        ))}
+      </ul>
       <div class="form-row">
         <label for="nume">{form.labels[0]}</label>
         <input id="nume" name="name" autocomplete="name" required minlength="2" maxlength="100" />
@@ -94,6 +99,8 @@ const { title, form, locations } = pharmacy;
   }
 </script>
 <style>
+  .contact-phones { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .contact-phones a { text-decoration: underline; }
   .location-title {
     display: flex;
     align-items: center;
