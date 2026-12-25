@@ -3,6 +3,7 @@ import { ChevronDown, Menu, X, Phone, ArrowUpRight } from '@lucide/astro';
 import Photo from './Photo.astro';
 import { contactPhones, logo, navigation, pharmacy } from '../data/site';
 const current = Astro.url.pathname;
+const callContacts = [...pharmacy.locations, ...contactPhones];
 const links = [
   { href: '/', text: 'Acasă' },
   ...navigation,
@@ -28,20 +29,26 @@ const links = [
     <details class="call-menu">
       <summary class="button"><Phone size={18} />Sună acum<ChevronDown size={16} /></summary>
       <div class="popup">
-        {pharmacy.locations.map(({ name, phone, id }) => (
-          <a href={'tel:' + phone.replace(/\D/g,'')} data-pharmacy={id}>
-            <strong>{name}</strong> {phone.split(': ')[1]} <ArrowUpRight size={16} />
-          </a>
-        ))}
-        {contactPhones.map(({ name, phone }) => (
-          <a href={`tel:${phone}`}>
-            <strong>{name}</strong> {phone} <ArrowUpRight size={16} />
-          </a>
-        ))}
+        {callContacts.map(contact => {
+          const digits = contact.phone.replace(/\D/g, '');
+          const displayPhone = digits.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
+          return (
+            <a href={`tel:${digits}`} data-pharmacy={'id' in contact ? contact.id : undefined}>
+              <strong>{contact.name}</strong>
+              <span class="call-number">{displayPhone}</span>
+              <ArrowUpRight size={16} />
+            </a>
+          );
+        })}
       </div>
     </details>
   </div>
 </header>
+
+<style>
+  .call-number { font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .call-menu strong { white-space: normal; }
+</style>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;

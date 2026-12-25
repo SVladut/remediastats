@@ -1,5 +1,5 @@
 ---
-import { LayoutDashboard, BookOpen, Tags, ExternalLink, LogOut, Plus, Download, Upload, LockKeyhole, ArrowRight, Mail } from '@lucide/astro';
+import { LayoutDashboard, BookOpen, Tags, ExternalLink, LogOut, Plus, Download, Upload, LockKeyhole, ArrowRight, Mail, Share2 } from '@lucide/astro';
 import { logo, pharmacy } from '../data/site';
 import Photo from '../components/Photo.astro';
 import '@fontsource-variable/manrope';
@@ -114,6 +114,7 @@ import '../styles/admin.css';
             </div>
             <p id="articles-status" role="status">Se încarcă articolele…</p>
             <div id="article-list" class="article-list" data-public-site={Astro.site?.origin}></div>
+            <template id="facebook-share-icon"><Share2 size={16} aria-hidden="true" /></template>
             <div class="admin-transfer">
               <button type="button" id="export-content" class="button secondary"><Download size={18} /> Exportă JSON</button>
               <button type="button" id="import-content" class="button secondary"><Upload size={18} /> Importă JSON</button>

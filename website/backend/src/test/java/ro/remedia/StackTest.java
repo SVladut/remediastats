@@ -48,6 +48,7 @@ class StackTest {
         registry.add("spring.datasource.username",MYSQL::getUsername);
         registry.add("spring.datasource.password",MYSQL::getPassword);
         registry.add("remedia.admin-password-hash",() -> HASH);
+        registry.add("remedia.site-url",() -> "https://farmaciaremedia.test");
     }
 
     private MockHttpSession login() throws Exception {
@@ -103,7 +104,11 @@ class StackTest {
             mvc.perform(get("/blog/" + slug)).andExpect(status().isOk())
                 .andExpect(content().string(containsString("<title>Test de publicare | Farmacia Remedia</title>")))
                 .andExpect(content().string(containsString(draft.excerpt())))
+                .andExpect(content().string(containsString("<meta property=\"og:image\" content=\"https://farmaciaremedia.test" + published.image() + "/share\">")))
+                .andExpect(content().string(containsString("<meta property=\"og:url\" content=\"https://farmaciaremedia.test/blog/" + slug + "\">")))
                 .andExpect(content().string(containsString("<h2>Subtitlu</h2>")));
+            mvc.perform(get(published.image() + "/share")).andExpect(status().isOk())
+                .andExpect(content().contentType("image/jpeg"));
             mvc.perform(get("/api/v1/blog/articles/" + slug)).andExpect(jsonPath("$.body").value("<h2>Subtitlu</h2><p>Text</p>"));
             mvc.perform(get("/sitemap.xml")).andExpect(content().string(containsString(slug)));
             mvc.perform(multipart("/api/v1/admin/images").file(new MockMultipartFile("file","invalid.png",

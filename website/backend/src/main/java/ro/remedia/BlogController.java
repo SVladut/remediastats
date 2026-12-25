@@ -67,12 +67,27 @@ class BlogController {
 
     @GetMapping("/images/{id}")
     ResponseEntity<byte[]> image(@PathVariable String id,HttpServletRequest request) {
+        var image = visibleImage(id,request);
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(image.mediaType))
+            .cacheControl(CacheControl.noStore()).body(image.bytes);
+    }
+
+    @GetMapping("/images/{id}" + ImageService.SHARE_SUFFIX)
+    ResponseEntity<byte[]> shareImage(@PathVariable String id,HttpServletRequest request) throws IOException {
+        var image = visibleImage(id,request);
+        if (image.mediaType.equals("image/webp")) {
+            return ResponseEntity.ok().contentType(MediaType.IMAGE_JPEG)
+                .cacheControl(CacheControl.noStore()).body(images.shareJpeg(image.bytes));
+        }
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(image.mediaType))
+            .cacheControl(CacheControl.noStore()).body(image.bytes);
+    }
+
+    private ImageEntity visibleImage(String id,HttpServletRequest request) {
         if (!request.isUserInRole("ADMIN") && !articles.existsByImageIdAndStatus(id,BlogService.PUBLISHED)) {
             throw ApiFailure.missing("Imaginea nu a fost găsită.");
         }
-        var image = images.get(id);
-        return ResponseEntity.ok().contentType(MediaType.parseMediaType(image.mediaType))
-            .cacheControl(CacheControl.noStore()).body(image.bytes);
+        return images.get(id);
     }
 
     private static void sameId(String path,String input) {

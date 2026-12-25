@@ -5,6 +5,7 @@ import { createUuid } from '../services/ids';
 const dashboard = document.querySelector('#dashboard')!;
 const message = document.querySelector<HTMLElement>('#admin-status')!;
 const articleList = document.querySelector<HTMLElement>('#article-list')!;
+const shareIcon = document.querySelector<HTMLTemplateElement>('#facebook-share-icon')!;
 const categoryList = document.querySelector('#category-list')!;
 const articleStatus = document.querySelector('#articles-status')!;
 const categoryStatus = document.querySelector('#categories-status')!;
@@ -48,8 +49,8 @@ function action(label: string, callback: () => void, disabled = false) {
 
 function facebookShare(article: Article) {
   const share = document.createElement(article.status === 'published' ? 'a' : 'button');
-  share.className = 'admin-action';
-  share.textContent = 'Distribuie pe Facebook';
+  share.className = 'admin-action facebook-share';
+  share.append(shareIcon.content.cloneNode(true), 'Distribuie pe Facebook');
 
   if (share instanceof HTMLAnchorElement) {
     const publicUrl = new URL(articleUrl(article), articleList.dataset.publicSite || window.location.origin);

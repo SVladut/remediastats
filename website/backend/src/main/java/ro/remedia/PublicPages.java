@@ -52,10 +52,17 @@ class PublicPages {
             page = Jsoup.parse(stream,StandardCharsets.UTF_8.name(),baseUrl);
         }
         page.outputSettings().prettyPrint(false);
+        String articleUrl = baseUrl + "/blog/" + slug;
         page.title(article.title() + " | Farmacia Remedia");
         page.selectFirst("meta[name=description]").attr("content",article.excerpt());
-        page.selectFirst("link[rel=canonical]").attr("href",baseUrl + "/blog/" + slug);
+        page.selectFirst("link[rel=canonical]").attr("href",articleUrl);
         page.select("meta[name=robots]").remove();
+        openGraph(page,"type","article");
+        openGraph(page,"url",articleUrl);
+        openGraph(page,"title",article.title());
+        openGraph(page,"description",article.excerpt());
+        openGraph(page,"image",baseUrl + article.image() + ImageService.SHARE_SUFFIX);
+        openGraph(page,"image:alt",article.alt());
         var section = page.selectFirst("[data-public-article]");
         section.attr("data-server-rendered","true").attr("data-slug",slug);
         section.selectFirst("[data-article-status]").attr("hidden","");
@@ -68,6 +75,10 @@ class PublicPages {
         section.selectFirst(".article-body").html(article.body());
         return ResponseEntity.ok().contentType(new MediaType("text","html",StandardCharsets.UTF_8))
             .cacheControl(CacheControl.noStore()).body(page.outerHtml());
+    }
+
+    private static void openGraph(Document page,String property,String value) {
+        page.head().appendElement("meta").attr("property","og:" + property).attr("content",value);
     }
 
     @GetMapping(value="/sitemap.xml",produces="application/xml;charset=UTF-8") @ResponseBody

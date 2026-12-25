@@ -1,8 +1,12 @@
 package ro.remedia;
 
+import java.awt.Color;
+import java.awt.image.BufferedImage;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import javax.imageio.ImageIO;
+import javax.imageio.stream.MemoryCacheImageInputStream;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 class ImageService {
     static final int MAX_BYTES = 5 * 1024 * 1024;
     static final String PREFIX = "/api/v1/images/";
+    static final String SHARE_SUFFIX = "/share";
     private final Images images;
 
     ImageService(Images images) { this.images = images; }
@@ -44,6 +49,31 @@ class ImageService {
     }
 
     ImageEntity get(String id) { return images.findById(id).orElseThrow(() -> ApiFailure.missing("Imaginea nu a fost găsită.")); }
+
+    byte[] shareJpeg(byte[] webp) throws IOException {
+        var reader = ImageIO.getImageReadersByFormatName("WebP").next();
+        try (var input = new MemoryCacheImageInputStream(new ByteArrayInputStream(webp))) {
+            reader.setInput(input);
+            int longestSide = Math.max(reader.getWidth(0),reader.getHeight(0));
+            int sample = Math.max(1,Math.ceilDiv(longestSide,1200));
+            var parameters = reader.getDefaultReadParam();
+            parameters.setSourceSubsampling(sample,sample,0,0);
+            var source = reader.read(0,parameters);
+            var rgb = new BufferedImage(source.getWidth(),source.getHeight(),BufferedImage.TYPE_INT_RGB);
+            var graphics = rgb.createGraphics();
+            try {
+                graphics.drawImage(source,0,0,Color.WHITE,null);
+            } finally {
+                graphics.dispose();
+            }
+            var output = new ByteArrayOutputStream();
+            ImageIO.write(rgb,"jpeg",output);
+            return output.toByteArray();
+        } finally {
+            reader.dispose();
+        }
+    }
+
 
     String portable(String id) {
         var image = get(id);
